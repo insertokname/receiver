@@ -266,7 +266,7 @@ jobs:
         run: |
           pnpm run build:icu-types
           pnpm --dir packages/types run build
-          pnpm --dir packages/mock-server run build:protobuf
+          pnpm --dir packages/mock-server run build
           pnpm run check:types
 
       - name: node:crypto shim against Node's node:crypto
