@@ -271,6 +271,17 @@ export async function startMockServer({ onDeviceLink, onEvent = () => undefined,
   const handlers = server.https.listeners('request');
   server.https.removeAllListeners('request');
   server.https.on('request', (req, res) => {
+    // The mock's handlers answer an error that happens while they stream a
+    // response (a connection the tests drop) with send(res, 500), which
+    // throws once the headers are out, and micro then throws again from its
+    // error handler: an unhandled rejection that ends the whole test run.
+    // Headers after the response started are ignored instead.
+    for (const method of ['setHeader', 'writeHead']) {
+      const original = res[method];
+      res[method] = function (...args) {
+        return this.headersSent ? this : original.apply(this, args);
+      };
+    }
     onEvent({
       type: 'http',
       method: req.method,
