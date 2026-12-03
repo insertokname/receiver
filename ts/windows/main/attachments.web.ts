@@ -4,8 +4,9 @@
 // or to a folder are browser downloads (web/main/downloads.ts).
 
 import { basename } from 'node:path';
+import type { Readable } from 'node:stream';
 
-import { downloadBytes } from '../../../web/main/downloads.ts';
+import { downloadParts } from '../../../web/main/downloads.ts';
 
 export * from './attachments.preload.ts';
 
@@ -13,11 +14,27 @@ export const saveAttachmentToDisk = async ({
   data,
   name,
 }: {
-  data: Uint8Array<ArrayBuffer>;
+  data:
+    | {
+        type: 'bytes';
+        bytes: Iterable<Uint8Array<ArrayBuffer>>;
+      }
+    | {
+        type: 'stream';
+        stream: Readable;
+      };
   name: string;
   baseDir?: string;
 }): Promise<null | { fullPath: string; name: string }> => {
+  const parts: Array<Uint8Array> = [];
+  if (data.type === 'bytes') {
+    parts.push(...data.bytes);
+  } else {
+    for await (const chunk of data.stream) {
+      parts.push(chunk);
+    }
+  }
   const fileName = basename(name);
-  downloadBytes(data, fileName);
+  downloadParts(parts, fileName);
   return { fullPath: fileName, name: fileName };
 };

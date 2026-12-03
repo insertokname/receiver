@@ -136,6 +136,25 @@ async function main(): Promise<void> {
     assert(Buffer.concat(out).toString() === 'hello world', 'contents');
   });
 
+  await check('FileHandle read(buffer, { position }) and a write stream disposed with `await using`', async () => {
+    // Desktop's video transcoding (transcodeAttachment): a temporary file
+    // written through a stream it disposes, read back at positions.
+    {
+      await using stream = createWriteStream(`${DIR}/disposed.bin`);
+      await new Promise<void>(resolve => stream.end(Buffer.from('0123456789'), resolve));
+    }
+    const handle = await open(`${DIR}/disposed.bin`, 'r');
+    const chunk = Buffer.alloc(4);
+    const { bytesRead } = await handle.read(chunk, { position: 3 });
+    await handle.close();
+    assert(bytesRead === 4 && chunk.toString() === '3456', `read ${bytesRead}: ${chunk.toString()}`);
+    {
+      await using unfinished = createWriteStream(`${DIR}/unfinished.bin`);
+      unfinished.write(Buffer.from('partial'));
+    }
+    assert(existsSync(`${DIR}/unfinished.bin`), 'an unfinished stream is closed, its file kept');
+  });
+
   await check('removing a file that is open for writing works (as in Node)', async () => {
     const handle = await open(`${DIR}/open.bin`, 'w');
     await handle.write(Buffer.from('data'));

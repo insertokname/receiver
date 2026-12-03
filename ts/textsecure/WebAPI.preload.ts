@@ -3296,7 +3296,8 @@ export async function registerKeys(
 
   const identity = toLibsignalServiceIdKind(serviceIdKind);
 
-  await _retry(async () => {
+  // WEB-FORK: key uploads wait out reconnects (registrationRetry.web.ts)
+  await withRegistrationRetry(() => _retry(async () => {
     const chat = await socketManager.getAuthenticatedApi();
     const uploads: Array<Promise<void>> = [];
     if (signedPreKey != null) {
@@ -3314,7 +3315,7 @@ export async function registerKeys(
       uploads.push(chat.setOneTimeKemPreKeys({ identity, preKeys: pqPreKeys }));
     }
     await Promise.all(uploads);
-  });
+  })); // WEB-FORK
 }
 
 export async function getMessageBackupInfo({

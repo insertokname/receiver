@@ -11,13 +11,11 @@ import type { LocaleMessagesType } from '../../ts/types/I18N.std.ts';
 import { getStored } from './storage.ts';
 
 export type WebLocale = {
-  availableLocales: Array<string>;
   name: string;
   direction: 'ltr' | 'rtl';
   messages: LocaleMessagesType;
   preferredSystemLocales: Array<string>;
   localeOverride: string | null;
-  localeDisplayNames: Record<string, Record<string, string>>;
   countryDisplayNames: Record<string, Record<string, string>>;
 };
 
@@ -72,14 +70,13 @@ export async function loadLocale(): Promise<WebLocale> {
     { algorithm: 'best fit' }
   );
 
-  const [keys, english, matched, localeDisplayNames, countryDisplayNames] =
+  const [keys, english, matched, countryDisplayNames] =
     await Promise.all([
       fetchJson<Array<string>>('keys.json'),
       fetchJson<Array<string | null>>('en/values.json'),
       name === 'en'
         ? Promise.resolve(null)
         : fetchJson<Array<string | null>>(`${name}/values.json`),
-      fetchJson<WebLocale['localeDisplayNames']>('locale-display-names.json'),
       fetchJson<WebLocale['countryDisplayNames']>('country-display-names.json'),
     ]);
   for (const [locale, values] of [['en', english], [name, matched ?? english]] as const) {
@@ -96,13 +93,11 @@ export async function loadLocale(): Promise<WebLocale> {
   }
 
   return {
-    availableLocales,
     name,
     direction: getDirection(name),
     messages,
     preferredSystemLocales,
     localeOverride,
-    localeDisplayNames,
     countryDisplayNames,
   };
 }

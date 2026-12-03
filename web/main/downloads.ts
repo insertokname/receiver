@@ -39,7 +39,12 @@ export function downloadUrl(href: string, name: string): void {
 
 /** Starts the browser's download of `data` as `name`. */
 export function downloadBytes(data: Uint8Array, name: string, type = 'application/octet-stream'): void {
-  const url = URL.createObjectURL(new Blob([data as Uint8Array<ArrayBuffer>], { type }));
+  downloadParts([data], name, type);
+}
+
+/** Starts the browser's download of the concatenated `parts` as `name`. */
+export function downloadParts(parts: ReadonlyArray<Uint8Array>, name: string, type = 'application/octet-stream'): void {
+  const url = URL.createObjectURL(new Blob(parts as Array<Uint8Array<ArrayBuffer>>, { type }));
   downloadUrl(url, name);
   setTimeout(() => URL.revokeObjectURL(url), REVOKE_AFTER_MS);
 }

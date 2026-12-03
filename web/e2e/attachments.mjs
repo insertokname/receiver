@@ -703,8 +703,10 @@ export async function runAttachmentScenarios(ctx) {
       });
     const fileSending = await page().evaluate(t => window.__sendingSeen.includes(String(t)), fileTimestamp);
 
-    // A video: Desktop sanitizes MP4s (libsignal's Mp4Sanitizer moves the
-    // index to the front) and adds an incremental MAC.
+    // A video: Desktop transcodes it (mediabunny, the browser's WebCodecs)
+    // or, failing that, sends it as is; it sanitizes MP4s (libsignal's
+    // Mp4Sanitizer moves the index to the front) and adds an incremental MAC.
+    const videoLogStart = ctx.logLines.length;
     const videoFile = join(REPO, 'fixtures/ghost-kitty.mp4');
     await attachViaMenu('Photos & videos', videoFile);
     const videoMessage = await sendFromComposer(`My video ${Date.now()}`);
@@ -715,11 +717,20 @@ export async function runAttachmentScenarios(ctx) {
     if (videoBoxes[0] !== 'ftyp' || !videoBoxes.includes('moov') || !videoBoxes.includes('mdat')) {
       throw new Error(`the video Alice decrypted is not an MP4: ${videoBoxes.join(', ')}`);
     }
+    const videoSteps = ctx.logLines
+      .slice(videoLogStart)
+      .map(line => /transcoding to \w+ quality|Failed to transcode video|mp4san (?:applied|not needed)|Failed to mp4san video/.exec(line)?.[0])
+      .filter(Boolean);
+    // A video the browser cannot transcode is sent as is (Desktop's own
+    // fallback); one that cannot be sanitized is a failure.
+    if (videoSteps.includes('Failed to mp4san video')) {
+      throw new Error(`the video was not sanitized: ${videoSteps.join(', ')}`);
+    }
     if (!imageSending || !fileSending) sendingSeen.push('the "sending" status was not seen for every message');
     return (
       `image: ${imageBytes.length} bytes (re-encoded by Desktop from ${(await readFile(imageFile)).length}), Alice's copy == the app's (sha256 ${shownHash.slice(0, 12)}...), stored locally: ${local}; ` +
       `file ${fileName}: ${fileData.length} bytes, Alice's copy identical; ` +
-      `video: ${videoBytes.length} bytes (${videoBoxes.join(', ')}; incremental MAC ${videoPointer.incrementalMac.length} bytes); uploads: ${uploads.join(', ')}; ` +
+      `video: ${videoBytes.length} bytes (${videoBoxes.join(', ')}; incremental MAC ${videoPointer.incrementalMac.length} bytes; ${videoSteps.join(', ') || 'not transcoded'}); uploads: ${uploads.join(', ')}; ` +
       `"sending" shown: image ${imageSending}, file ${fileSending}`
     );
   });

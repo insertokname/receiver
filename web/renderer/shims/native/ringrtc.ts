@@ -14,7 +14,11 @@ const callEndpointPropertyKey = Symbol('callEndpoint (web build)');
 
 const SETTINGS = new Set(['cm_setSelfUuid', 'cm_setMicrophoneWarmupEnabled', 'cm_addAsset']);
 const ignore = (): void => undefined;
-const noDevices = (): Array<never> => [];
+// RingRTC's AudioDeviceList (since 2.73): no devices, no system default.
+const noDevices = (): { devices: Array<never>; defaults: { isWindows: false; device: undefined } } => ({
+  devices: [],
+  defaults: { isWindows: false, device: undefined },
+});
 
 type Observer = {
   handlePeekResponse(requestId: number, statusCode: number, rawInfo: undefined): void;

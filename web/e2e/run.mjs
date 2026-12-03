@@ -48,6 +48,8 @@
 //                screen) once nothing else in it has a use for it
 //   (ah)         settings: the Settings tab is not covered and takes one
 //                click; every page of Settings opens, with a username link
+//   (ai)         groups: our profile key credential (fetched on demand)
+//                and a group change made with it
 //   (ae)         background tab: the app's tab hidden behind another one,
 //                with the browser's throttling of hidden pages (Chromium's
 //                intensive throttling after 10 s instead of 5 minutes):
@@ -852,6 +854,35 @@ try {
     return `${pages.length} pages: ${pages.join(', ')}`;
   });
 
+  await scenario('ai', 'groups: our profile key credential, fetched on demand, and the group change made with it', async () => {
+    const linesBefore = logLines.length;
+    // Desktop 8.37 fetches profile key credentials on demand (libsignal's
+    // getProfileKeyCredential; the web build sends the chat server's REST
+    // request). Updating our profile key in a group needs ours.
+    const result = await page.evaluate(async () => {
+      const group = window.ConversationController.getAll().find(c => c.get('groupVersion') === 2);
+      if (!group) return { error: 'no group' };
+      // Without a stored credential (a profile fetch stores one).
+      window.ConversationController.getOurConversationOrThrow().set({
+        profileKeyCredential: undefined,
+        profileKeyCredentialExpiration: undefined,
+      });
+      try {
+        await group.updateProfileKey();
+        return { name: group.get('name') };
+      } catch (error) {
+        return { error: String(error?.stack ?? error).slice(0, 500) };
+      }
+    });
+    if (result.error) throw new Error(`updating our profile key in a group failed: ${result.error}`);
+    const lines = logLines.slice(linesBefore);
+    const fetched = lines.some(l => /getProfileKeyCredential\(.*\): Fetching credential/.test(l));
+    const failed = lines.find(l => /getProfileKeyCredential\(.*\): No credential/.test(l));
+    if (failed) throw new Error(`no credential: ${failed.slice(0, 300)}`);
+    if (!fetched) throw new Error('the credential was not fetched');
+    return `"${result.name}": credential fetched, our profile key updated in the group`;
+  });
+
   await scenario('ad', 'unread badge: the count in the tab title and on its icon, cleared once read', async () => {
     const state = () =>
       page.evaluate(() => ({ title: document.title, icon: document.querySelector('link[rel="icon"]')?.getAttribute('href') ?? '' }));
@@ -1277,6 +1308,7 @@ try {
     waitForSelector,
     bobAvatar,
     onMockEvent: listener => mockListeners.add(listener),
+    logLines,
   });
 
   await scenario('h', 'link-and-sync: history from the primary\'s ephemeral backup', async () => {

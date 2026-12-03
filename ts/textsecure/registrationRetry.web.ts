@@ -23,14 +23,22 @@ const RETRY_FOR_MS = 3 * MINUTE;
 const FIRST_DELAY_MS = 2 * SECOND;
 const MAX_DELAY_MS = 30 * SECOND;
 
-// The failures WebAPI's _retry treats as "no network".
+// The failures WebAPI's _retry treats as "no network", and the one
+// SocketManager.getAuthenticatedResource throws while the authenticated
+// socket could not connect (it keeps reconnecting in the background). Since
+// Desktop 8.37 key uploads are libsignal calls on that socket, no longer
+// requests whose failure WebAPI reports as "no network".
+const NO_AUTHENTICATED_SOCKET = 'Authentication failed';
+
 function isNoNetwork(error: unknown): boolean {
   if (error instanceof HTTPError) return error.code === -1;
-  return (
-    error instanceof LibSignalErrorBase &&
-    (error.code === ErrorCode.IoError ||
-      error.code === ErrorCode.ChatServiceInactive)
-  );
+  if (error instanceof LibSignalErrorBase) {
+    return (
+      error.code === ErrorCode.IoError ||
+      error.code === ErrorCode.ChatServiceInactive
+    );
+  }
+  return error instanceof Error && error.message === NO_AUTHENTICATED_SOCKET;
 }
 
 export async function withRegistrationRetry<T>(

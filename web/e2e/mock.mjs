@@ -24,6 +24,10 @@
 // router here (Connection keeps it in `router`), on the mock's own logic:
 // GET /v4/attachments/form/upload (Server.getAttachmentUploadForm, as its
 // gRPC GetUploadForm). Uploads then go to CDN 3, the mock's tus server.
+// PUT and GET /v2/keys (pre-key uploads and counts, Server.updateDeviceKeys
+// and the device's counts, as its gRPC Keys service; the mock dropped these
+// REST routes in Desktop 8.37) and GET /v1/devices (the account's devices,
+// as its gRPC GetDevices).
 //
 // The package is built in place (git-ignored protos/compiled.js and
 // src/**/*.js) by buildMockServer().
@@ -48,6 +52,77 @@ export function buildMockServer() {
     stdio: 'inherit',
   });
   execFileSync(bin('tsc'), [], { cwd: MOCK_SERVER_PACKAGE, stdio: 'inherit' });
+}
+
+/**
+ * PUT /v2/keys, GET /v2/keys?identity=aci|pni and GET /v1/devices, as
+ * Signal's server serves them (KeysController, DeviceController), on the
+ * mock's own data.
+ */
+function restRoutes(server, connection) {
+  const { PublicKey, KEMPublicKey } = require('@signalapp/libsignal-client');
+  const kind = query => (query?.identity === 'pni' ? 'PNI' : 'ACI');
+  const signed = (key, Type) =>
+    key && {
+      keyId: key.keyId,
+      publicKey: Type.deserialize(Buffer.from(key.publicKey, 'base64')),
+      signature: Buffer.from(key.signature, 'base64'),
+    };
+  return [
+    {
+      method: 'put',
+      path: '/v2/keys',
+      handler: async (_params, body, _headers, query) => {
+        const { device } = connection;
+        if (!device) return [401, { error: 'Not authorized' }];
+        if (!body) return [422, { error: 'Missing body' }];
+        const keys = JSON.parse(Buffer.from(body).toString());
+        try {
+          await server.updateDeviceKeys(device, kind(query), {
+            preKeys: keys.preKeys?.map(({ keyId, publicKey }) => ({
+              keyId,
+              publicKey: PublicKey.deserialize(Buffer.from(publicKey, 'base64')),
+            })),
+            kyberPreKeys: keys.pqPreKeys?.map(key => signed(key, KEMPublicKey)),
+            lastResortKey: signed(keys.pqLastResortPreKey, KEMPublicKey),
+            signedPreKey: signed(keys.signedPreKey, PublicKey),
+          });
+        } catch (error) {
+          return [400, { error: String(error?.message ?? error) }];
+        }
+        return [200, {}];
+      },
+    },
+    {
+      method: 'get',
+      path: '/v2/keys',
+      handler: async (_params, _body, _headers, query) => {
+        const { device } = connection;
+        if (!device) return [401, { error: 'Not authorized' }];
+        return [200, { count: await device.getPreKeyCount(kind(query)), pqCount: await device.getKyberPreKeyCount(kind(query)) }];
+      },
+    },
+    {
+      method: 'get',
+      path: '/v1/devices',
+      handler: async () => {
+        const { device } = connection;
+        if (!device) return [401, { error: 'Not authorized' }];
+        const devices = await server.getAllDevicesByServiceId(device.aci);
+        return [
+          200,
+          {
+            devices: devices.map(linked => ({
+              id: linked.deviceId,
+              name: linked.encryptedName?.toString('base64'),
+              lastSeen: Date.now(),
+              registrationId: linked.getCheckedRegistrationId('ACI'),
+            })),
+          },
+        ];
+      },
+    },
+  ];
 }
 
 export function loadMockServer() {
@@ -252,6 +327,10 @@ export async function startMockServer({ onDeviceLink, onEvent = () => undefined,
         return [200, { ...form, signedUploadLocation: `${MOCK_URL}/cdn3/attachments/${form.key}` }];
       });
       connection.router.routes.unshift(connection.router.routes.pop());
+      for (const route of restRoutes(server, connection)) {
+        connection.router[route.method](route.path, route.handler);
+        connection.router.routes.unshift(connection.router.routes.pop());
+      }
       // Settings loads the donation configuration (Settings > Donate to
       // Signal); the mock has none. One currency, no badge levels.
       connection.router.get('/v1/subscription/configuration', async () => [

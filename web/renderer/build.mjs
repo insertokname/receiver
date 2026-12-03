@@ -158,6 +158,9 @@ await mkdir(OUT, { recursive: true });
 // Shared by the page bundle and the SQL worker bundle.
 const transform = {
   jsx: 'react-jsx',
+  // `await using` (Desktop 8.37) is not in every browser the app supports
+  // (Safari); it is lowered to plain code.
+  target: 'es2024',
   define: {
     'process.env.IS_BUNDLED': 'true',
     'process.env.NODE_ENV': '"production"',
@@ -260,7 +263,7 @@ for (const entry of readdirSync(join(REPO, 'build/compact-locales'), { recursive
   const path = join(entry.parentPath, entry.name);
   localeFiles[relative(join(REPO, 'build/compact-locales'), path).split(sep).join('/')] = await sri(path);
 }
-for (const name of ['available-locales.json', 'locale-display-names.json', 'country-display-names.json']) {
+for (const name of ['available-locales.json', 'country-display-names.json']) {
   localeFiles[name] = await sri(join(REPO, 'build', name));
 }
 const localAssets = {
@@ -370,7 +373,7 @@ for (const [name, brand] of [
 
 await mkdir(join(OUT, 'locales'));
 await cp(join(REPO, 'build/compact-locales'), join(OUT, 'locales'), { recursive: true });
-for (const name of ['available-locales.json', 'locale-display-names.json', 'country-display-names.json']) {
+for (const name of ['available-locales.json', 'country-display-names.json']) {
   await cp(join(REPO, 'build', name), join(OUT, 'locales', name));
 }
 

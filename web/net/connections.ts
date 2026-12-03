@@ -11,24 +11,60 @@
 // over gRPC (devices, username reservation and links); for those we use
 // the chat server's REST endpoints for the same operations, as Desktop
 // called them before it moved to libsignal (getDevices, setDeviceName,
-// reserveUsername, replaceUsernameLink, deleteUsername in WebAPI's history).
+// reserveUsername, replaceUsernameLink, deleteUsername, and since Desktop
+// 8.37 pre-keys, capabilities, profile key credentials, challenges,
+// usernames, donations, reports, sticker upload forms and account settings
+// in WebAPI's history).
 
 import { Buffer } from 'node:buffer';
 
-import { Aci, CiphertextMessageType, ServiceId, usernames } from '@signalapp/libsignal-client';
+import {
+  Aci,
+  CiphertextMessageType,
+  KEMPublicKey,
+  PreKeyBundle,
+  PublicKey,
+  ServiceId,
+  ServiceIdKind,
+  usernames,
+} from '@signalapp/libsignal-client';
+import type { SvrKey } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 import type { Client as KeyTransparencyClient } from '@signalapp/libsignal-client/dist/net/KeyTransparency.js';
 import { MultiRecipientMessageResponse } from '@signalapp/libsignal-client/dist/net.js';
 import type {
+  BadgeVisibility,
+  ChallengeAnswer,
   ChatRequest,
+  DeviceCapability,
+  GetStickerUploadFormsResponse,
   LinkedDevice,
+  PreKeyCounts,
+  PublicEcPreKey,
+  PublicKemPreKey,
+  PublicSignedEcPreKey,
+  ReportMessageRequest,
   RequestOptions,
+  S3UploadForm,
   SendMessageRequest,
   SendSealedMessageRequest,
   SendSyncMessageRequest,
   MultiRecipientMessageRequest,
   UploadForm,
 } from '@signalapp/libsignal-client/dist/net.js';
-import { GroupSendFullToken } from '@signalapp/libsignal-client/zkgroup.js';
+import {
+  ClientZkProfileOperations,
+  DonationPermitResponse,
+  ExpiringProfileKeyCredentialResponse,
+  GroupSendFullToken,
+} from '@signalapp/libsignal-client/zkgroup.js';
+import type {
+  DonationPermit,
+  DonationPermitRequestContext,
+  ExpiringProfileKeyCredential,
+  ProfileKeyCredentialRequestContext,
+  ReceiptCredentialPresentation,
+  ServerPublicParams,
+} from '@signalapp/libsignal-client/zkgroup.js';
 
 import type { ChatResponse, ChatSocket, WebConnectionInfo } from './chat.ts';
 import { DEFAULT_CHAT_REQUEST_TIMEOUT_MILLIS } from './chat.ts';
@@ -42,6 +78,7 @@ import {
   rateLimited,
   retryAfterSeconds,
 } from './errors.ts';
+import { getProfileKeyRequest } from './profile-key-requests.ts';
 import { createLogger } from '../../ts/logging/log.std.ts';
 
 const log = createLogger('chat-api');
@@ -173,6 +210,127 @@ function envelopeType(message: { type(): number }, operation: string): number {
 
 function jsonBody(value: unknown): Uint8Array<ArrayBuffer> {
   return new TextEncoder().encode(JSON.stringify(value)) as Uint8Array<ArrayBuffer>;
+}
+
+const toHex = (bytes: Uint8Array): string => Buffer.from(bytes).toString('hex');
+
+/** The `identity` query parameter of the REST key endpoints. */
+function identityQuery(identity: ServiceIdKind): string {
+  switch (identity) {
+    case ServiceIdKind.Aci:
+      return 'identity=aci';
+    case ServiceIdKind.Pni:
+      return 'identity=pni';
+    default:
+      throw new TypeError(`unsupported identity type ${identity}`);
+  }
+}
+
+/** A success with or without a body; the body is not used. */
+function expectSuccess(response: ChatResponse, operation: string): void {
+  if (!isSuccess(response.status)) throw requestError(response, operation, false);
+}
+
+/** The capability names of PUT /v1/devices/capabilities (the server's DeviceCapability JSON names). */
+const REST_CAPABILITY_NAMES: Record<DeviceCapability, string> = {
+  storage: 'storage',
+  transfer: 'transfer',
+  attachmentBackfill: 'attachmentBackfill',
+  sparsePostQuantumRatchet: 'spqr',
+  profilesV2: 'profilesV2',
+  usernameChangeSyncMessage: 'usernameChangeSyncMessage',
+  optionalPhoneNumber: 'optionalPhoneNumber',
+};
+
+type S3UploadFormJson = Partial<Record<keyof S3UploadForm | 'id', unknown>>;
+
+function s3UploadForm(json: S3UploadFormJson | undefined, operation: string): S3UploadForm {
+  const fields = ['key', 'credential', 'acl', 'algorithm', 'date', 'policy', 'signature'] as const;
+  if (json == null || !fields.every(field => typeof json[field] === 'string')) {
+    throw ioError('response had unexpected data', operation);
+  }
+  const { key, credential, acl, algorithm, date, policy, signature } = json as Record<(typeof fields)[number], string>;
+  return { key, credential, acl, algorithm, date, policy, signature };
+}
+
+function base64Field(value: unknown, operation: string): Uint8Array<ArrayBuffer> {
+  if (typeof value !== 'string') throw ioError('response had unexpected data', operation);
+  return fromBase64(value);
+}
+
+type PreKeysJson = {
+  identityKey?: unknown;
+  devices?: Array<{
+    deviceId?: unknown;
+    registrationId?: unknown;
+    signedPreKey?: { keyId?: unknown; publicKey?: unknown; signature?: unknown };
+    preKey?: { keyId?: unknown; publicKey?: unknown } | null;
+    pqPreKey?: { keyId?: unknown; publicKey?: unknown; signature?: unknown };
+  }>;
+};
+
+/** parse_pre_keys_response (rust/net/chat/src/ws/keys.rs). */
+function preKeyBundles(json: PreKeysJson, operation: string): { identityKey: PublicKey; preKeyBundles: Array<PreKeyBundle> } {
+  const unexpected = (what: string) => ioError(what, operation);
+  const keyId = (value: unknown): number => {
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value > 0xffffffff) {
+      throw unexpected('response had unexpected data');
+    }
+    return value;
+  };
+  if (!Array.isArray(json.devices)) throw unexpected('response had unexpected data');
+  let identityKey: PublicKey;
+  try {
+    identityKey = PublicKey.deserialize(base64Field(json.identityKey, operation));
+  } catch (error) {
+    throw error instanceof LibSignalErrorBase && error.is(ErrorCode.IoError) ? error : unexpected('invalid identity key');
+  }
+  const bundles = json.devices.map(device => {
+    const deviceId = keyId(device.deviceId);
+    if (deviceId < 1 || deviceId > 127) throw unexpected('invalid deviceId');
+    const { signedPreKey, preKey, pqPreKey } = device;
+    if (signedPreKey == null || pqPreKey == null) throw unexpected('response had unexpected data');
+    try {
+      return PreKeyBundle.new(
+        keyId(device.registrationId),
+        deviceId,
+        preKey != null ? keyId(preKey.keyId) : null,
+        preKey != null ? PublicKey.deserialize(base64Field(preKey.publicKey, operation)) : null,
+        keyId(signedPreKey.keyId),
+        PublicKey.deserialize(base64Field(signedPreKey.publicKey, operation)),
+        base64Field(signedPreKey.signature, operation),
+        identityKey,
+        keyId(pqPreKey.keyId),
+        KEMPublicKey.deserialize(base64Field(pqPreKey.publicKey, operation)),
+        base64Field(pqPreKey.signature, operation)
+      );
+    } catch (error) {
+      if (error instanceof LibSignalErrorBase && error.is(ErrorCode.IoError)) throw error;
+      throw unexpected('invalid pre-key bundle content');
+    }
+  });
+  return { identityKey, preKeyBundles: bundles };
+}
+
+/** A signed pre-key as the REST key endpoints take it (ECSignedPreKey, KEMSignedPreKey). */
+function signedKeyJson({
+  keyId,
+  publicKey,
+  signature,
+}: {
+  keyId: number;
+  publicKey: PublicKey | KEMPublicKey;
+  signature: Uint8Array;
+}): { keyId: number; publicKey: string; signature: string } {
+  return { keyId, publicKey: toBase64(publicKey.serialize()), signature: toBase64(signature) };
+}
+
+/** The access key header of an unsealed-sender-style authorization (UserBasedAuthorization). */
+function userBasedAuthHeader(auth: { accessKey: Uint8Array } | GroupSendFullToken | 'unrestricted'): [string, string] {
+  if (auth === 'unrestricted') return ['unidentified-access-key', toBase64(new Uint8Array(ACCESS_KEY_LEN))];
+  if (auth instanceof GroupSendFullToken) return ['group-send-token', toBase64(auth.serialize())];
+  if (auth.accessKey.length !== ACCESS_KEY_LEN) throw new TypeError('access key must be 16 bytes');
+  return ['unidentified-access-key', toBase64(auth.accessKey)];
 }
 
 // libsignal's typed APIs have no request timeout of their own (the
@@ -392,6 +550,97 @@ export class WebUnauthenticatedChatConnection extends BaseChatConnection {
       default:
         throw requestError(response, operation, false);
     }
+  }
+
+  async getPreKeys(
+    {
+      target,
+      device,
+      auth,
+    }: {
+      target: ServiceId;
+      device: 'all' | { deviceId: number };
+      auth: { accessKey: Uint8Array<ArrayBuffer> } | GroupSendFullToken | 'unrestricted';
+    },
+    options?: RequestOptions
+  ): Promise<{ identityKey: PublicKey; preKeyBundles: Array<PreKeyBundle> }> {
+    const operation = 'UnauthenticatedChatConnection_get_pre_keys';
+    const deviceSpecifier = device === 'all' ? '*' : String(device.deviceId);
+    const response = await this.send(
+      operation,
+      {
+        verb: 'GET',
+        path: `/v2/keys/${target.getServiceIdString()}/${deviceSpecifier}`,
+        headers: [userBasedAuthHeader(auth)],
+      },
+      options
+    );
+    if (!isSuccess(response.status)) {
+      if (response.status === 401) {
+        warnIfBody(response, '/v2/keys/*');
+        throw libsignalError('RequestUnauthorized', 'the request was unauthorized', operation);
+      }
+      if (response.status === 404) {
+        warnIfBody(response, '/v2/keys/*');
+        throw libsignalError('ServiceIdNotFound', 'the service ID was not found', operation);
+      }
+      throw requestError(response, operation, false);
+    }
+    return preKeyBundles(parseJson<PreKeysJson>(response, operation), operation);
+  }
+
+  async getProfileKeyCredential(
+    { requestContext, serverParams }: { requestContext: ProfileKeyCredentialRequestContext; serverParams: ServerPublicParams },
+    options?: RequestOptions
+  ): Promise<ExpiringProfileKeyCredential> {
+    const operation = 'UnauthenticatedChatConnection_get_profile_key_credential';
+    const request = getProfileKeyRequest(requestContext);
+    if (!request) {
+      // Every context comes from generateProfileKeyCredentialRequest (ts/util/zkgroup.web.ts).
+      throw libsignalError(undefined, 'unknown profile key credential request context', operation);
+    }
+    const { aci, profileKey } = request;
+    const version = profileKey.getProfileKeyVersion(aci).toString();
+    const credentialRequest = toHex(requestContext.getRequest().serialize());
+    const response = await this.send(
+      operation,
+      {
+        verb: 'GET',
+        path: `/v1/profile/${aci.getServiceIdString()}/${version}/${credentialRequest}?credentialType=expiringProfileKey`,
+        headers: [['unidentified-access-key', toBase64(profileKey.deriveAccessKey())]],
+      },
+      options
+    );
+    if (!isSuccess(response.status)) {
+      if (response.status === 401) {
+        warnIfBody(response, '/v1/profile/*');
+        throw libsignalError('RequestUnauthorized', 'the request was unauthorized', operation);
+      }
+      if (response.status === 404) {
+        warnIfBody(response, '/v1/profile/*');
+        throw libsignalError('ProfileNotFound', 'profile not found', operation);
+      }
+      throw requestError(response, operation, false);
+    }
+    const { credential } = parseJson<{ credential?: unknown }>(response, operation);
+    // The REST endpoint answers a version that is not the current one with
+    // the profile but no credential (the gRPC call: NotFound).
+    if (credential == null) throw libsignalError('ProfileNotFound', 'profile not found', operation);
+    let credentialResponse: ExpiringProfileKeyCredentialResponse;
+    try {
+      credentialResponse = new ExpiringProfileKeyCredentialResponse(base64Field(credential, operation));
+    } catch {
+      throw ioError('response had unexpected data', operation);
+    }
+    return new ClientZkProfileOperations(serverParams).receiveExpiringProfileKeyCredential(
+      requestContext,
+      credentialResponse
+    );
+  }
+
+  // Call quality surveys follow calls, which the web build does not have.
+  submitCallQualitySurvey(): Promise<void> {
+    return Promise.reject(notAvailable('calling', 'UnauthenticatedChatConnection_submit_call_quality_survey'));
   }
 
   keyTransparencyClient(): KeyTransparencyClient {
@@ -632,6 +881,296 @@ export class WebAuthenticatedChatConnection extends BaseChatConnection {
     const response = await this.send(operation, { verb: 'DELETE', path: '/v1/accounts/username_hash' }, options);
     if (!isSuccess(response.status)) throw requestError(response, operation, false);
     if (response.body?.length) expectEmptySuccess(response, operation);
+  }
+
+  // The REST equivalents of libsignal's gRPC-only authenticated calls (see
+  // the top of this file), with the errors its gRPC implementations report.
+
+  async getPreKeyCount(options?: RequestOptions): Promise<PreKeyCounts> {
+    const operation = 'AuthenticatedChatConnection_get_pre_key_count';
+    const count = async (identity: ServiceIdKind) => {
+      const response = await this.send(operation, { verb: 'GET', path: `/v2/keys?${identityQuery(identity)}` }, options);
+      expectSuccess(response, operation);
+      const { count: ec, pqCount: kem } = parseJson<{ count?: unknown; pqCount?: unknown }>(response, operation);
+      if (typeof ec !== 'number' || typeof kem !== 'number') throw ioError('response had unexpected data', operation);
+      return { ec, kem };
+    };
+    const [aci, pni] = await Promise.all([count(ServiceIdKind.Aci), count(ServiceIdKind.Pni)]);
+    return {
+      aciEcPreKeyCount: aci.ec,
+      aciKemPreKeyCount: aci.kem,
+      pniEcPreKeyCount: pni.ec,
+      pniKemPreKeyCount: pni.kem,
+    };
+  }
+
+  /** PUT /v2/keys: every key type is optional; the request sets the ones given. */
+  async #setKeys(operation: string, identity: ServiceIdKind, keys: Record<string, unknown>, options?: RequestOptions): Promise<void> {
+    const response = await this.send(
+      operation,
+      { verb: 'PUT', path: `/v2/keys?${identityQuery(identity)}`, headers: [CONTENT_TYPE_JSON], body: jsonBody(keys) },
+      options
+    );
+    expectSuccess(response, operation);
+  }
+
+  setOneTimeEcPreKeys(
+    { identity, preKeys }: { identity: ServiceIdKind; preKeys: ReadonlyArray<PublicEcPreKey> },
+    options?: RequestOptions
+  ): Promise<void> {
+    return this.#setKeys(
+      'AuthenticatedChatConnection_set_one_time_ec_pre_keys',
+      identity,
+      { preKeys: preKeys.map(({ keyId, publicKey }) => ({ keyId, publicKey: toBase64(publicKey.serialize()) })) },
+      options
+    );
+  }
+
+  setOneTimeKemPreKeys(
+    { identity, preKeys }: { identity: ServiceIdKind; preKeys: ReadonlyArray<PublicKemPreKey> },
+    options?: RequestOptions
+  ): Promise<void> {
+    return this.#setKeys(
+      'AuthenticatedChatConnection_set_one_time_kem_pre_keys',
+      identity,
+      { pqPreKeys: preKeys.map(signedKeyJson) },
+      options
+    );
+  }
+
+  setSignedEcPreKey(
+    { identity, preKey }: { identity: ServiceIdKind; preKey: PublicSignedEcPreKey },
+    options?: RequestOptions
+  ): Promise<void> {
+    return this.#setKeys(
+      'AuthenticatedChatConnection_set_signed_ec_pre_key',
+      identity,
+      { signedPreKey: signedKeyJson(preKey) },
+      options
+    );
+  }
+
+  setLastResortKemPreKey(
+    { identity, preKey }: { identity: ServiceIdKind; preKey: PublicKemPreKey },
+    options?: RequestOptions
+  ): Promise<void> {
+    return this.#setKeys(
+      'AuthenticatedChatConnection_set_last_resort_kem_pre_key',
+      identity,
+      { pqLastResortPreKey: signedKeyJson(preKey) },
+      options
+    );
+  }
+
+  async setCapabilities(
+    { capabilities }: { capabilities: ReadonlySet<DeviceCapability> },
+    options?: RequestOptions
+  ): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_set_capabilities';
+    const body = Object.fromEntries([...capabilities].map(capability => [REST_CAPABILITY_NAMES[capability], true]));
+    const response = await this.send(
+      operation,
+      { verb: 'PUT', path: '/v1/devices/capabilities', headers: [CONTENT_TYPE_JSON], body: jsonBody(body) },
+      options
+    );
+    expectSuccess(response, operation);
+  }
+
+  async removeDevice({ deviceId }: { deviceId: number }, options?: RequestOptions): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_remove_device';
+    const response = await this.send(operation, { verb: 'DELETE', path: `/v1/devices/${deviceId}` }, options);
+    expectSuccess(response, operation);
+  }
+
+  async answerChallenge({ token, ...answer }: { token: string } & ChallengeAnswer, options?: RequestOptions): Promise<boolean> {
+    const operation = 'AuthenticatedChatConnection_answer_challenge';
+    const body =
+      'captcha' in answer
+        ? { type: 'captcha', token, captcha: answer.captcha }
+        : { type: 'rateLimitPushChallenge', challenge: answer.push };
+    const response = await this.send(
+      operation,
+      { verb: 'PUT', path: '/v1/challenge', headers: [CONTENT_TYPE_JSON], body: jsonBody(body) },
+      options
+    );
+    if (isSuccess(response.status)) return true;
+    // ChallengeController answers an answer it does not accept with 428.
+    if (response.status === 428) {
+      warnIfBody(response, '/v1/challenge');
+      return false;
+    }
+    throw requestError(response, operation, false);
+  }
+
+  async confirmUsername(
+    { username, usernameCiphertext }: { username: string; usernameCiphertext: Uint8Array<ArrayBuffer> },
+    options?: RequestOptions
+  ): Promise<string> {
+    const operation = 'AuthenticatedChatConnection_confirm_username';
+    const response = await this.send(
+      operation,
+      {
+        verb: 'PUT',
+        path: '/v1/accounts/username_hash/confirm',
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({
+          usernameHash: toBase64Url(usernames.hash(username)),
+          zkProof: toBase64Url(usernames.generateProof(username)),
+          encryptedUsername: toBase64Url(usernameCiphertext),
+        }),
+      },
+      options
+    );
+    if (!isSuccess(response.status)) {
+      if (response.status === 409) {
+        warnIfBody(response, '/v1/accounts/username_hash/confirm');
+        throw libsignalError('UsernameReservationNotFound', 'username reservation not found', operation);
+      }
+      if (response.status === 410) {
+        warnIfBody(response, '/v1/accounts/username_hash/confirm');
+        throw libsignalError('UsernameNotAvailable', 'username not available', operation);
+      }
+      throw requestError(response, operation, false);
+    }
+    const { usernameLinkHandle } = parseJson<{ usernameLinkHandle?: unknown }>(response, operation);
+    if (typeof usernameLinkHandle !== 'string') throw ioError('response had unexpected data', operation);
+    return usernameLinkHandle;
+  }
+
+  async reportMessage({ source, messageGuid, reportSpamToken }: ReportMessageRequest, options?: RequestOptions): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_report_message';
+    const token = reportSpamToken != null && reportSpamToken.length > 0 ? toBase64(reportSpamToken) : undefined;
+    const response = await this.send(
+      operation,
+      {
+        verb: 'POST',
+        path: `/v1/messages/report/${source.getServiceIdString()}/${messageGuid}`,
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({ token }),
+      },
+      options
+    );
+    expectSuccess(response, operation);
+  }
+
+  async getStickerUploadForms(
+    { numberOfStickers }: { numberOfStickers: number },
+    options?: RequestOptions
+  ): Promise<GetStickerUploadFormsResponse> {
+    const operation = 'AuthenticatedChatConnection_get_sticker_upload_forms';
+    if (!Number.isInteger(numberOfStickers) || numberOfStickers < 1 || numberOfStickers > 201) {
+      throw new RangeError('numberOfStickers must be between 1 and 201');
+    }
+    const response = await this.send(operation, { verb: 'GET', path: `/v1/sticker/pack/form/${numberOfStickers}` }, options);
+    expectSuccess(response, operation);
+    const { packId, manifest, stickers } = parseJson<{
+      packId?: unknown;
+      manifest?: S3UploadFormJson;
+      stickers?: Array<S3UploadFormJson>;
+    }>(response, operation);
+    if (typeof packId !== 'string' || !Array.isArray(stickers) || stickers.length !== numberOfStickers) {
+      throw ioError('response had unexpected data', operation);
+    }
+    return {
+      packId,
+      manifestUploadForm: s3UploadForm(manifest, operation),
+      stickerUploadForms: stickers.map(form => s3UploadForm(form, operation)),
+    };
+  }
+
+  async createDonationPermits(
+    { requestContext, serverParams }: { requestContext: DonationPermitRequestContext; serverParams: ServerPublicParams },
+    options?: RequestOptions
+  ): Promise<Array<DonationPermit>> {
+    const operation = 'AuthenticatedChatConnection_create_donation_permits';
+    const response = await this.send(
+      operation,
+      {
+        verb: 'POST',
+        path: '/v1/donation/permit',
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({ permitRequest: toBase64(requestContext.request().serialize()) }),
+      },
+      options
+    );
+    expectSuccess(response, operation);
+    const { permitResponse } = parseJson<{ permitResponse?: unknown }>(response, operation);
+    const bytes = base64Field(permitResponse, operation);
+    try {
+      return requestContext.receive(new DonationPermitResponse(bytes), serverParams, new Date());
+    } catch {
+      throw ioError('response had unexpected data', operation);
+    }
+  }
+
+  async redeemDonationReceipt(
+    { presentation, badgeVisibility }: { presentation: ReceiptCredentialPresentation; badgeVisibility: BadgeVisibility },
+    options?: RequestOptions
+  ): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_redeem_donation_receipt';
+    const response = await this.send(
+      operation,
+      {
+        verb: 'POST',
+        path: '/v1/donation/redeem-receipt',
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({
+          receiptCredentialPresentation: toBase64(presentation.serialize()),
+          visible: badgeVisibility !== 'doNotSet',
+          primary: badgeVisibility === 'setPrimary',
+        }),
+      },
+      options
+    );
+    if (isSuccess(response.status)) return;
+    warnIfBody(response, '/v1/donation/redeem-receipt');
+    // The REST endpoint answers 400 both for a presentation that does not
+    // verify and for a receipt another account redeemed (libsignal's gRPC
+    // call tells them apart).
+    if (response.status === 400) throw libsignalError('InvalidReceipt', 'invalid receipt', operation);
+    throw requestError(response, operation, false);
+  }
+
+  async setDiscoverableByPhoneNumber({ discoverable }: { discoverable: boolean }, options?: RequestOptions): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_set_discoverable_by_phone_number';
+    const response = await this.send(
+      operation,
+      {
+        verb: 'PUT',
+        path: '/v2/accounts/phone_number_discoverability',
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({ discoverableByPhoneNumber: discoverable }),
+      },
+      options
+    );
+    expectSuccess(response, operation);
+  }
+
+  async setRegistrationLock({ svrKey }: { svrKey: SvrKey }, options?: RequestOptions): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_set_registration_lock';
+    const response = await this.send(
+      operation,
+      {
+        verb: 'PUT',
+        path: '/v1/accounts/registration_lock',
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({ registrationLock: toHex(svrKey.deriveRegistrationLock()) }),
+      },
+      options
+    );
+    expectSuccess(response, operation);
+  }
+
+  async clearRegistrationLock(options?: RequestOptions): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_clear_registration_lock';
+    const response = await this.send(operation, { verb: 'DELETE', path: '/v1/accounts/registration_lock' }, options);
+    expectSuccess(response, operation);
+  }
+
+  async deleteAccount(options?: RequestOptions): Promise<void> {
+    const operation = 'AuthenticatedChatConnection_delete_account';
+    const response = await this.send(operation, { verb: 'DELETE', path: '/v1/accounts/me' }, options);
+    expectSuccess(response, operation);
   }
 }
 

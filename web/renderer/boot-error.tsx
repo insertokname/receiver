@@ -17,7 +17,6 @@ export function showBootError(description: string): void {
   createRoot(container).render(
     <AppProvider>
       <ErrorModal
-        i18n={i18n}
         title={i18n('icu:ErrorModal--title')}
         description={description}
         onClose={() => window.location.reload()}

@@ -16,7 +16,7 @@ import {
   encryptAttachmentV2,
   generateAttachmentKeys,
 } from '../../ts/AttachmentCrypto.node.ts';
-import { isVideoTypeSupported } from '../../ts/util/GoogleChrome.std.ts';
+import { supportsIncrementalMac } from '../../ts/types/MIME.std.ts';
 import type { MIMEType } from '../../ts/types/MIME.std.ts';
 
 export type Pointer = {
@@ -58,7 +58,7 @@ export async function encryptAttachment(
     encryptAttachmentV2({
       keys,
       plaintext: { data },
-      needIncrementalMac: isVideoTypeSupported(contentType as MIMEType),
+      needIncrementalMac: supportsIncrementalMac(contentType as MIMEType),
       sink,
     }),
     store(cdnKey, sink),

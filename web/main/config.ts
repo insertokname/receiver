@@ -37,7 +37,6 @@ export function createConfig(locale: WebLocale): RendererConfigType {
   const result = rendererConfigSchema.safeParse({
     ...staticConfig,
     ...PATHS,
-    availableLocales: locale.availableLocales,
     resolvedTranslationsLocale: locale.name,
     resolvedTranslationsLocaleDirection: locale.direction,
     hourCyclePreference: HourCyclePreference.UnknownPreference,

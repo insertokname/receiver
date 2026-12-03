@@ -328,15 +328,18 @@ export class FileHandle {
 
   async read(
     bufferOrOptions?: Uint8Array | { buffer?: Uint8Array; offset?: number; length?: number; position?: number | null },
-    offsetArg?: number,
+    offsetArg?: number | { offset?: number; length?: number; position?: number | null },
     lengthArg?: number,
     positionArg?: number | null
   ): Promise<{ bytesRead: number; buffer: Uint8Array }> {
     this.#check('read');
     if (!this.#file) throw Object.assign(new Error('file not open for reading'), { code: 'EBADF' });
+    // read(buffer, offset, length, position), read(buffer, options) or read(options).
     const options =
       bufferOrOptions instanceof Uint8Array || bufferOrOptions === undefined
-        ? { buffer: bufferOrOptions, offset: offsetArg, length: lengthArg, position: positionArg }
+        ? offsetArg !== null && typeof offsetArg === 'object'
+          ? { ...(offsetArg as { offset?: number; length?: number; position?: number | null }), buffer: bufferOrOptions }
+          : { buffer: bufferOrOptions, offset: offsetArg, length: lengthArg, position: positionArg }
         : bufferOrOptions;
     const buffer = options.buffer ?? Buffer.alloc(16384);
     const offset = options.offset ?? 0;

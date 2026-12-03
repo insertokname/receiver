@@ -5,7 +5,7 @@
 // ready, close; start/end, flags, bytesRead/bytesWritten).
 
 import { Buffer } from 'node:buffer';
-import { Readable, Writable } from 'node:stream';
+import { Readable, Writable, finished } from 'node:stream';
 
 import { FileWriter, fileHandle, fsError, kindOf, normalizePath } from '../../../main/files.ts';
 
@@ -171,6 +171,21 @@ export class WriteStream extends Writable {
     this.#close().then(
       () => callback(error),
       closeError => callback(error ?? closeError)
+    );
+  }
+
+  /**
+   * Node's writable[Symbol.asyncDispose]() (`await using`): a stream that
+   * did not finish is destroyed with an AbortError; resolves once it closed.
+   */
+  override async [Symbol.asyncDispose](): Promise<void> {
+    if (!this.destroyed) {
+      this.destroy(
+        this.writableFinished ? undefined : Object.assign(new Error('The operation was aborted'), { name: 'AbortError', code: 'ABORT_ERR' })
+      );
+    }
+    await new Promise<void>((resolve, reject) =>
+      finished(this, error => (error && error.name !== 'AbortError' ? reject(error) : resolve()))
     );
   }
 

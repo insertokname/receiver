@@ -14,8 +14,8 @@
 //
 // Response bodies are streams, as in Node: `response.body` delivers the
 // body as it arrives (Desktop's download progress follows it), with no
-// size limit and nothing buffered beyond what the reader has not taken
-// yet. `timeout` covers the request until the response head arrives (in
+// size limit but the request's own (`size`, as in node-fetch) and nothing
+// buffered beyond what the reader has not taken yet. `timeout` covers the request until the response head arrives (in
 // Desktop 0 means none: we cap it); after that, each piece of the body must
 // arrive within an idle timeout, so a hung connection fails the body
 // instead of stalling it. Aborting the signal drops the connection.
@@ -54,7 +54,7 @@ const DEFAULT_TIMEOUT_MS = 60_000;
 const MAX_BODY_IDLE_MS = 60_000;
 const MIN_BODY_IDLE_MS = 15_000;
 
-type WebRequestInit = RequestInit & { ca?: string; timeout?: number };
+type WebRequestInit = RequestInit & { ca?: string; timeout?: number; size?: number };
 
 // Pieces of a streamed request body handed to the transport at a time.
 const MAX_PIECE = 256 * 1024;
@@ -193,5 +193,7 @@ export default async function fetch(input: RequestInfo, init: WebRequestInit = {
     status: result.status,
     headers: new Headers(result.headers),
     url: url.href,
+    // node-fetch's response size limit (FetchError 'max-size' as the body is read).
+    size: init.size,
   } as ResponseInit);
 }

@@ -117,6 +117,7 @@ const PACKAGES = {
   '@signalapp/mute-state-change': ['stub', join(SHIMS, 'native/mute-state-change.ts')],
   '@indutny/mac-screen-share': ['stub', join(SHIMS, 'native/mac-screen-share.ts')],
   'fs-xattr': ['stub', join(SHIMS, 'native/fs-xattr.ts')],
+  '@signalapp/clonefile': ['shim', join(SHIMS, 'native/clonefile.ts')],
   // Workspace package; its dist is built by its own prepare script, which
   // the web build does not run. The TypeScript source is the same code.
   '@signalapp/types': ['shim', join(REPO, 'packages/types/src/index.std.ts')],

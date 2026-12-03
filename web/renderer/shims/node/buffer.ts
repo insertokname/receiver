@@ -30,12 +30,12 @@ const toBase64 = (args: Array<unknown>): Array<unknown> =>
 type Method = (...args: Array<unknown>) => unknown;
 const statics = Buffer as unknown as Record<string, Method>;
 for (const name of ['from', 'byteLength', 'alloc']) {
-  const original = statics[name];
+  const original = statics[name] as Method;
   statics[name] = function (this: unknown, ...args: Array<unknown>) {
     return original.apply(this, toBase64(args));
   };
 }
-const isEncoding = statics.isEncoding;
+const isEncoding = statics.isEncoding as Method;
 statics.isEncoding = (encoding: unknown) =>
   isBase64url(encoding) || isEncoding(encoding);
 for (const name of ['write', 'fill', 'indexOf', 'lastIndexOf', 'includes']) {
@@ -45,14 +45,14 @@ for (const name of ['write', 'fill', 'indexOf', 'lastIndexOf', 'includes']) {
   };
 }
 const toString = proto.toString as Method;
-proto.toString = function (this: unknown, ...args: Array<unknown>) {
+function toStringWithBase64url(this: unknown, ...args: Array<unknown>): unknown {
   if (!isBase64url(args[0])) return toString.apply(this, args);
   return (toString.call(this, 'base64', args[1], args[2]) as string)
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
-};
-proto.toLocaleString = proto.toString;
+}
+Object.assign(proto, { toString: toStringWithBase64url, toLocaleString: toStringWithBase64url });
 
 export const kStringMaxLength = 2 ** 29 - 24; // V8's limit
 export const constants = {

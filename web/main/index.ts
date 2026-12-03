@@ -6,7 +6,7 @@
 // the web build handles it.
 
 import { createConfig } from './config.ts';
-import { initFiles } from './files.ts';
+import { ROOT, initFiles, kindOf, makeDirectory, removePath } from './files.ts';
 
 export { onStorageFull } from './files.ts';
 import { onSync, sendToRenderer } from './ipc.ts';
@@ -35,18 +35,32 @@ export async function onRendererLoaded(): Promise<void> {
   markRendererLoaded();
 }
 
+/**
+ * Desktop's clearTempPath at startup: the temporary files directory
+ * (video transcoding, call links) starts empty, and exists. This window owns
+ * the app's files by now (web/shell/tabs.ts).
+ */
+async function clearTempDirectory(): Promise<void> {
+  const temp = `${ROOT}/temp`;
+  try {
+    if (kindOf(temp)) await removePath(temp, { recursive: true, syscall: 'rm' });
+    await makeDirectory(temp, true);
+  } catch (error) {
+    console.warn('web main: clearing the temporary files failed', error);
+  }
+}
+
 /** Starts the in-page main process; resolves with how the database opened. */
 export async function startMain(): Promise<{ database: Promise<DatabaseResult> }> {
   // The app's files (attachments, avatars, ...): Desktop's code asks
   // synchronous questions about them, answered from the tree read here.
-  const files = initFiles();
+  const files = initFiles().then(clearTempDirectory);
   const locale = await loadLocale();
   await files;
   const config = createConfig(locale);
 
   onSync('get-config', () => config);
   onSync('locale-data', () => locale.messages);
-  onSync('locale-display-names', () => locale.localeDisplayNames);
   onSync('country-display-names', () => locale.countryDisplayNames);
 
   const sqlSettled = installSql({ configDir: config.userDataPath, appVersion: config.version });
