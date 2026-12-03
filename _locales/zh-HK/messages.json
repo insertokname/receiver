@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "等候中"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "色調"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "飽和度"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "亮度"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "返回"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "關閉"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "正在載入"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "播放"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "暫停"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "下載"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "取消下載"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "正在傳送"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "已送出"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "已傳送"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "已讀取"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "傳送已暫停"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "傳送失敗"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "顯示密碼"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "正在載入"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "清除"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "你的主要裝置負責管理已連結的裝置，最多可連結 5 個裝置。"
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "只能於你的主要裝置上管理帳戶設定和備份。"
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "只能於你的主要裝置上管理帳戶設定和「Signal 安全備份」。"
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "更多操作"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "新增至「最愛」"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "從「最愛」中移除"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "複製連結"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "已封存聊天"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "更多操作"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "新增聊天資料夾"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal 只能在透過電話號碼與對方建立聯繫的聊天中自動進行加密驗證。如果聊天是以用戶名稱或共同的群組開始，請比較前一畫面的數字或掃描對方裝置上的二維碼，以驗證端對端加密。"
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "好的"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "你與此人交換訊息後，會為其建立一個安全碼。"
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal 現在可自動驗證加密"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "對於透過電話號碼建立聯繫的聯絡人，Signal 會透過稱為「金鑰透明度」的程序，自動確認聯絡對象是否安全。為了增加安全性，你仍然可以使用二維碼或比對安全碼手動驗證聯絡人。"
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>對於透過電話號碼建立聯繫的聯絡人，Signal 會透過稱為「金鑰透明度」的程序，自動確認聯絡對象是否安全。</paragraph><paragraph>為了增加安全性，你仍然可以使用二維碼或比對安全碼手動驗證聯絡人。</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "新增了 {chatFolderName} 資料夾"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "已成功與新裝置「{name}」連結"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "已解除連結「{name}」"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "裝置名稱已更新"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "訊息同步完成"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "你無法同時選擇相片、影片以及檔案。"
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "由於影片檔案太大，無法發送此檔案。你僅可發送最多 {limit,number}{units} 的影片檔案。"
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "由於影片超過 {maxDuration}，因此無法傳送"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "無法上傳所選附件。"
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "傳送訊息"
-  },
-  "icu:home": {
-    "messageformat": "住家"
-  },
-  "icu:work": {
-    "messageformat": "工作"
-  },
-  "icu:mobile": {
-    "messageformat": "手機"
-  },
-  "icu:email": {
-    "messageformat": "電子郵件"
-  },
-  "icu:phone": {
-    "messageformat": "電話"
-  },
-  "icu:address": {
-    "messageformat": "地址"
   },
   "icu:poBox": {
     "messageformat": "郵政信箱"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "當自動銷毀訊息時限已到和從聊天中被移除時，系統會將其解除釘選。"
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "好的"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, other {已釘選的訊息}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "取消"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "密封寄件人"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "允許任何人"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "對非聯絡人及您未有向其分享個人資料的人所傳入的訊息啟用密封寄件人。 <learnMoreLink>了解更多</learnMoreLink>。"
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "顯示狀態圖示"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "這將刪除你的帳戶資訊、個人資料及所有訊息。您也將被移出所有 Signal 群組。完成處理後，應用程式將會關閉。"
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "刪除帳戶"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "這將刪除你的帳戶資訊、個人資料及所有訊息。您也將被移出所有 Signal 群組。"
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "確認你的電話號碼"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "國碼"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "電話號碼"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "刪除"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "您先前安裝的 Signal 桌面版中有過時的資料，如果選擇繼續，它將被刪除，並且將從頭開始。"
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "播放來電音效"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "顯示來電通知"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "啟用來電"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "如果你不再擁有原始訊息，你將無法重新安裝這套貼圖。"
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "要移除貼圖包嗎？"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "這會移除貼圖包。若無連結或貼圖訊息，你將無法再次新增貼圖包。"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "移除"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "全部"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "我的貼圖"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "要隱藏貼圖包嗎？"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "這會移除貼圖包。若無連結或貼圖訊息，你將無法再次新增貼圖包。"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "隱藏"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "新增"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "移除"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "隱藏"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "拖放以重新排列貼圖包"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "沒有表情符號的貼圖"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "查看貼圖詳情"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "貼圖詳情"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "新增至「最愛」"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "從「最愛」中移除"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "由{author}創作的貼圖包"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "已將貼圖新增至「最愛」"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "已將貼圖從「最愛」中移除"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "右鍵點擊貼圖以新增至「最愛」"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, other {你最多只能新增 {count,number} 張貼圖至「最愛」}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "貼圖包已隱藏"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "復原"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "取消隱藏貼圖包"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "檢視貼圖包"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "貼圖包"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "最愛"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "最近使用"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "最近使用"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "最愛"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "精選"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "找不到貼圖"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "新增至「最愛」"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "從「最愛」中移除"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "貼圖預覽"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "由 GIPHY 提供技術支援"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "清除搜尋"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "膚色"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "設定"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "通話設定"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, other {{people,number} 通話中}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "預設"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "預設：{deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "預設：{deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "預設通訊：{deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "將通知設為靜音"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "不必了"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "好的"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "無法編輯訊息"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "投票"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "聯絡人"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "選取聯絡人"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "搜尋"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "沒有聯絡人"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "沒有符合「{searchQuery}」的結果"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "分享聯絡人"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "任何你與其分享此個人檔案的人，都能夠向 {name} 傳送訊息。"
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "傳送給聯絡人"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "編輯名稱"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "編輯名稱"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "前綴"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "名字"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "中間名"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "姓氏"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "後綴"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "機構"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "編輯相片"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "選擇相片"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "聯絡人照片"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "個人檔案相片"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "預設頭像"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "新增附件或投票"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "編輯訊息"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "在徽章計數中包括已靜音的聊天"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "暱稱"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "刪除"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "取消"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "你只能轉寄最多 30 則訊息"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "帳戶"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "已連結的裝置"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "一般"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "系統"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "連結新的裝置"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "驗證你的身份，以連結新裝置。"
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "連結裝置"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "需要驗證以連結新裝置。"
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "已連結的裝置"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "在其他裝置上使用 Signal。你的訊息將同步到已連結裝置。<learnMore>了解更多</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "連結新的裝置"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "已連結的裝置"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "已連結的裝置"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "連結於 {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "上次使用於 {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "開啟選單"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "重新命名"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "解除連結"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "所有裝置上的訊息和聊天資訊均受端對端加密的保護"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "在已連結裝置上的 Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "所有在已連結裝置上的訊息均為私密"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "連結後，Signal 訊息會與桌面版的 Signal 同步。"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "在你的其他裝置上，前往 <linkToSignal>signal.org/download</linkToSignal> 以安裝 Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "編輯裝置名稱"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "解除與「{name}」的連結"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "若您解除連結，此裝置將無法再傳送或接收訊息。"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "解除連結"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "掃描二維碼"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "掃描顯示在裝置上的二維碼以進行連結"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "裝置連結失敗"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "請確認你使用的是 Signal 最新版本，並且是在 Signal 而非其他應用程式內掃描二維碼。"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "重試"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "完成連結"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "轉移訊息紀錄"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "轉移你的文字訊息和最近 45 天的媒體"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "不要轉移"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "任何舊訊息或媒體將不會轉移到你的已連結裝置"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "同步訊息..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "完成 {percentage,number,percent}"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "請勿關閉 Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "正在連結裝置"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "你的裝置正在連結中..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "裝置連結失敗"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "發生一些錯誤！請確認兩部裝置均已連上網路，然後再試一次。"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "聯絡支援團隊"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "了解更多"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "重試"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "儲存空間不足"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "你的裝置沒有足夠的儲存空間來轉移訊息。請釋放一些空間然後再試，或在不轉移訊息之下連結你的裝置。"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "訊息同步失敗"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "你的裝置已成功連結，但無法轉移訊息。"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "聯絡支援團隊"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "了解更多"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "繼續"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "訊息同步失敗"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "你的訊息無法轉移到已連結裝置。你可以嘗試重新連結並再次轉移，或繼續而不轉移訊息紀錄。"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "不轉移並繼續"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "重試"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "是否包含除錯日誌？"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "提供除錯日誌可協助我們診斷並修正問題，而且不包含識別資料。這是選擇性的。"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "包含除錯記錄"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "查看"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "不必了"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "聯絡支援團隊"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "PIN 碼提醒"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "隨著時間過去，詢問您的次數會減少"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "註冊鎖定"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "聲音"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "應用程式徽章"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "未讀通知標記"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal 桌面無法更新，但有一個新版本可供使用。前往 {downloadUrl} 並手動安裝新版本，然後聯絡支援或提交有關此問題的程式錯誤。"
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal 標誌"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "保護你的隱私。"
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "讓你在所有訊息中都能安然做自己。"
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "連結你的帳戶"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "更多選項"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal 是一個非營利組織"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "服務條款與隱私政策"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "更多選項"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "建立新帳戶"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "使用你的電話號碼建立一個新的 Signal 帳戶。"
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Signal 標誌"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "好"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "註冊時遇到困難？"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "請確保你的電話已有行動電話收訊，以接收短訊或來電"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "確認你可以接收該號碼的來電"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "檢查你輸入的電話號碼是否正確"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "如你仍無法註冊，請依照這些<troubleshootingLink>疑難排解步驟</troubleshootingLink>進行，或<contactSupportLink>聯絡支援團隊</contactSupportLink>。"
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "設定您的個人資料"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "下載附件"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "更多操作"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "啟用已讀標記，看看誰瀏覽了你的限時動態。在你的行動裝置上開啟 Signal 應用程式，然後前往「設定」 >「限時動態」"
@@ -9141,19 +9558,16 @@
     "messageformat": "細微的調整、問題修復和效能改善。感謝各位使用 Signal！",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "幸好有幾項效能優化，在進行視訊通話時，你的 CPU 會稍微輕鬆一點。"
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Signal 桌面版現已支援聯絡人共享功能，因此你只需持續注視電腦螢幕，而無需實際觸碰手機。"
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "此外，我們還新增了一個方便的捷徑，當你嘗試加入視訊通話時，若 Signal 沒有權限存取相機，即可透過此捷徑開啟 Windows 的系統設定。想讓別人看見你，現在更容易。"
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "為已連結的音訊裝置提升操作體驗與效能。"
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "訊息資料夾和搜尋介面現已支援「未讀」篩選器，讓你能輕鬆查看錯過的內容。"
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "在網絡狀況不佳的情況下，提升了上傳的可靠性。謝謝，<GH3mmmbulus></GH3mmmbulus>！"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "「(N)」捷徑正確對應倒讚表情符號。為<lnicola></lnicola>修復錯誤按讚。"
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "你常用的貼圖現在有固定位置可以長期貼住。將任何貼圖新增至「最愛」清單，你就可以輕輕鬆鬆繼續使用喜愛的貼圖。"
   }
 }

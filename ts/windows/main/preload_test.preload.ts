@@ -106,12 +106,20 @@ window.testUtilities = {
       callLinks: [],
       callHistory: [],
       callHistoryUnreadCountsByConversationId: {},
+      account: {
+        defaultBubbleColor: null,
+      },
+      customChatColors: [],
       chatFolders: [],
       emojis: {
         recentEmojis: [],
       },
       gifs: {
         recentGifs: [],
+      },
+      linkedDevices: {
+        workflow: undefined,
+        devices: undefined,
       },
       mainWindowStats: {
         isFullScreen: false,
@@ -143,7 +151,9 @@ window.testUtilities = {
         installedPack: null,
         packs: {},
         recentStickers: [],
+        favoriteStickers: [],
         blessedPacks: {},
+        hiddenPackIds: [],
         stickerManagerTab: 'all',
       },
       theme: ThemeType.dark,

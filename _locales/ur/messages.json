@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "زیر التواء"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "ہیو"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "سنترپتی"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "روشنی کی سطح"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "واپس جائیں"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "بند کریں"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "لوڈ ہو رہا ہے"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "پلے کریں"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "وقفہ کریں"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "ڈاؤن لوڈ کریں"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "ڈاؤن لوڈ منسوخ کریں"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "بھیج رہا ہے"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "بھیجا"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "ڈیلیور کر دیا گیا"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "پڑھیں"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "بھیجنا روکا ہوا ہے"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "بھیجنے میں ناکام"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "پاسورڈ ظاہر کریں"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "لوڈ ہو رہا ہے"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "صاف"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "آپ کی پرائمری ڈیوائس لنک کردہ کو منظم کرتی ہے، نیز آپ 5 تک ڈیوائسز کو لنک کر سکتے ہیں۔"
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "اکاؤنٹ کی سیٹنگز اور بیک اپس کا نظم صرف آپ کی پرائمری ڈیوائس پر کیا جا سکتا ہے۔"
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "اکاؤنٹ کی سیٹنگز اور Signal محفوظ بیک اپس کا نظم صرف آپ کی پرائمری ڈیوائس پر ہی کیا جا سکتا ہے۔"
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "مزید افعال"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "پسندیدہ میں شامل کریں"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "پسندیدہ میں سے ہٹائیں"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "لنک کاپی کریں"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "آرکائیو کردہ چیٹس"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "مزید افعال"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "چیٹ فولڈر شامل کریں"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal چیٹس میں انکرپشن کی خودکار تصدیق صرف اس وقت کر سکتا ہے جب آپ کسی کے ساتھ فون نمبر کے ذریعے مربوط ہوں۔ اگر چیٹ کسی یوزر نیم کے ساتھ یا کسی مشترکہ گروپ میں شروع کی گئی تھی، تو پچھلی اسکرین پر موجود نمبرز کا موازنہ کر کے یا ان کی ڈیوائس پر کوڈ اسکین کر کے آخر سے آخر تک انکرپشن کی تصدیق کریں۔"
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "ٹھیک ہے"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "اس شخص کے ساتھ میسجز کا تبادلہ کرنے کے بعد اس کے ساتھ ایک حفاظتی نمبر تخلیق کیا جائے گا۔"
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "اب Signal خودکار طور پر انکرپشن کی تصدیق کر سکتا ہے"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "ان رابطوں کے لیے جن کے ساتھ آپ فون نمبر کے ذریعے مربوط ہیں، Signal خود کار طور پر کیی ٹرانسپیرینسی نامی طریقہ کار استعمال کرتے ہوئے یہ تصدیق کر سکتا ہے کہ آیا کنیکشن محفوظ ہے۔ اضافی تحفظ کے لیے، آپ اب بھی کنیکشنز کی دستی طور پر QR کوڈ یا حفاظتی نمبر کا موازنہ کر کے تصدیق کر سکتے ہیں۔"
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>ان رابطوں کے لیے جن کے ساتھ آپ فون نمبر کے ذریعے مربوط ہیں، Signal خود کار طور پر کیی ٹرانسپیرینسی نامی طریقہ کار استعمال کرتے ہوئے یہ تصدیق کر سکتا ہے کہ آیا کنیکشن محفوظ ہے۔</paragraph><paragraph>اضافی تحفظ کے لیے، آپ اب بھی دستی طور پر QR کوڈ استعمال کر کے یا حفاظتی نمبرز کا موازنہ کر کے کنیکشنز کی تصدیق کر سکتے ہیں۔</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} فولڈر شامل کیا گیا"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "نئی ڈیوائس \"{name}\" کامیابی سے لنک ہو گئی ہے"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" کو غیر مربوط کیا گیا"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "ڈیوائس کا نام اپ ڈیٹ ہو گیا"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "میسج سنک کا عمل مکمل ہو گیا ہے"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "آپ فائلز کے ساتھ تصاویر اور ویڈیوز منتخب نہیں کر سکتے۔"
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "یہ ویڈیو فائل نہیں بھیجی جا سکتی کیونکہ یہ بہت بڑی ہے۔ آپ {limit,number}{units} تک کی ویڈیو فائلز بھیج سکتے ہیں۔"
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "ویڈیو نہیں بھیجی جا سکتی کیونکہ اس کا دورانیہ {maxDuration} سے زیادہ ہے"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "منتخب کردہ اٹیچمنٹ لوڈ ہونے کے قابل نہیں ہے۔"
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "پیغام بھیج دیا"
-  },
-  "icu:home": {
-    "messageformat": "گھر"
-  },
-  "icu:work": {
-    "messageformat": "کام"
-  },
-  "icu:mobile": {
-    "messageformat": "موبائل"
-  },
-  "icu:email": {
-    "messageformat": "ای میل"
-  },
-  "icu:phone": {
-    "messageformat": "فون"
-  },
-  "icu:address": {
-    "messageformat": "پتہ"
   },
   "icu:poBox": {
     "messageformat": "پی او باکس"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "جب غائب ہونے والے میسجز کا ٹائمر ختم ہو جائے گا اور میسج چیٹ سے ہٹا دیا جائے گا تو وہ اَن پِن ہو جائیں گے۔"
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "ٹھیک ہے"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {پِن کردہ میسج} other {پِن کردہ میسجز}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "منسوخ کریں"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "مہر بند بھیجنے والا"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "کسی سے اجازت دیں"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "غیر رابطوں اور ان لوگوں کی طرف سے آنے والے پیغامات کے لئے مہر بند مرسل کو اہل بنائیں جن کے ساتھ آپ نے اپنا پروفائل اشتراک نہیں کیا ہے۔ <learnMoreLink>مزید جانیں</learnMoreLink>۔"
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "حیثیت کا آئیکن دکھائیں"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "اس سے آپ کے اکاؤنٹ کی معلومات، پروفائل اور آپ کے سارے میسجز حذف ہو جائیں گے۔ آپ کو Signal کے تمام گروپس سے بھی ہٹا دیا جائے گا۔ اس پراسیس کے مکمل ہونے کے بعد ایپ بند ہو جائے گی۔"
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "اکاؤنٹ حذف کریں"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "اس سے آپ کے اکاؤنٹ کی معلومات، پروفائل اور آپ کے سارے میسجز حذف ہو جائیں گے۔ آپ کو Signal کے تمام گروپس سے بھی ہٹا دیا جائے گا۔"
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "اپنے فون نمبر کی تصدیق کریں"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "ملک کا کوڈ"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "فون نمبر"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "حذف کریں"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "آپ کے پاس Signal Desktop کی پہلے والی تنصیب سے متروک ڈیٹا ہے۔ اگر آپ جاری رکھنے کا انتخاب کرتے ہیں تو ، اسے حذف کردیا جائے گا اور آپ شروع سے ہی شروع ہوجائیں گے۔"
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "کالنگ کی دھنیں چلائیں"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "کالوں کیلئے اطلاعات دکھائیں"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "آنے والی کالیں آن کریں"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "اگر آپ کے پاس پیغام کا ذریعہ نہیں ہے تو آپ اس اسٹیکر پیک کو دوبارہ انسٹال نہیں کرسکتے ہیں۔"
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "اسٹیکر پیک ہٹائیں؟"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "یہ اسٹیکر پیک ہٹا دے گا۔ آپ اسے کسی لنک یا اسٹیکر میسج کے بغیر دوبارہ شامل نہیں کر سکتے۔"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "ہٹا دیں"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "تمام"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "میرے اسٹیکرز"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "اسٹیکر کا پیک چھپائیں؟"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "یہ اسٹیکر پیک ہٹا دے گا۔ آپ اسے کسی لنک یا اسٹیکر میسج کے بغیر دوبارہ شامل نہیں کر سکتے۔"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "پوشیدہ کریں"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "شامل کریں"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "ہٹا دیں"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "پوشیدہ کریں"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "اسٹیکر پیک کو دوبارہ ترتیب دینے کے لیے ڈریگ کریں"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "ایموجی کے بغیر اسٹیکر"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "اسٹیکر کی تفصیلات دیکھیں"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "اسٹیکر کی تفصیلات"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "پسندیدہ میں شامل کریں"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "پسندیدہ میں سے ہٹائیں"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "اسٹیکر پیک منجانب {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "پسندیدہ میں اسٹیکر شامل کیا گیا"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "پسندیدہ میں سے اسٹیکر ہٹا دیا گیا"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "اسٹیکر کو پسندیدہ میں شامل کرنے کے لیے اس پر دائیں جانب کلک کریں"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {آپ پسندیدہ میں صرف {count,number} اسٹیکر شامل کر سکتے ہیں} other {آپ پسندیدہ میں صرف {count,number} اسٹیکرز شامل کر سکتے ہیں}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "اسٹیکر پیک چھپا دیا گیا ہے"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "کالعدم کریں"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "اسٹیکر پیک غیر مخفی کر دیا گیا ہے"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "پیک دیکھیں"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "اسٹیکر پیکس"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "پسندیدہ"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "حالیہ استعمال شدہ"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "حالیہ استعمال شدہ"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "پسندیدہ"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "فیچر کردہ"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "کوئی اسٹیکر نہیں ملا"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "پسندیدہ میں شامل کریں"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "پسندیدہ میں سے ہٹائیں"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "اسٹکر کا پری ویو"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "GIPHY کی جانب سے معاون یافتہ"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "تلاش صاف کریں"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "اسکن ٹون"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "ترتیبات"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "کال کی ترتیبات"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {کال میں {people,number}} other {کال میں {people,number}}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "پہلے سے طے شدہ"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "ڈیفالٹ: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "ڈیفالٹ: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "ڈیفالٹ مواصلات: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "اطلاعات کو خاموش کریں"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "نہیں شکریہ"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "ٹھیک ہے"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "میسج میں ترمیم نہیں کی سکتی"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "پول"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "رابطہ"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "رابطہ منتخب کریں"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "تلا ‎ش کر یں"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "کوئی رابطے نہیں ہیں"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "\"{searchQuery}\" کے لیے کوئی نتائج نہیں ہیں"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "رابطہ کا اشتراک کریں"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "آپ جس بھی شخص کے ساتھ یہ پروفائل شیئر کریں گے وہ {name} کو میسج بھیج سکے گا۔"
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "کونٹیکٹ بھیجیں"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "نام ایڈٹ کریں"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "نام ایڈٹ کریں"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "سابقہ"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "پہلا نام"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "دوسرا ذاتی نام"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "آخری نام"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "لاحقہ"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "تنظیم"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "تصویر میں ترمیم کریں"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "ایک تصویر منتخب کریں"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "رابطہ تصویر"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "پروفائل کی تصویر"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "ڈیفالٹ اوتار"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "اٹیچمنٹ یا رائے شماری شامل کریں"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "میسج میں ترمیم کریں"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "بیج کاؤنٹ میں خاموش کردہ چیٹس شامل کریں"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "عرفی نام"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "حذف کریں"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "منسوخ کریں"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "آپ صرف 30 میسجز تک فارورڈ کر سکتے ہیں"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "اکاؤنٹ"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "ڈیوائس منسلک ہو چکی"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "عام"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "نظام"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "ایک نئی ڈیوائس لنک کریں"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "نئی ڈیوائس لنک کرنے کے لیے اپنی شناخت کی تصدیق کریں۔"
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "ایک ڈیوائس لنک کریں"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "نئی ڈیوائس لنک کرنے کے لیے توثیق ضروری ہے۔"
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "منسلک مشینیں"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "کسی دوسری ڈیوائس پر Signal استعمال کریں۔ آپ کے میسجز آپ کی لنک کردہ ڈیوائسز کے ساتھ ہم وقت ساز ہو جائیں گے۔ <learnMore>مزید جانیں</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "ایک نئی ڈیوائس لنک کریں"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "منسلک مشینیں"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "لنک کردہ ڈیوائس"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "منسلک {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "آخری فعال {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "مینو کھولیں"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "نام تبدیل کریں"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "غیر منسلک"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "تمام ڈیوائسز پر میسجز اور چیٹس کی معلومات اینڈ ٹو اینڈ انکرپشن کے ذریعے محفوظ شدہ ہیں"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "لنک کردہ ڈیوائس پر Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "لنک کردہ ڈیوائسز پر تمام میسجنگ نجی ہے"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "لنک ہونے کے بعد Signal کے میسجز آپ کے ڈیسک ٹاپ پر موجود Signal کے ساتھ ہم وقت ساز ہو جاتے ہیں۔"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "اپنی دوسری ڈیوائس پر، Signal انسٹال کرنے کے لیے <linkToSignal>signal.org/download</linkToSignal> ملاحظہ کریں"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "ڈیوائس کے نام میں ترمیم کریں"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "\"{name}\" کو ان لنک کریں"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "یہ ڈیوائس اگر غیر منسلک ہے تو یہ مزید پیغامات بھیجنے اور وصول کرنے کے قابل نہیں۔"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "غیر منسلک"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "QR کوڈ سکین کریں"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "لنک آپ ڈیوائس پر ڈسپلیڈ کر رہے ہیں QR کوڈ سکین کریں"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "مشین لنک کرنے میں ناکامی"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "یقینی بنائیں کہ آپ Signal کا تازہ ترین ورژن استعمال کر رہے ہیں اور QR کوڈ کو کسی دوسری ایپ کے بجائے خود Signal کے اندر سے اسکین کر رہے ہیں۔"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "دوبارہ کوشش کریں"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "منسلک ہونا ختم کریں"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "میسج ہسٹری ٹرانسفر کریں"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "اپنے ٹیکسٹ میسجز اور اپنے پچھلے 45 دنوں کے میڈیا کو ٹرانسفر کریں"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "ٹرانسفر نہیں کریں"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "آپ کی لنک کردہ ڈیوائس پر پرانے میسجز یا میڈیا ٹرانسفر نہیں کیا جائے گا"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "میسجز ہم وقت ساز کیے جا رہے ہیں..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} مکمل ہو گیا ہے"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Signal کو بند مت کریں"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "ڈیوائس منسلک ہورہی ہے"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "آپ کی ڈیوائس لنک کی جا رہی ہے..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "مشین لنک کرنے میں ناکامی"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "کچھ غلط ہو گیا! براہ کرم یقینی بنائیں کہ دونوں ڈیوائسز انٹرنیٹ سے منسلک ہوں اور پھر دوبارہ کوشش کریں۔"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "سپورٹ سے رابطہ کریں"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "مزید جانیں"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "دوبارہ کوشش کریں"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "اسٹوریج کے لیے جگہ ناکافی ہے"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "آپ کے پاس اپنے میسجز کو اپنی ڈیوائس میں ٹرانسفر کرنے کے لیے مطلوبہ خالی اسٹوریج موجود نہیں ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں، یا اپنے میسجز کو ٹرانسفر کیے بغیر اپنی ڈیوائس کو لنک کریں۔"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "میسج سنک ناکام ہو گئی"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "آپ کی ڈیوائس کامیابی سے لنک ہو گئی تھی، لیکن آپ کے میسجز ٹرانسفر نہیں ہو سکے۔"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "سپورٹ سے رابطہ کریں"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "مزید جانیں"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "جاری رکھیں"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "میسج سنک ناکام ہو گئی"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "آپ کے میسجز آپ کی لنک کردہ ڈیوائس پر ٹرانسفر نہیں کیے جا سکے۔ آپ ری لنک کرنے اور دوبارہ ٹرانسفر کرنے کی کوشش کر سکتے ہیں، یا اپنی میسج ہسٹری کو ٹرانسفر کیے بغیر جاری رکھ سکتے ہیں۔"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "منتقلی کے بغیر جاری رکھیں"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "دوبارہ کوشش کریں"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "ڈی بگ لاگ شامل کریں؟"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "آپ کے ڈی بگ لاگ شامل کرنے سے ہمیں مسئلے کی نشاندہی اور اسے حل کرنے میں مدد ملتی ہے اور اس میں شناخت ظاہر کرنے والی معلومات شامل نہیں ہوتیں۔ یہ اختیاری ہے۔"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "ڈیبگ لاگ شامل کریں"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "ویو"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "نہیں شکریہ"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "سپورٹ سے رابطہ کریں"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "PIN یاددہانی"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "وقت کے ساتھ آپ سے کم پوچھا جائے گا"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "رجسٹریشن لاک"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "آوازیں"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "ایپ بیج"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "بغیر پڑھے ہوئے بیجز"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal ڈیسک ٹاپ اپ ڈیٹ ہونے میں ناکام، تاہم ایک نیا ورژن دستیاب ہے۔ {downloadUrl} پر جائیں اور دستی طور پر نیا ورژن انسٹال کریں، پھر یا تو سپورٹ سے رابطہ کریں یا اس مسئلے سے متعلق نقص فائل کریں۔"
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal لوگو"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "ہر جگہ اپنی پرائیویسی کا تحفظ یقینی بنائیں۔"
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "ہر میسج میں اپنی اصل شخصیت برقرار رکھیں۔"
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "اپنا اکاؤنٹ لنک کریں"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "مزید آپشنز"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal ایک غیر منافع بخش ایپ ہے"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "شراٰئط اور پرائیویسی پالیسی"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "مزید آپشنز"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "نیا اکاؤنٹ بنائیں"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "اپنا فون نمبر استعمال کر کے Signal کا ایک نیا اکاؤنٹ بنائیں۔"
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Signal لوگو"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "رجسٹر کرنے میں دشواری کا سامنا ہے؟"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "اس بات کو یقینی بنائیں کہ اپنا SMS یا کال موصول کرنے کے لیے آپ کے فون میں سیلولر سگنل موجود ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "تصدیق کریں کہ آپ نمبر پر فون کال موصول کر سکتے ہیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "چیک کریں کہ آپ نے اپنا فون نمبر درست طریقے سے درج کیا ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "اگر آپ اب بھی رجسٹر نہیں کر پا رہے ہیں، تو <troubleshootingLink>نقص ازالہ کاری کے اقدامات</troubleshootingLink> پر عمل کریں یا <contactSupportLink>سپورٹ سے رابطہ کریں</contactSupportLink>۔"
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "اپنی پروفائل کو ترتیب دیں"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "منسلک مواد ڈاؤن لوڈ کریں"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "مزید افعال"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "میسج پڑھنے کا ثبوت فعال کریں تاکہ دیکھ سکیں کس نے آپ کی سٹوریز دیکھی ہیں۔ اپنی موبائل ڈیوائس پر Signal ایپ کھولیں اور سیٹنگز > سٹوریز پر نیویگیٹ کریں۔"
@@ -9141,19 +9558,16 @@
     "messageformat": "معمولی تبدیلیاں کی گئیں، بگ ٹھیک کیے گئے، اور کارکردگی اور بھی بہتر بنائی گئی ہے۔ Signal استعمال کرنے کے لیے شکریہ!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "ویڈیو کالز کی کارکردگی میں بہتریوں کی بدولت ویڈیو کالز کے دوران آپ کے CPU پر لوڈ کم رہے گا (چاہے آپ نہ بھی مسکرائیں)۔"
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Signal ڈیسک ٹاپ اب رابطے شیئر کرنے کے لیے معاونت کرتا ہے، تاکہ آپ کی نظریں کمپیوٹر سکرین پر رہیں اور آپ کو سمارٹ فون نہ اٹھانا پڑے۔"
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "ہم نے ایک آسان شارٹ کٹ بھی شامل کیا ہے تاکہ اگر آپ کسی ویڈیو کال میں شامل ہونے کی کوشش کریں اور Signal کو کیمرے تک رسائی کی اجازت نہ ہو تو آپ ونڈوز پر اپنے سسٹم کی سیٹنگز کھول سکیں۔ آپ اب یہ آسانی سے جان سکتے ہیں کہ لوگوں کو دکھانے کے لیے آپ کو کیا کرنا ہے۔"
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "منسلک آڈیو ڈیوائسز کے انتظام اور کارکردگی میں بہتری لائی گئی ہے۔"
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "اب غیر پڑھے گئے میسج کا فلٹر میسج فولڈرز اور سرچ انٹرفیس میں بھی سپورٹ کردہ ہے تاکہ آپ کو فوری پتہ چل جائے کہ آپ سے کیا چھوٹ گیا ہے۔"
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "خراب نیٹ ورک کی صورتِ حال اپ لوڈ کے عمل کو مزید قابلِ اعتماد بنایا گیا ہے۔ شکریہ، <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "&quot;(N)&quot; شارٹ کٹ اب درست طور پر ناپسندیدگی کے اظہار والے ایموجی (thumbs down) پر لے جاتا ہے۔ نقص ٹھیک کرنے پر <lnicola></lnicola> کو داد۔"
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "اب آپ کے پسندیدہ اسٹیکرز ایک نئی جگہ پر ہوں گے۔ کسی بھی اسٹیکر کو اپنی پسندیدہ کی فہرست میں شامل کریں تاکہ آپ آسانی سے شیئر کر سکیں۔"
   }
 }

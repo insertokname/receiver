@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 import type { JSX } from 'react';
 
 import { ProfileEditor } from '../../components/ProfileEditor.dom.tsx';
+import { saveAttachmentToDisk } from '../../util/migrations.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useToastActions } from '../ducks/toast.preload.ts';
 import { useUsernameActions } from '../ducks/username.preload.ts';
@@ -33,7 +34,7 @@ import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 
 import type { ProfileEditorPage } from '../../types/Nav.std.ts';
 import type { SmartUsernameEditorProps } from './UsernameEditor.preload.tsx';
-import { AxoConfirmDialog } from '../../axo/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
 
 function renderUsernameEditor(props: SmartUsernameEditorProps): JSX.Element {
   return <SmartUsernameEditor {...props} />;
@@ -69,7 +70,6 @@ export const SmartProfileEditor = memo(function SmartProfileEditor() {
     deleteAvatarFromDisk,
     myProfileChanged,
     replaceAvatar,
-    saveAttachment,
     saveAvatarToDisk,
     setProfileUpdateError,
   } = useConversationsActions();
@@ -141,7 +141,7 @@ export const SmartProfileEditor = memo(function SmartProfileEditor() {
         renderUsernameEditor={renderUsernameEditor}
         replaceAvatar={replaceAvatar}
         resetUsernameLink={resetUsernameLink}
-        saveAttachment={saveAttachment}
+        saveAttachmentToDisk={saveAttachmentToDisk}
         saveAvatarToDisk={saveAvatarToDisk}
         setEditState={setEditState}
         setUsernameEditState={setUsernameEditState}

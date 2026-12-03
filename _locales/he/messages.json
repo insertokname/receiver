@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "ממתין"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "גוון"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "רוויה"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "בהירות"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "הקודם"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "סגירה"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "טוען"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "נגן"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "השהה"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "הורד"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "ביטול הורדה"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "שולח"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "נשלח"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "נשלח"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "נקרא"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "שליחה מושהית"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "נכשל בשליחה"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "הצגת סיסמה"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "טוען"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "נקה"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "המכשיר הראשי שלך מנהל את מה שמקושר, ואפשר לקשר עד 5 מכשירים."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "ניתן לנהל את הגדרות החשבון והגיבויים רק דרך המכשיר הראשי שלך."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "ניתן לנהל את הגדרות החשבון ואת גיבויי Signal המאובטחים רק דרך המכשיר הראשי שלך."
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "עוד פעולות"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "הוספה למועדפים"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "הסרה ממועדפים"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "העתק קישור"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "צ'אטים מאוחסנים בארכיון"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "פעולות נוספות"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "הוספת תיקיית צ׳אט"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal יכולה לאמת אוטומטית את ההצפנה רק הצ׳אטים שבהם החיבור עם הצד השני מתבצע באמצעות מספר טלפון. אם הצ׳אט התחיל באמצעות שם משתמש או קבוצה משותפת, יש לאמת את ההצפנה מקצה לקצה באמצעות השוואת המספרים במסך הקודם או סריקת הקוד במכשיר שלו או שלה."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "בסדר"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "מספר בטיחות ייווצר עם אדם זה אחרי שתחליפו ביניכם הודעות."
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal יכולה כעת לאמת הצפנה באופן אוטומטי"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "עבור אנשי קשר שהחיבור איתם נוצר באמצעות מספר טלפון, Signal יכולה לאשר אוטומטית שהחיבור מאובטח באמצעות שימוש בתהליך הנקרא שקיפות מפתחות. לאבטחה נוספת, עדיין אפשר לאמת חיבורים ידנית באמצעות קוד QR או השוואת מספרי בטיחות."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>עבור אנשי קשר שהחיבור איתם נוצר באמצעות מספר טלפון, Signal יכולה לאשר אוטומטית שהחיבור מאובטח באמצעות שימוש בתהליך שנקרא שקיפות מפתחות.</paragraph><paragraph>לאבטחה משופרת, עדיין אפשר לאמת חיבורים ידנית באמצעות קוד QR או השוואת מספרי בטיחות.</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "תיקיה נוספה: {chatFolderName}"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "מכשיר חדש ״{name}״ קושר בהצלחה"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "בוטל הקישור של ״{name}״"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "שם מכשיר עודכן"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "סנכרון הודעות הושלם"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "אי אפשר לבחור תמונות וסרטונים יחד עם קבצים."
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "לא ניתן לשלוח את קובץ הווידאו הזה כי הוא גדול מדי. אפשר לשלוח קובצי וידאו בגודל של עד {limit,number}{units}."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "לא ניתן לשלוח את הסרטון כי האורך שלו עולה על {maxDuration}"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "לא היה ניתן לטעון את הצרופה הנבחרת."
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "שלח הודעה"
-  },
-  "icu:home": {
-    "messageformat": "בית"
-  },
-  "icu:work": {
-    "messageformat": "עבודה"
-  },
-  "icu:mobile": {
-    "messageformat": "נייד"
-  },
-  "icu:email": {
-    "messageformat": "דוא\"ל"
-  },
-  "icu:phone": {
-    "messageformat": "טלפון"
-  },
-  "icu:address": {
-    "messageformat": "כתובת"
   },
   "icu:poBox": {
     "messageformat": "תא דואר"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "ההצמדה של הודעות נעלמות תבוטל כשהטיימר שלהן יסתיים וההודעה תימחק מהצ'אט."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "בסדר"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {הודעה מוצמדת} two {הודעות מוצמדות} many {הודעות מוצמדות} other {הודעות מוצמדות}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "ביטול"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "שולח אטום"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "התר מכל אחד"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "אפשר שולח אטום עבור הודעות נכנסות מאת אי־אנשי קשר ומאת אנשים איתם לא שיתפת את הפרופיל שלך. <learnMoreLink>למידע נוסף</learnMoreLink>."
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "הראה איקון מעמד"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "זה ימחק את מידע החשבון שלך, את הפרופיל שלך ואת כל ההודעות שלך. זה גם יסיר אתך מכל קבוצות Signal. האפליקציה תיסגר לאחר השלמת התהליך."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "מחיקת חשבון"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "זה ימחק את מידע החשבון שלך, את הפרופיל שלך ואת כל ההודעות שלך. זה גם יסיר אותך מכל קבוצות Signal."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "יש לאמת את מספר הטלפון שלך"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "קוד מדינה"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "מספר טלפון"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "מחיקה"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "יש לך נתונים מיושנים מהתקנה קודמת של Signal Desktop. אם בא לך להמשיך, הם יימחקו ו–Signal תתחיל מאפס."
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "נגן צלצול שיחה"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "הראה התראות לגבי שיחות"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "אפשר שיחות נכנסות"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "ייתכן שלא תוכל להתקין מחדש חבילת מדבקות זו אם אין לך עוד את הודעת המקור."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "להסיר חבילת סטיקרים?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "זה יסיר את חבילת הסטיקרים. לא תהיה לך אפשרות להוסיף אותה שוב בלי לינק או הודעת סטיקר."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "הסרה"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "הכל"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "הסטיקרים שלי"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "להסתיר חבילת סטיקרים?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "זה יסיר את חבילת הסטיקרים. לא תהיה לך אפשרות להוסיף אותה שוב בלי לינק או הודעת סטיקר."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "הסתר"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "הוסף"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "הסרה"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "הסתר"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "יש לגרור כדי לסדר מחדש חבילת סטיקרים"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "סטיקר בלי אימוג׳י"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "הצגת פרטי סטיקר"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "פרטי סטיקר"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "הוספה למועדפים"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "הסרה ממועדפים"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "חבילת סטיקרים מאת {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "הסטיקר נוסף למועדפים"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "הסטיקר הוסר מהמועדפים"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "קליק ימני על סטיקר יוסיף אותו למועדפים"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {אפשר להוסיף רק סטיקר {count,number} למועדפים} two {אפשר להוסיף רק {count,number} סטיקרים למועדפים} many {אפשר להוסיף רק {count,number} סטיקרים למועדפים} other {אפשר להוסיף רק {count,number} סטיקרים למועדפים}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "חבילת סטיקרים מוסתרת"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "בטל עשייה"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "בוטלה הסתרת חבילת סטיקרים"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "הצגת חבילה"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "חבילות סטיקרים"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "מועדפים"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "בשימוש לאחרונה"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "בשימוש לאחרונה"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "מועדפים"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "מומלצים"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "לא נמצאו מדבקות"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "הוספה למועדפים"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "הסרה ממועדפים"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "תצוגה מקדימה של סטיקר"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "מופעל באמצעות GIPHY"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "נקה חיפוש"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "גוון עור"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "הגדרות"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "הגדרות שיחה"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {{people,number} בשיחה} two {{people,number} בשיחה} many {{people,number} בשיחה} other {{people,number} בשיחה}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "ברירת מחדל"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "ברירת מחדל: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "ברירת מחדל: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "ברירת מחדל לתקשורת: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "השתקת התראות"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "לא תודה"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "בסדר"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "לא ניתן לערוך הודעה"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "סקר"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "איש קשר"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "בחר איש קשר"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "חיפוש"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "אין אנשי קשר"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "אין תוצאות עבור ״{searchQuery}״"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "שיתוף איש קשר"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "כל מי שהפרופיל הזה ישותף איתו יוכל לשלוח הודעה אל {name}."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "שליחת איש קשר"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "עריכת שם"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "עריכת שם"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "קידומת"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "שם פרטי"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "שם אמצעי"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "שם משפחה"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "סיומת"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "ארגון"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "ערוך תמונה"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "בחירת תמונה"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "תמונת איש קשר"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "תמונת פרופיל"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "אווטאר ברירת מחדל"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "הוספת קובץ מצורף או סקר"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "עריכת הודעה"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "כלילת צ'אטים מושתקים בספירת התג"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "כינוי"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "מחיקה"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "ביטול"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "אפשר להעביר רק עד 30 הודעות"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "חשבון"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "מכשירים מקושרים"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "כללי"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "מערכת"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "קישור מכשיר חדש"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "יש לאמת את הזהות שלך כדי לקשר מכשיר חדש."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "קישור מכשיר"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "נדרש אימות כדי לקשר מכשיר חדש."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "מכשירים מקושרים"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "אפשר להשתמש ב–Signal במכשיר אחר. ההודעות שלך יסונכרנו עם המכשירים המקושרים שלך. <learnMore>למידע נוסף</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "קישור מכשיר חדש"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "מכשירים מקושרים"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "מכשיר מקושר"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "קושר {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "פעיל בפעם האחרונה {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "פתיחת תפריט"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "שינוי שם"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "בטל קישור"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "הודעות ופרטי צ׳אט מוגנים באמצעות הצפנה מקצה לקצה בכל המכשירים"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal במכשיר מקושר"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "כל התכתבות במכשירים המקושרים היא פרטית"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "הודעות Signal יסונכרנו עם Signal בשולחן העבודה שלך אחרי שהוא יקושר."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "במכשיר האחר שלך, יש לבקר בכתובת <linkToSignal>signal.org/download</linkToSignal> כדי להתקין את Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "עריכת שם מכשיר"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "לבטל את הקישור של \"{name}\"?"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "מכשיר זה לא יוכל יותר לשלוח או לקבל הודעות אם הוא בלתי מקושר."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "בטל קישור"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "סריקת קוד QR"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "סרוק את קוד ה־QR המוצג במכשיר כדי לקשר"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "קישור מכשיר נכשל"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "חשוב לוודא שיש לך את הגרסה האחרונה של Signal ושסריקת קוד ה–QR מתבצעת מתוך Signal ולא מתוך אפליקציה אחרת."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "נסה שוב"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "סיים לקשר"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "העברת היסטוריית הודעות"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "העברת כל הודעות הטקסט שלך, והעברת המדיה מ–45 הימים האחרונים"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "לא להעביר"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "לא יועברו הודעות או מדיה ישנות למכשיר המקושר שלך"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "מסנכרנים הודעות…"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} הושלמו"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "אין לסגור את Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "מקשר מכשיר"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "מקשרים את המכשיר שלך…"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "קישור מכשיר נכשל"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "משהו השתבש! יש לוודא ששני המכשירים מחוברים לאינטרנט ולנסות שוב."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "יצירת קשר עם התמיכה"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "למידע נוסף"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "נסה שוב"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "אין מספיק מקום אחסון"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "אין לך מספיק שטח אחסון פנוי במכשיר כדי להעביר את ההודעות שלך. כדאי לפנות קצת מקום ולנסות שוב, או לקשר את המכשיר שלך בלי להעביר את ההודעות שלך."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "סנכרון הודעות נכשל"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "המכשיר שלך קושר בהצלחה, אבל לא ניתן היה להעביר את ההודעות שלך."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "יצירת קשר עם התמיכה"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "למידע נוסף"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "המשך"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "סנכרון הודעות נכשל"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "לא ניתן היה להעביר את ההודעות שלך למכשיר המקושר שלך. אפשר לנסות לקשר מחדש ולהעביר שוב, או להמשיך בלי להעביר את היסטוריית ההודעות שלך."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "להמשיך בלי להעביר"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "נסה שוב"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "לכלול יומן ניפוי באגים?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "צירוף יומן ניפוי הבאגים שלך עוזר לנו לאבחן ולתקן את הבעיה ולא מכיל מידע מזהה. זו פעולה אופציונלית — לא חייבים."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "כלול יומן ניפוי תקלים"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "צפיה"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "לא תודה"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "יצירת קשר עם התמיכה"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "תזכורות PIN"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "תישאל לעיתים פחות תכופות עם הזמן"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "נעילת הרשמה"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "צלילים"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "הוספת תג"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "תגי הודעות שלא נקראו"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "העדכון של Signal לשולחן עבודה נכשל, אבל יש גרסה חדשה יותר שזמינה. אפשר ללכת אל {downloadUrl} ולהתקין את הגרסה החדשה באופן ידני, ואז ליצור קשר עם התמיכה או להגיש דיווח על באג לגבי בעיה זו."
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "לוגו Signal"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "פרטיות שהולכת איתך לכל מקום"
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "להיות עצמך בכל הודעה."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "קישור החשבון שלך"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "עוד אפשרויות"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal היא עמותה ללא מטרות רווח."
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "תנאים ומדיניות פרטיות"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "עוד אפשרויות"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "יצירת חשבון חדש"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "יצירת חשבון Signal חדש באמצעות מספר הטלפון שלך."
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "לוגו Signal"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "אישור"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "נתקלת בבעיות בהרשמה?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "כדאי לוודא שלטלפון שלך יש קליטה כדי לקבל את הודעת ה–SMS או השיחה שלך"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "כדאי לוודא שיש לך אפשרות לקבל שיחת טלפון אל המספר"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "כדאי לוודא שהזנת נכון את מספר הטלפון שלך"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "אם עדיין אין לך אפשרות להירשם, יש לבצע את <troubleshootingLink>השלבים האלה לפתרון בעיות</troubleshootingLink> או <contactSupportLink>ליצור קשר עם התמיכה</contactSupportLink>."
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "הגדר את הפרופיל שלך"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "הורד צרופה"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "פעולות נוספות"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "אפשר להפעיל אישורי צפייה כדי לראות מי צפה בסטוריז שלך. יש לפתוח את אפליקציית Signal בנייד ולנווט להגדרות ← סטוריז."
@@ -9141,19 +9558,16 @@
     "messageformat": "התאמות קטנות, תיקוני באגים ושיפורי ביצועים. תודה על השימוש ב-Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "שיפורי ביצועים בשיחות וידאו."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "תמיכה בשיתוף אנשי קשר."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "הוספנו גם קיצור דרך נוח לפתיחת הגדרות המערכת שלך ב–Windows במקרה שניסית להצטרף לשיחת וידאו ול–Signal אין הרשאת גישה למצלמה."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "שיפורים בתמיכה ובביצועים עבור התקני שמע מחוברים."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "עכשיו אפשר לסנן הודעות שלא נקראו גם בתיקיות ההודעות ובממשק החיפוש."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "שיפרנו את אמינות העלאת הקבצים גם בתנאים של חיבור רשת חלש. תודה, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "קיצור הדרך &quot;(N)&quot; מפנה עכשיו כראוי לאימוג׳י האגודל הפונה למטה. תודה על תיקון הבאג, <lnicola></lnicola>."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "עכשיו אפשר להוסיף כל סטיקר לרשימת המועדפים שלך, ככה שיהיה קל למצוא אותו."
   }
 }

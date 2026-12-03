@@ -8,6 +8,8 @@ import { actions as backups } from './ducks/backups.preload.ts';
 import { actions as badges } from './ducks/badges.preload.ts';
 import { actions as callHistory } from './ducks/callHistory.preload.ts';
 import { actions as calling } from './ducks/calling.preload.ts';
+import { actions as account } from './ducks/account.preload.ts';
+import { actions as chatColors } from './ducks/chatColors.preload.ts';
 import { actions as chatFolders } from './ducks/chatFolders.preload.ts';
 import { actions as composer } from './ducks/composer.preload.ts';
 import { actions as conversations } from './ducks/conversations.preload.ts';
@@ -21,6 +23,7 @@ import { actions as inbox } from './ducks/inbox.std.ts';
 import { actions as installer } from './ducks/installer.preload.ts';
 import { actions as items } from './ducks/items.preload.ts';
 import { actions as lightbox } from './ducks/lightbox.preload.ts';
+import { actions as linkedDevices } from './ducks/linkedDevices.preload.ts';
 import { actions as linkPreviews } from './ducks/linkPreviews.preload.ts';
 import { actions as mediaGallery } from './ducks/mediaGallery.preload.ts';
 import { actions as megaphones } from './ducks/megaphones.preload.ts';
@@ -40,6 +43,7 @@ import { actions as username } from './ducks/username.preload.ts';
 import type { ReduxActions } from './types.std.ts';
 
 export const actionCreators: ReduxActions = {
+  account,
   app,
   audioPlayer,
   audioRecorder,
@@ -47,6 +51,7 @@ export const actionCreators: ReduxActions = {
   badges,
   callHistory,
   calling,
+  chatColors,
   chatFolders,
   composer,
   conversations,
@@ -60,6 +65,7 @@ export const actionCreators: ReduxActions = {
   installer,
   items,
   lightbox,
+  linkedDevices,
   linkPreviews,
   mediaGallery,
   megaphones,

@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "Laukiama"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "Atspalvis"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "Sodrumas"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "Šviesumas"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "Atgal"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "Užverti"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "Įkeliama"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "Groti"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "Pristabdyti"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "Atsisiųsti"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "Atšaukti atsisiuntimą"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "Siunčiama"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "Išsiųsta"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "Pristatyta"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "Perskaitytos"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "Siuntimas pristabdytas"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "Nepavyko išsiųsti"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "Rodyti slaptažodį"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "Įkeliama"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "Išvalyti"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "Galite susieti iki 5 įrenginių ir juos tvarkyti pagrindiniame įrenginyje."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "Paskyros nustatymus ir atsargines kopijas tvarkyti galima tik pagrindiniame įrenginyje."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "Paskyros nustatymus ir atsargines kopijas tvarkyti galima tik pagrindiniame įrenginyje."
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "Daugiau veiksmų"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "Pridėti prie mėgstamiausiųjų"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "Pašalinti iš mėgstamiausiųjų"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "Kopijuoti nuorodą"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "Archyvuoti pokalbiai"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "Daugiau veiksmų"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "Pridėti pokalbio aplanką"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "„Signal“ gali automatiškai patvirtinti šifravimą tik tuose pokalbiuose, kur su asmeniu bendraujate turėdami telefono numerį. Jei pokalbis pradėtas turint naudotojo vardą arba bendroje grupėje, patvirtinkite ištisinį šifravimą rankiniu būdu, palygindami ankstesniame ekrane pateiktus skaičius arba nuskaitydami kodą jų įrenginyje."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "Gerai"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Saugumo numeris su šiuo asmeniu bus sukurtas tada, kai vienas kitam parašysite žinutes."
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "„Signal“ dabar gali automatiškai patvirtinti šifravimą"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "Jei su adresatais bendraujate naudodami telefono numerius, „Signal“ automatiškai patvirtins, ar ryšys saugus, pagal rakto skaidrumo procesą. Dėl papildomo saugumo ryšius vis dar galite patvirtinti patys, naudodami QR kodą arba palygindami saugumo numerius."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>Jei su adresatais bendraujate naudodami telefono numerius, „Signal“ automatiškai patvirtins, ar ryšys saugus, pagal rakto skaidrumo procesą.</paragraph><paragraph>Dėl papildomo saugumo ryšius vis dar galite patvirtinti patys, naudodami QR kodą arba palygindami saugumo numerius.</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Pridėtas pokalbis: {chatFolderName}."
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Naujas įrenginys „{name}“ sėkmingai susietas"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "„{name}“ atsietas"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Įrenginio pavadinimas atnaujintas"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Žinutės sinchronizuotos"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Nuotraukų ir vaizdo įrašų negalima pasirinkti kartu su failais."
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "Šio vaizdo įrašo išsiųsti negalima, nes jis per didelis. Galite siųsti vaizdo įrašus iki {limit,number} {units}."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "Negalima siųsti vaizdo įrašo, nes jis ilgesnis kaip {maxDuration}."
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Nepavyko įkelti pasirinkto priedo."
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "Siųsti žinutę"
-  },
-  "icu:home": {
-    "messageformat": "namų"
-  },
-  "icu:work": {
-    "messageformat": "darbo"
-  },
-  "icu:mobile": {
-    "messageformat": "mobilusis"
-  },
-  "icu:email": {
-    "messageformat": "el. paštas"
-  },
-  "icu:phone": {
-    "messageformat": "telefonas"
-  },
-  "icu:address": {
-    "messageformat": "adresas"
   },
   "icu:poBox": {
     "messageformat": "Pašto dėžutė"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Dingstančios žinutės bus atsegtos, kai baigsis joms skirtas laikas – tada žinutė bus pašalinta iš pokalbio."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "Gerai"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Prisegta žinutė} few {Prisegtos žinutės} many {Prisegtos žinutės} other {Prisegtų žinučių}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "Atšaukti"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "Užantspauduotas siuntėjas"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "Leisti nuo bet ko"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "Įjungti užantspauduotą siuntėją gaunamosioms žinutėms nuo asmenų, kurių nėra adresatų sąraše ir žmonių su kuriais nebendrinote savo profilį. <learnMoreLink>Sužinoti daugiau</learnMoreLink>."
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "Rodyti būsenos piktogramą"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "Tai ištrins jūsų paskyros informaciją, profilį ir visas žinutes. Taip pat būsite pašalinti iš visų „Signal“ grupių. Užbaigus šį procesą, programėlė bus užverta."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "Ištrinti paskyrą"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "Tai ištrins jūsų paskyros informaciją, profilį ir visas žinutes. Taip pat būsite pašalinti iš visų „Signal“ grupių."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "Patvirtinkite savo telefono numerį"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "Valstybės kodas"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "Telefono numeris"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "Ištrinti"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Turi nebenaudojamų duomenų, likusių iš ankstesnio „Signal Desktop“ diegimo. Jei pasirinksi tęsti, jie bus ištrinti ir pradėsi viską nuo nulio."
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "Atkurti skambučių garsus"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "Rodyti pranešimus apie skambučius"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "Įjungti gaunamuosius skambučius"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Jei neturite pradinės žinutės, gali būti, kad negalėsite iš naujo įdiegti šio lipdukų paketo."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Pašalinti lipdukų paketą?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Tai pašalins lipdukų paketą. Norint pridėti iš naujo, reikės nuorodos arba lipduko žinutės."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Šalinti"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Visi"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Mano lipdukai"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Slėpti lipdukų paketą?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Tai pašalins lipdukų paketą. Norint pridėti iš naujo, reikės nuorodos arba lipduko žinutės."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Slėpti"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Pridėti"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Šalinti"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Slėpti"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Vilkite norėdami pakeisti lipdukų paketų tvarką"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "Lipdukas be jaustuko"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "Žiūrėti lipduko informaciją"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "Lipduko informacija"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "Pridėti prie mėgstamiausiųjų"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "Pašalinti iš mėgstamiausiųjų"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "{author} lipdukų paketas"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "Lipdukas pridėtas prie mėgstamiausiųjų"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "Lipdukas pašalintas iš mėgstamiausiųjų"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Spustelėkite lipduką dešiniuoju pelės klavišu, kad pridėtumėte prie mėgstamiausiųjų"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {Prie mėgstamiausiųjų galite pridėti tik {count,number} lipduką} few {Prie mėgstamiausiųjų galite pridėti tik {count,number} lipdukus} many {Prie mėgstamiausiųjų galite pridėti tik {count,number} lipduko} other {Prie mėgstamiausiųjų galite pridėti tik {count,number} lipdukų}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Lipdukų paketas paslėptas"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Atšaukti"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Lipdukų paketas nebeslepiamas"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Peržiūrėti paketą"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "Lipdukų paketai"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "Mėgstamiausieji"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "Paskiausi"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "Paskiausi"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "Mėgstamiausieji"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "Pagrindiniai"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "Nerasta jokių lipdukų"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "Pridėti prie mėgstamiausiųjų"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "Pašalinti iš mėgstamiausiųjų"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "Lipduko peržiūra"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "Sukurta naudojant GIPHY"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "Išvalyti paiešką"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "Odos atspalvis"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "Nustatymai"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "Skambučių nustatymai"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {Skambutyje yra {people,number} žmogus} few {Skambutyje yra {people,number} žmonės} many {Skambutyje yra {people,number} žmonių} other {Skambutyje yra {people,number} žmonių}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "Numatytoji"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "Numatytasis: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "Numatytasis: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "Numatytasis susisiekimui: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "Nutildyti pranešimus"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Ne, ačiū"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "Gerai"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Žinutės redaguoti negalima"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "Apklausa"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "Adresatas"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "Pasirinkti kontaktą"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "Ieškoti"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "Jokių adresatų"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "Paieška „{searchQuery}“ be rezultatų"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "Bendrinti adresatą"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "Bet kuris asmuo, su kuriuo pasidalinsite šiuo profiliu, galės rašyti žinutę {name}."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "Siųsti adresatą"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "Redaguoti vardą"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "Redaguoti vardą"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "Priešvardis"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "Vardas"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "Antras vardas"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "Pavardė"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "Povardis"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "Organizacija"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "Taisyti nuotrauką"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "Pasirinkite nuotrauką"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "Adresato nuotrauka"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "Profilio nuotrauka"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "Numatytasis avataras"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "Pridėti priedą arba apklausą"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "Redaguoti žinutę"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "Įtraukti nutildytus pokalbius į ženkliuke rodomą skaičių"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "Slapyvardis"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Ištrinti"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Atšaukti"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Galima persiųsti ne daugiau kaip 30 žinučių"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Paskyra"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Susieti įrenginiai"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Bendra"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Sisteminis"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Susieti naują įrenginį"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Norėdami susieti naują įrenginį patvirtinkite tapatybę."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Susieti įrenginį"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Norint susieti naują įrenginį reikia atlikti autentifikavimą."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Susieti įrenginiai"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Naudokite „Signal“ kitam įrenginyje. Jūsų žinutės bus sinchronizuojamos su susietais įrenginiais. <learnMore>Sužinokite daugiau</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Susieti naują įrenginį"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Susieti įrenginiai"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Susietas įrenginys"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Susietas {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Paskutinį kartą aktyvus {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Atidaryti meniu"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Pervadinti"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Atsieti"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Žinutės ir pokalbių informacija yra visiškai užšifruoti visuose įrenginiuose"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "„Signal“ susietame įrenginyje"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Žinutės visuose susietuose įrenginiuose yra privačios"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "„Signal“ žinutės sinchronizuojamos su „Signal“ jūsų kompiuteryje, kai jis susietas."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Kitame įrenginyje apsilankykite <linkToSignal>signal.org/download</linkToSignal>, kad įdiegtumėte „Signal“"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Redaguoti įrenginio pavadinimą"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Atsieti „{name}“"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Atsiejus šis įrenginys nebegalės siųsti ir gauti žinučių."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Atsieti"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Skenuoti QR kodą"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Norėdami susieti, nuskenuokite įrenginyje rodomą QR kodą"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Įrenginio susiejimas nepavyko"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Įsitikinkite, kad turite naujausią „Signal“ versiją, ir nuskaitėte QR kodą iš „Signal“, o ne kitos programėlės."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Bandyti dar kartą"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Užbaigti susiejimą"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Perkelti žinučių istoriją"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Perkelkite tekstines žinutes ir paskutinių 45 dienų įrašus"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Neperkelti"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Į susietą įrenginį nebus perkeltos jokios senos žinutės ar įrašai"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Sinchronizuojamos žinutės..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} atlikta"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Neuždarykite „Signal“"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Susiejamas įrenginys"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Jūsų įrenginys susiejamas..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Įrenginio susiejimas nepavyko"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Kažkas nutiko! Patikrinkite, ar abu įrenginiai prijungti prie interneto, ir bandykite vėl."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Susisiekti su aptarnavimo komanda"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Sužinoti daugiau"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Bandyti dar kartą"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Nepakanka vietos saugykloje"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Jūsų įrenginyje nėra pakankamai laisvos vietos žinutėms perkelti. Atlaisvinkite vietos ir bandykite dar kartą arba susiekite įrenginį neperkėlę žinučių."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Nepavyko sinchronizuoti žinučių"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Įrenginys sėkmingai susietas, bet nepavyko perkelti žinučių."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Susisiekti su aptarnavimo komanda"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Sužinoti daugiau"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Tęsti"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Nepavyko sinchronizuoti žinučių"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Jūsų žinučių nepavyko perkelti į susietą įrenginį. Galite pabandyti iš naujo susieti ir vėl perkelti arba tęsti neperkėlę žinučių istorijos."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Tęsti neperkėlus"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Bandyti dar kartą"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Įtraukti derinimo žurnalą?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Pridėję derinimo žurnalą padedate mums diagnozuoti ir išspręsti problemą, jame nėra identifikavimo informacijos. Tai neprivaloma."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Įtraukti derinimo žurnalą"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Žiūrėti"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Ne, ačiū"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Susisiekti su aptarnavimo komanda"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "PIN kodo priminimai"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "Bėgant laikui, jūsų bus klausiama vis rečiau"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "Registracijos užraktas"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "Garsai"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "Programėlės ženklelis"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "Neperskaitytų žinučių ženkleliai"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Nepavyko atnaujinti „Signal Desktop“, bet gali atsisiųsti naują versiją. Eik į {downloadUrl} ir įdiek naują versiją rankiniu būdu, o tada kreipkis į aptarnavimo komandą arba pranešk apie šią problemą."
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "„Signal“ logotipas"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "Išsaugokite privatumą visur."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "Būkite savimi kiekvienoje žinutėje."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "Susieti savo paskyrą"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "Daugiau parinkčių"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "„Signal“ yra ne pelno organizacija"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "Sąlygos ir Privatumo politika"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "Daugiau parinkčių"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "Kurti naują paskyrą"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "Susikurkite naują „Signal“ paskyrą naudodami savo telefono numerį."
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "„Signal“ logotipas"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "Gerai"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "Nepavyksta prisiregistruoti?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "Įsitikinkite, kad jūsų telefone yra mobiliojo ryšio signalas, kad gautumėte SMS ar sulauktumėte skambučio"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "Įsitikinkite, kad į šį numerį galima paskambinti."
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "Patikrinkite, ar teisingai įvedėte savo telefono numerį"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "Jei vis dar nepavyksta užsiregistruoti, atlikite šiuos <troubleshootingLink>nesklandumų šalinimo veiksmus</troubleshootingLink> arba <contactSupportLink>kreipkitės į aptarnavimo komandą</contactSupportLink>."
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "Nusistatykite savo profilį"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Atsisiųsti priedą"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Daugiau veiksmų"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Įjunk peržiūrų pranešimus, kad matytum, kas peržiūrėjo tavo istorijas. Atidaryk „Signal“ savo mobiliajame įrenginyje, eik į Nustatymus ir pasirink Istorijas."
@@ -9141,19 +9558,16 @@
     "messageformat": "Smulkūs patobulinimai, klaidų pataisymai ir veikimo pagerinimas. Ačiū, kad naudoji „Signal“!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "Vaizdo skambučių veikimo pagerinimas."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Adresatų bendrinimo palaikymas."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "Be to, pridėjome patogų šaukinį, leidžiantį atverti „Windows“ sistemos nustatymus, jei „Signal“ neturi prieigos prie kameros bandant prisijungti prie vaizdo skambučio."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "Patobulintas susietųjų garso įrenginių tvarkymas ir efektyvumas."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Neperskaitytų pranešimų filtras dabar palaikomas ir žinučių aplankuose bei paieškos sąsajoje."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Patikimesnis įkėlimas esant prasto ryšio sąlygoms. Ačiū, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Šaukinys „(N)“ tinkamai nurodo žemyn nuleisto nykščio jaustuką. Ačiū už pataisymą, <lnicola></lnicola>."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "Dabar į savo mėgstamiausiųjų sąrašą galite pridėti bet kurį lipduką, kad lengvai jį rastumėte."
   }
 }

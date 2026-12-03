@@ -4,12 +4,10 @@
 import { useState } from 'react';
 import { action } from '@storybook/addon-actions';
 import lodash from 'lodash';
-
 import type { Meta, StoryFn } from '@storybook/react';
 import type { MutableRefObject, JSX } from 'react';
-
 import { Preferences } from './Preferences.dom.tsx';
-import { DEFAULT_CONVERSATION_COLOR } from '../types/Colors.std.ts';
+import { DEFAULT_BUBBLE_COLOR } from '../types/ChatStyle.std.ts';
 import { PhoneNumberSharingMode } from '../types/PhoneNumberSharingMode.std.ts';
 import { PhoneNumberDiscoverability } from '../util/phoneNumberDiscoverability.std.ts';
 import { sleep } from '../util/sleep.std.ts';
@@ -36,6 +34,7 @@ import { PreferencesDonations } from './PreferencesDonations.dom.tsx';
 import { strictAssert } from '../util/assert.std.ts';
 import { PreferencesChatFoldersPage } from './preferences/chatFolders/PreferencesChatFoldersPage.dom.tsx';
 import { PreferencesEditChatFolderPage } from './preferences/chatFolders/PreferencesEditChatFoldersPage.dom.tsx';
+import { PreferencesLinkedDevicesPage } from './preferences/linkedDevices/PreferencesLinkedDevicesPage.dom.tsx';
 import { CHAT_FOLDER_DEFAULTS } from '../types/ChatFolder.std.ts';
 import {
   NotificationProfilesHome,
@@ -56,7 +55,7 @@ import type { SettingsLocation } from '../types/Nav.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { PropsType } from './Preferences.dom.tsx';
 import type { WidthBreakpoint } from './_util.std.ts';
-import type { MessageAttributesType } from '../model-types.d.ts';
+import type { MessageAttributesType } from '../model-types.std.ts';
 import type {
   DonationReceipt,
   DonationWorkflow,
@@ -70,6 +69,7 @@ import type { ExternalProps as SmartNotificationProfilesProps } from '../state/s
 import type { NotificationProfileIdString } from '../types/NotificationProfile.std.ts';
 import type { ExportResultType } from '../services/backups/types.std.ts';
 import type { BadgeType } from '../badges/types.std.ts';
+import type { AudioDeviceList } from '@signalapp/ringrtc';
 
 const { shuffle } = lodash;
 
@@ -99,33 +99,39 @@ function conversationSelector(conversationId?: string) {
   return found;
 }
 
-const availableMicrophones = [
-  {
-    name: 'DefAuLt (Headphones)',
-    index: 0,
-    uniqueId: 'Default',
-    i18nKey: 'default_communication_device',
+const availableMicrophones: AudioDeviceList = {
+  devices: [
+    {
+      name: 'DefAuLt (Headphones)',
+      uniqueId: 'Default',
+    },
+  ],
+  defaults: {
+    isWindows: false,
+    device: { name: 'Monitor of UE Boom (Bluetooth)', uniqueId: 'bb.monitor' },
   },
-];
+};
 
-const availableSpeakers = [
-  {
-    name: 'Default',
-    index: 0,
-    uniqueId: 'Default',
-    i18nKey: 'default_communication_device',
+const availableSpeakers: AudioDeviceList = {
+  devices: [
+    {
+      name: 'Default',
+      uniqueId: 'Default',
+    },
+    {
+      name: "Natalie's Airpods (Bluetooth)",
+      uniqueId: 'aa',
+    },
+    {
+      name: 'UE Boom (Bluetooth)',
+      uniqueId: 'bb',
+    },
+  ],
+  defaults: {
+    isWindows: false,
+    device: { name: 'Default', uniqueId: 'Default' },
   },
-  {
-    name: "Natalie's Airpods (Bluetooth)",
-    index: 1,
-    uniqueId: 'aa',
-  },
-  {
-    name: 'UE Boom (Bluetooth)',
-    index: 2,
-    uniqueId: 'bb',
-  },
-];
+};
 
 const validateBackupResult: ExportResultType = {
   attachmentBackupJobs: [],
@@ -139,11 +145,13 @@ const validateBackupResult: ExportResultType = {
     chatFolders: 3,
     chats: 4,
     distributionLists: 5,
+    favoriteStickers: 3,
     messages: 6,
     notificationProfiles: 2,
     skippedConversations: 0,
     skippedMessages: 7,
     installedStickerPacks: 8,
+    hiddenStickerPacks: 2,
     fixedDirectMessages: 9,
     unknownConversationReferences: {},
   },
@@ -252,7 +260,7 @@ function renderProfileEditor(): JSX.Element {
       renderUsernameEditor={() => <div />}
       replaceAvatar={action('replaceAvatar')}
       resetUsernameLink={action('resetUsernameLink')}
-      saveAttachment={action('saveAttachment')}
+      saveAttachmentToDisk={action('saveAttachmentToDisk')}
       saveAvatarToDisk={action('saveAvatarToDisk')}
       setEditState={action('setEditState')}
       setUsernameEditState={action('setUsernameEditState')}
@@ -278,7 +286,7 @@ function renderDonationsPane(props: {
   me: typeof me;
   donationReceipts: ReadonlyArray<DonationReceipt>;
   saveAttachmentToDisk: (options: {
-    data: Uint8Array<ArrayBuffer>;
+    data: { type: 'bytes'; bytes: Iterable<Uint8Array<ArrayBuffer>> };
     name: string;
     baseDir?: string | undefined;
   }) => Promise<{ fullPath: string; name: string } | null>;
@@ -389,6 +397,24 @@ function renderPreferencesEditChatFolderPage(
   );
 }
 
+function renderPreferencesLinkedDevicesPage() {
+  return (
+    <PreferencesLinkedDevicesPage
+      cancelLinking={action('cancelLinking')}
+      devices={[]}
+      i18n={i18n}
+      moveToChoosingTransferMessages={action('moveToChoosingTransferMessages')}
+      refreshDevices={action('refreshDevices')}
+      removeDevice={action('removeDevice')}
+      renameDevice={action('renameDevice')}
+      sendInfoForLink={action('sendInfoForLink')}
+      startLinking={action('startLinking')}
+      theme={ThemeType.light}
+      workflow={undefined}
+    />
+  );
+}
+
 function renderNotificationProfilesCreateFlow(
   props: SmartNotificationProfilesProps
 ): JSX.Element {
@@ -454,36 +480,30 @@ export default {
       {
         deviceId:
           'dfbe6effe70b0611ba0fdc2a9ea3f39f6cb110e6687948f7e5f016c111b7329c',
-        groupId:
-          '63ee218d2446869e40adfc958ff98263e51f74382b0143328ee4826f20a76f47',
-        kind: 'videoinput',
         label: 'FaceTime HD Camera (Built-in) (9fba:bced)',
       },
       {
         deviceId:
           'e2db196a31d50ff9b135299dc0beea67f65b1a25a06d8a4ce76976751bb7a08d',
-        groupId:
-          '218ba7f00d7b1239cca15b9116769e5e7d30cc01104ebf84d667643661e0ecf9',
-        kind: 'videoinput',
         label: 'Logitech Webcam (4e72:9058)',
       },
     ],
-    availableLocales: ['en'],
     availableMicrophones,
     availableSpeakers,
     backupFreeMediaDays: 45,
-    backupLocalBackupsEnabled: false,
     backupSubscriptionStatus: { status: 'not-found' },
     backupTier: null,
     badge: undefined,
     blockedContactCount: 0,
     blockedGroupCount: 0,
     currentChatFoldersCount: 0,
-    customColors: {},
-    defaultConversationColor: DEFAULT_CONVERSATION_COLOR,
+    customChatColors: [],
+    defaultBubbleColor: DEFAULT_BUBBLE_COLOR,
     deviceName: 'Work Windows ME',
     emojiSkinToneDefault: Emoji.SkinTone.None,
     phoneNumber: '+1 555 123-4567',
+    e164: '+15551234567',
+    hasAllowSealedSenderFromAnyone: false,
     hasAnyCurrentCustomChatFolders: false,
     hasAudioNotifications: true,
     hasAutoConvertEmoji: true,
@@ -551,8 +571,12 @@ export default {
     resolvedLocale: 'en',
     selectedCamera:
       'dfbe6effe70b0611ba0fdc2a9ea3f39f6cb110e6687948f7e5f016c111b7329c',
-    selectedMicrophone: availableMicrophones[0],
-    selectedSpeaker: availableSpeakers[1],
+    selectedMicrophone: { type: 'nonWindowsDefault' },
+    selectedSpeaker: {
+      type: 'specificDevice',
+      // oxlint-disable-next-line typescript/no-non-null-assertion
+      device: availableSpeakers.devices[1]!,
+    },
     sentMediaQualitySetting: 'standard',
     shouldShowUpdateDialog: false,
     themeSetting: 'system',
@@ -598,6 +622,7 @@ export default {
     renderPreferencesBlockedPage,
     renderPreferencesChatFoldersPage,
     renderPreferencesEditChatFolderPage,
+    renderPreferencesLinkedDevicesPage,
     getConversationsWithCustomColor: () => [],
 
     addCustomColor: action('addCustomColor'),
@@ -611,6 +636,9 @@ export default {
       { id: 'messageId' } as MessageAttributesType,
     ],
     makeSyncRequest: action('makeSyncRequest'),
+    onAllowSealedSenderFromAnyoneChange: action(
+      'onAllowSealedSenderFromAnyoneChange'
+    ),
     onAudioNotificationsChange: action('onAudioNotificationsChange'),
     onAutoConvertEmojiChange: action('onAutoConvertEmojiChange'),
     onAutoDownloadAttachmentChange: action('onAutoDownloadAttachmentChange'),
@@ -682,18 +710,13 @@ export default {
     refreshCloudBackupStatus: action('refreshCloudBackupStatus'),
     refreshBackupSubscriptionStatus: action('refreshBackupSubscriptionStatus'),
     removeCustomColor: action('removeCustomColor'),
-    removeCustomColorOnConversations: action(
-      'removeCustomColorOnConversations'
-    ),
     resumeBackupMediaDownload: action('resumeBackupMediaDownload'),
     pauseBackupMediaDownload: action('pauseBackupMediaDownload'),
     cancelBackupMediaDownload: action('cancelBackupMediaDownload'),
     resetAllChatColors: action('resetAllChatColors'),
     resetDefaultChatColor: action('resetDefaultChatColor'),
     savePreferredLeftPaneWidth: action('savePreferredLeftPaneWidth'),
-    setGlobalDefaultConversationColor: action(
-      'setGlobalDefaultConversationColor'
-    ),
+    setGlobalDefaultBubbleColor: action('setGlobalDefaultBubbleColor'),
     setSettingsLocation: action('setSettingsLocation'),
     showPinChangeModal: action('showPinChangeModal'),
     showToast: action('showToast'),
@@ -1173,6 +1196,12 @@ Internal.args = {
   isInternalUser: true,
 };
 
+export const PrivacyPrimaryDevice = Template.bind({});
+PrivacyPrimaryDevice.args = {
+  weArePrimaryDevice: true,
+  settingsLocation: { page: SettingsPage.Privacy },
+};
+
 export const PrivacyBlocked1Contact = Template.bind({});
 PrivacyBlocked1Contact.args = {
   blockedContactCount: 1,
@@ -1295,7 +1324,6 @@ PNPDiscoverabilityDisabled.args = {
 export const BackupDetailsMediaDownloadActive = Template.bind({});
 BackupDetailsMediaDownloadActive.args = {
   settingsLocation: { page: SettingsPage.BackupsDetails },
-  backupLocalBackupsEnabled: true,
   cloudBackupStatus: {
     protoSize: 100_000_000,
     createdTimestamp: Date.now() - WEEK,
@@ -1319,7 +1347,6 @@ BackupDetailsMediaDownloadActive.args = {
 export const BackupDetailsMediaDownloadPaused = Template.bind({});
 BackupDetailsMediaDownloadPaused.args = {
   settingsLocation: { page: SettingsPage.BackupsDetails },
-  backupLocalBackupsEnabled: true,
   cloudBackupStatus: {
     protoSize: 100_000_000,
     createdTimestamp: Date.now() - WEEK,
@@ -1344,7 +1371,6 @@ BackupDetailsMediaDownloadPaused.args = {
 export const BackupDetailsFree = Template.bind({});
 BackupDetailsFree.args = {
   settingsLocation: { page: SettingsPage.BackupsDetails },
-  backupLocalBackupsEnabled: true,
   cloudBackupStatus: {
     protoSize: 100_000_000,
     createdTimestamp: Date.now() - WEEK,
@@ -1360,7 +1386,6 @@ export const BackupsPaidActive = Template.bind({});
 BackupsPaidActive.args = {
   settingsLocation: { page: SettingsPage.Backups },
   backupTier: BackupLevel.Paid,
-  backupLocalBackupsEnabled: true,
   cloudBackupStatus: {
     protoSize: 100_000_000,
     createdTimestamp: Date.now() - WEEK,
@@ -1379,7 +1404,6 @@ export const BackupsPaidLoadingSubscription = Template.bind({});
 BackupsPaidLoadingSubscription.args = {
   settingsLocation: { page: SettingsPage.Backups },
   backupTier: BackupLevel.Paid,
-  backupLocalBackupsEnabled: true,
   cloudBackupStatus: {
     protoSize: 100_000_000,
     createdTimestamp: Date.now() - WEEK,
@@ -1400,7 +1424,6 @@ export const BackupsPaidLoadingFirstTime = Template.bind({});
 BackupsPaidLoadingFirstTime.args = {
   settingsLocation: { page: SettingsPage.Backups },
   backupTier: BackupLevel.Paid,
-  backupLocalBackupsEnabled: true,
   cloudBackupStatus: {
     protoSize: 100_000_000,
     createdTimestamp: Date.now() - WEEK,
@@ -1414,7 +1437,6 @@ BackupsPaidLoadingFirstTime.args = {
 export const BackupsPaidCanceled = Template.bind({});
 BackupsPaidCanceled.args = {
   settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: true,
   backupTier: BackupLevel.Paid,
   cloudBackupStatus: {
     protoSize: 100_000_000,
@@ -1434,38 +1456,21 @@ export const BackupsFree = Template.bind({});
 BackupsFree.args = {
   settingsLocation: { page: SettingsPage.Backups },
   backupTier: BackupLevel.Free,
-  backupLocalBackupsEnabled: true,
 };
-export const BackupsFreeNoLocal = Template.bind({});
-BackupsFreeNoLocal.args = {
-  settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: false,
-  backupTier: BackupLevel.Free,
-};
-
 export const BackupsOff = Template.bind({});
 BackupsOff.args = {
   settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: true,
   backupTier: null,
 };
 
 export const BackupsLocalBackups = Template.bind({});
 BackupsLocalBackups.args = {
   settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: true,
-};
-
-export const BackupsRemoteEnabledLocalDisabled = Template.bind({});
-BackupsRemoteEnabledLocalDisabled.args = {
-  settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: false,
 };
 
 export const BackupsPaidSubscriptionNotFound = Template.bind({});
 BackupsPaidSubscriptionNotFound.args = {
   settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: true,
   backupSubscriptionStatus: {
     status: 'not-found',
   },
@@ -1479,7 +1484,6 @@ BackupsPaidSubscriptionNotFound.args = {
 export const BackupsSubscriptionExpired = Template.bind({});
 BackupsSubscriptionExpired.args = {
   settingsLocation: { page: SettingsPage.Backups },
-  backupLocalBackupsEnabled: true,
   backupTier: null,
   backupSubscriptionStatus: {
     status: 'expired',
@@ -1489,7 +1493,6 @@ BackupsSubscriptionExpired.args = {
 export const LocalBackups = Template.bind({});
 LocalBackups.args = {
   settingsLocation: { page: SettingsPage.LocalBackups },
-  backupLocalBackupsEnabled: true,
   previouslyViewedBackupKeyHash: 'hash',
   lastLocalBackup: {
     timestamp: Date.now() - DAY,
@@ -1502,7 +1505,6 @@ LocalBackups.args = {
 export const LocalBackupsNeverBackedUp = Template.bind({});
 LocalBackupsNeverBackedUp.args = {
   settingsLocation: { page: SettingsPage.LocalBackups },
-  backupLocalBackupsEnabled: true,
   previouslyViewedBackupKeyHash: 'hash',
   lastLocalBackup: undefined,
   localBackupFolder: '/home/signaluser/Signal Backups/',
@@ -1511,13 +1513,11 @@ LocalBackupsNeverBackedUp.args = {
 export const LocalBackupsSetupChooseFolder = Template.bind({});
 LocalBackupsSetupChooseFolder.args = {
   settingsLocation: { page: SettingsPage.LocalBackups },
-  backupLocalBackupsEnabled: true,
 };
 
 export const LocalBackupsSetupViewBackupKey = Template.bind({});
 LocalBackupsSetupViewBackupKey.args = {
   settingsLocation: { page: SettingsPage.LocalBackups },
-  backupLocalBackupsEnabled: true,
   localBackupFolder: '/home/signaluser/Signal Backups/',
 };
 

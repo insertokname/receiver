@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "పెండింగ్‌లో ఉంది"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "రంగు"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "సంతృప్తత"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "కాంతి తీవ్రత"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "తిరిగి"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "మూసివెయ్యి"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "లోడ్ అవుతోంది"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "ప్లే చేయండి"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "నిలుపు"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "డౌన్‌లోడ్"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "డౌన్‌లోడ్‌ను రద్దు చేయండి"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "పంపుతోంది"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "పంపబడింది"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "డెలివరీ చేయబడింది"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "చదివినవి"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "పంపడం తాత్కాలికంగా నిలిపివేయబడింది"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "పంపించడం విఫలమైనది"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "పాస్‌వర్డ్‌ను చూపించండి"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "లోడ్ అవుతోంది"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "స్పష్టమైన"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "వేటిని లింక్ చేయాలనేది మీ ప్రాథమిక పరికరం నిర్వహిస్తుంది, మీరు గరిష్టంగా 5 పరికరాలను లింక్ చేయవచ్చు."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "ఖాతా సెట్టింగులు మరియు బ్యాకప్‌లను మీ ప్రాథమిక పరికరంలో మాత్రమే నిర్వహించగలరు."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "ఖాతా సెట్టింగ్లు మరియు Signal సురక్షిత బ్యాకప్‌లు మీ ప్రాథమిక పరికరంలో మాత్రమే నిర్వహించగలరు."
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "మరిన్ని చర్యలు"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "ఇష్టమైన వాటికి జోడించండి"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "ఇష్టమైన వాటినుండి తొలగించండి"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "లింక్ను కాపీ చేయండి"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "ఆర్కైవ్ చేసిన చాట్స్"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "మరిన్ని చర్యలు"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "చాట్ ఫోల్డర్‌ను జోడించండి"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "మీరు ఒకరితో ఫోన్ నంబర్ ద్వారా కనెక్ట్ అయినప్పుడు మాత్రమే Signal చాట్‌లలోని గుప్తీకరణను ఆటోమేటిక్‌గా ధృవీకరించగలదు. చాట్ ఒక యూజర్ నేమ్ లేదా ఉమ్మడి గ్రూప్‌తో ప్రారంభించబడి ఉంటే, మునుపటి స్క్రీన్‌లోని నంబర్‌లను పోల్చడం ద్వారా లేదా వారి పరికరంలోని కోడ్‌ను స్కాన్ చేయడం ద్వారా ఎండ్-టు-ఎండ్ గుప్తీకరణను ధృవీకరించండి."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "సరే"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "మీరు ఈ వ్యక్తితో సందేశాలను మార్పిడి చేసిన తర్వాత వారితో భద్రతా సంఖ్య సృష్టించబడుతుంది."
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal ఇప్పుడు గుప్తీకరణను స్వయం-ధృవీకరణ చేయగలదు"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "ఫోన్ నంబర్ ద్వారా మీరు కనెక్ట్ అయిన పరిచయాల కోసం, Signal కీ పారదర్శకత అనే ప్రక్రియను ఉపయోగించి కనెక్షన్ సురక్షితంగా ఉందో లేదో ఆటోమేటిక్‌గా నిర్ధారించగలదు. అదనపు భద్రత కోసం, మీరు ఇప్పటికీ QR కోడ్‌ను ఉపయోగించి లేదా భద్రతా సంఖ్యలను పోల్చడం ద్వారా కనెక్షన్‌లను మాన్యువల్‌గా ధృవీకరించవచ్చు."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>ఫోన్ నంబర్ ద్వారా మీరు కనెక్ట్ అయిన పరిచయాల కోసం, Signal కీ పారదర్శకత అనే ప్రక్రియను ఉపయోగించి కనెక్షన్ సురక్షితమైనదో కాదో ఆటోమేటిక్‌గా నిర్ధారించగలదు.</paragraph><paragraph>అదనపు భద్రత కోసం, మీరు ఇప్పటికీ QR కోడ్‌ను ఉపయోగించి లేదా భద్రతా సంఖ్యలను పోల్చడం ద్వారా కనెక్షన్‌లను మాన్యువల్‌గా ధృవీకరించవచ్చు.</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} ఫోల్డర్ జోడించబడింది"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "కొత్త పరికరం \"{name}\" విజయవంతంగా లింక్ చేయబడింది"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" అన్‌లింక్ చేయబడింది"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "పరికరం పేరు అప్‌డేట్ చేయబడింది"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "సందేశ సమకాలీకరణ పూర్తయింది"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "మీరు ఫైళ్ళతో పాటుగా ఫోటోలు మరియు వీడియోలను ఎంపిక చేసుకోలేరు."
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "ఈ వీడియో ఫైల్ మరీ పెద్దదిగా ఉన్నందున దీనిని పంపలేము. మీరు {limit,number}{units} పరిమాణం వరకు ఉన్న వీడియో ఫైల్‌లను పంపవచ్చు."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "{maxDuration} కంటే ఎక్కువ నిడివి ఉన్నందున వీడియోను పంపడం సాధ్యం కాదు"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "ఎంచుకున్న అటాచ్‌మెంట్‌ను లోడ్ చేయడం సాధ్యం కాలేదు."
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "సందేశము పంపుము"
-  },
-  "icu:home": {
-    "messageformat": "హోమ్"
-  },
-  "icu:work": {
-    "messageformat": "పని"
-  },
-  "icu:mobile": {
-    "messageformat": "చరవాణి"
-  },
-  "icu:email": {
-    "messageformat": "ఇమెయిల్"
-  },
-  "icu:phone": {
-    "messageformat": "ఫోన్"
-  },
-  "icu:address": {
-    "messageformat": "చిరునామా"
   },
   "icu:poBox": {
     "messageformat": "P.O. బాక్స్"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "అదృశ్యమయ్యే సందేశాలు వాటి టైమర్ ముగిశాక అన్‌పిన్ చేయబడతాయి మరియు సందేశం చాట్ నుండి తొలగించబడుతుంది."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "సరే"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {పిన్ చేసిన సందేశం} other {పిన్ చేసిన సందేశాలు}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "రద్దు చేయండి"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "సీల్ చేయబడ్డ సెండర్"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "ఎవరి నుండి అయినా అనుమతించు"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "మీరు మీ ప్రొఫైల్‌ను పంచుకోని పరిచయస్తులు-కాని వారి నుండి మరియు వ్యక్తుల నుండి వచ్చే సందేశాల కోసం సీల్డ్ సెండర్‌ను ఎనేబుల్ చేయండి. <learnMoreLink>మరింత తెలుసుకోండి</learnMoreLink>."
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "స్టేటస్ ఐకాన్‌ని చూపించడం"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "ఇది మీ ఖాతా సమాచారం, ప్రొఫైల్ మరియు మీ సందేశాలన్నింటినీ తొలగిస్తుంది. మీరు అన్ని Signal గ్రూపుల నుండి కూడా .ఈ ప్రక్రియ పూర్తయిన తరువాత యాప్ మూసివేయబడుతుంది."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "ఖాతాను తొలగించండి"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "ఇది మీ ఖాతా సమాచారం, ప్రొఫైల్ మరియు మీ సందేశాలన్నింటినీ తొలగిస్తుంది. మీరు అన్ని Signal గ్రూపుల నుండి కూడా ."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "మీ ఫోన్ నంబర్‌ను నిర్ధారించండి"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "దేశం కోడ్"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "ఫోన్ నంబర్"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "తొలగించండి"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Signal Desktop యొక్క మునుపటి ఇన్‌స్టాలేషన్ నుండి మీరు వాడుకలో లేని డేటా కలిగి ఉన్నారు. ఒకవేళ మీరు కొనసాగించాలని ఎంచుకుంటే, అది తొలగించబడుతుంది మరియు మీరు మొదటి నుండి ప్రారంభిస్తారు."
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "కాలింగ్ శబ్దాలను ప్లే చేయండి"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "కాల్‌ల కోసం ప్రకటనను చూపించు"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "వౘ్చుౘున్న కాల్‌లను ప్రారంభించండి"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "మీకు ఇకపై మూల సందేశం లేకపోతే మీరు ఈ స్టిక్కర్ ప్యాక్‌ను తిరిగి ఇన్‌స్టాల్ చేయలేరు."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "స్టిక్కర్ ప్యాక్‌ను తొలగించాలా?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "ఇది స్టిక్కర్ ప్యాక్‌ను తొలగిస్తుంది. ఒక లింక్ లేదా స్టిక్కర్ సందేశం లేకుండా మీరు దానిని మళ్ళీ జోడించలేరు."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "తొలగించండి"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "అన్నీ"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "నా స్టిక్కర్‌లు"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "స్టిక్కర్ ప్యాక్ ను దాచాలా?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "ఇది స్టిక్కర్ ప్యాక్‌ను తొలగిస్తుంది. ఒక లింక్ లేదా స్టిక్కర్ సందేశం లేకుండా మీరు దానిని మళ్ళీ జోడించలేరు."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "దాచు"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "జోడించండి"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "తొలగించండి"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "దాచు"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "స్టిక్కర్ ప్యాక్ క్రమాన్ని మార్చడానికి లాగండి"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "ఎమోజీ లేని స్టిక్కర్"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "స్టిక్కర్ వివరాలను చూడండి"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "స్టిక్కర్ వివరాలు"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "ఇష్టమైన వాటికి జోడించండి"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "ఇష్టమైన వాటినుండి తొలగించండి"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "{author} ద్వారా స్టిక్కర్ ప్యాక్"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "ఇష్టమైన జాబితాకు స్టిక్కర్ జోడించబడింది"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "ఇష్టమైన జాబితా నుండి స్టిక్కర్ తొలగించబడింది"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "స్టిక్కర్ ను ఇష్టమైన వాటికి జోడించడానికి దానిపై రైట్ క్లిక్ చేయండి"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {మీరు ఇష్టమైన జాబితాకు {count,number} స్టిక్కర్ మాత్రమే జోడించగలరు} other {మీరు ఇష్టమైన జాబితాకు {count,number} స్టిక్కర్లు మాత్రమే జోడించగలరు}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "స్టిక్కర్ ప్యాక్ దాచబడింది"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "దిద్దుబాటు"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "స్టిక్కర్ ప్యాక్ మళ్ళీ కనిపించేలా చేయబడింది"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "ప్యాక్‌ను వీక్షించండి"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "స్టిక్కర్ ప్యాక్‌లు"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "ఇష్టమైనవి"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "ఇటీవల ఉపయోగించబడింది"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "ఇటీవల ఉపయోగించబడింది"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "ఇష్టమైనవి"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "ఫీచర్ చేయబడింది"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "స్టిక్కర్లు కనుగొనబడలేదు"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "ఇష్టమైన వాటికి జోడించండి"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "ఇష్టమైన వాటినుండి తొలగించండి"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "స్టిక్కర్ ప్రివ్యూ"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "GIPHY ద్వారా శక్తివంతం చేయబడింది"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "శోధనను క్లియర్ చేయండి"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "స్కిన్ టోన్"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "అమరికలు"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "కాల్ సెట్టింగ్లు"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {కాల్‌లో {people,number}} other {కాల్‌లో {people,number}}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "అప్రమేయం"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "డిఫాల్ట్: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "డిఫాల్ట్: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "డిఫాల్ట్ కమ్యూనికేషన్లు: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "నోటిఫికేషన్లను మ్యూట్ చేయండి"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "వద్దు ధన్యవాదాలు"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "సరే"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "సందేశాన్ని సవరించడం సాధ్యపడదు"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "పోల్"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "పరిచయం"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "పరిచయాలను ఎంచుకోండి"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "వెతకండి"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "పరిచయాలు లేవు"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "“{searchQuery}” కోసం ఏ ఫలితాలు లేవు"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "పరిచయ వివరాలు పంపండి"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "మీరు ఎవరితోనైనా ఈ ప్రొఫైల్ ను పంచుకుంటే వారు {name} కు సందేశం పంపగలరు."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "కాంటాక్ట్ పంపండి"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "పేరు ఎడిట్ చేయండి"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "పేరు ఎడిట్ చేయండి"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "ఉపసర్గ"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "మొదటి పేరు"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "మధ్య పేరు"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "చివరి పేరు"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "ప్రత్యయం"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "సంస్థ"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "ఫోటోని ఎడిట్ చేయండి"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "ఒక ఫోటోను ఎంచుకోండి"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "పరిచయ ఫొటో"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "ప్రొఫైల్ ఫోటో"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "డిఫాల్ట్ అవతార్"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "జోడింపు లేదా పోల్‌ను జోడించండి"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "సందేశాన్ని సవరించండి"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "బ్యాడ్జ్ కౌంట్‌లో మ్యూట్ చేయబడిన చాట్‌లను చేర్చండి"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "మారుపేరు"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "తొలగించండి"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "రద్దు చేయండి"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "మీరు 30 వరకు సందేశాలను మాత్రమే ఫార్వర్డ్ చేయగలరు"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "ఖాతా"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "పరికరాలు అనుసంధానించు"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "సాధారణం"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "వ్యవస్థ"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "కొత్త పరికరాన్ని లింక్ చేయండి"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "ఒక కొత్త పరికరాన్ని లింక్ చేయడానికి మీ గుర్తింపును ధృవీకరించండి."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "ఒక పరికరాన్ని లింక్ చేయండి"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "ఒక కొత్త పరికరాన్ని లింక్ చేయడానికి ప్రామాణీకరణ అవసరం."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "పరికరాలు అనుసంధానించు"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "వేరొక పరికరంలో Signal ను ఉపయోగించండి. మీ సందేశాలు మీ లింక్ చేయబడిన పరికరాలకు సమకాలీకరించబడతాయి. <learnMore>మరింత తెలుసుకోండి</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "కొత్త పరికరాన్ని లింక్ చేయండి"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "పరికరాలు అనుసంధానించు"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "లింక్ చేయబడిన పరికరం"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "బంధించిన {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "చివరి క్రియాశీల {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "మెనూను తెరవండి"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "పేరు మార్చండి"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "లింక్ తొలగించు"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "సందేశాలు మరియు చాట్ సమాచారం అన్ని పరికరాలలో ఎండ్-టు-ఎండ్ గుప్తీకరణ ద్వారా రక్షించబడతాయి"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "లింక్ చేయబడిన పరికరంలో Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "లింక్ చేసిన పరికరాలలో పంపే సందేశాలు అన్ని ప్రైవేట్‌గా ఉంటాయి"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "లింక్ చేయబడిన తర్వాత Signal సందేశాలు మీ డెస్క్ టాప్ లోని Signal తో సమకాలీకరించబడతాయి."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Signal ను ఇన్స్టాల్ చేసుకోవడానికి మీ పరికరంలో <linkToSignal>signal.org/download</linkToSignal> ను సందర్శించండి"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "పరికరం పేరును సవరించండి"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "\"{name}\" లింక్ తొలగించండి"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "ఈ పరికరాన్ని అన్ లింక్ చేస్తే ఇకపై దీని ద్వారా సందేశాలను పంపడం లేదా అందుకోవడం సాధ్యం కాదు."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "లింక్ తొలగించు"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "QR కోడ్‌ను స్కాన్ చేయండి"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "లింక్ చేయుట కొరకు పరికరంలో చూపించబడిన QR కోడ్ ని స్కాన్ చేయండి"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "పరికరాన్ని లింక్ చేయడం విఫలమైంది"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "మీరు Signal యొక్క సరికొత్త వెర్షన్ ను ఉపయోగిస్తున్నారని, అలాగే వేరొక యాప్ ద్వారా కాకుండా సిగ్నల్ లోనే QR కోడ్ ను స్కాన్ చేస్తున్నారని నిర్ధారించుకోండి."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "మళ్ళీ ప్రయత్నించు"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "లింక్ చేయడాన్ని ముగించండి"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "సందేశ చరిత్రను బదిలీ చేయండి"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "మీ టెక్స్ట్ సందేశాలను మరియు మీ చివరి 45 రోజుల మీడియాను బదిలీ చేయండి"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "బదిలీ చేయవద్దు"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "మీ లింక్ చేయబడిన పరికరానికి ఎటువంటి పాత సందేశాలు లేదా మీడియా బదిలీ చేయబడదు"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "సందేశాలు సమకాలీకరించబడుతున్నాయి."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} పూర్తయింది"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Signal ను మూసివేయకండి"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "బంధించిన పరికరం"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "మీ పరికరం లింక్ చేయబడుతోంది..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "పరికరాన్ని లింక్ చేయడం విఫలమైంది"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "ఏదో తప్పు జరిగింది! రెండు పరికరాలూ ఇంటర్నెట్ కు కనెక్ట్ అయి ఉన్నాయని నిర్ధారించుకోండి మరియు మళ్ళీ ప్రయత్నించండి."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "మద్దతును సంప్రదించండి"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "మరింత నేర్చుకోండి"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "మళ్ళీ ప్రయత్నించు"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "తగినంత నిల్వ స్థలం లేదు"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "మీ సందేశాలను బదిలీ చేయడానికి మీ పరికరంలో తగినంత ఖాళీ నిల్వ స్థలం మీకు లేదు. కొంత స్థలాన్ని ఖాళీ చేసి మళ్ళీ ప్రయత్నించండి, లేదా మీ సందేశాలను బదిలీ చేయకుండా మీ పరికరాన్ని లింక్ చేయండి."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "సందేశ సమకాలీకరణ విఫలమైంది"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "మీ పరికరం విజయవంతంగా లింక్ చేయబడింది, కానీ మీ సందేశాలు బదిలీ చేయబడలేదు."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "మద్దతును సంప్రదించండి"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "మరింత నేర్చుకోండి"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "కొనసాగించండి"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "సందేశ సమకాలీకరణ విఫలమైంది"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "మీ సందేశాలను మీ లింక్ చేసిన పరికరానికి బదిలీ చేయడం సాధ్యపడలేదు. మీరు మళ్ళీ లింక్ చేయడం మరియు బదిలీ చేయడం ప్రయత్నించవచ్చు లేదా మీ సందేశ చరిత్రను బదిలీ చేయకుండా కొనసాగించవచ్చు."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "బదిలీ చేయకుండానే కొనసాగించండి"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "మళ్ళీ ప్రయత్నించు"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "ఒక డీబగ్ లాగ్ ను జత చేయాలా?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "సమస్యను గుర్తించడానికి మరియు పరిష్కరించడానికి డీబగ్ లాగ్‌లు మాకు సహాయపడతాయి, మరియు గుర్తించే సమాచారం కలిగి ఉండవు. ఇది ఐచ్ఛికం."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "డీబగ్ లాగ్‌ను చేర్చండి"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "వీక్షణ"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "వద్దు ధన్యవాదాలు"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "మద్దతును సంప్రదించండి"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "పిన్ రిమైండర్‌లు"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "క్రమేపీ మిమ్మల్ని తక్కువసార్లు అడుగుతారు"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "నమోదు లాక్"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "శబ్దాలు"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "యాప్ బ్యాడ్జ్"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "చదవని బ్యాడ్జ్‌లు"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal డెస్క్‌టాప్ అప్‌డేట్ చేయడంలో విఫలమైంది, కానీ కొత్త వెర్షన్ అందుబాటులో ఉంది. {downloadUrl} కు వెళ్ళి కొత్త వెర్షన్ మాన్యువల్‌గా ఇన్‌స్టాల్‌ చేసుకోండి, అప్పుడు ఈ సమస్య గురించి మద్దతును సంప్రదించండి లేదా బగ్ ఫైల్ చేయండి."
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal లోగో"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "మీ గోప్యతను మీతోపాటు తీసుకెళ్లండి."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "ప్రతి సందేశంలో మీ వ్యక్తిత్వాన్ని చాటుకోండి."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "మీ ఖాతాను లింక్ చేయండి"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "మరిన్ని ఎంపికలు"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "సిగ్నల్ ఒక లాభాపేక్ష లేని సంస్థ"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "నిబంధనలు & గోప్యతా విధానం"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "మరిన్ని ఎంపికలు"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "కొత్త ఖాతాను సృష్టించండి"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "మీ ఫోన్ నంబర్‌ను ఉపయోగించి ఒక కొత్త Signal ఖాతాను సృష్టించండి."
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Signal లోగో"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "నమోదు చేసుకోవడంలో సమస్య ఉన్నదా?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "మీ SMS లేదా కాల్‌ను స్వీకరించడానికి మీ ఫోన్‌కు సెల్యులార్ సంకేతం ఉందని నిర్ధారించుకోండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "మీరు ఆ నంబర్‌కు ఫోన్ కాల్ ను స్వీకరించగలరని నిర్ధారించండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "మీరు మీ ఫోన్ నెంబర్‌ను సరిగ్గా నమోదు చేశారో లేదో తనిఖీ చేయండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "మీరు ఇప్పటికీ నమోదు చేసుకోలేకపోతే, ఈ <troubleshootingLink>ట్రబుల్ షూటింగ్ దశలను</troubleshootingLink> అనుసరించండి లేదా <contactSupportLink>మద్దతు బృందాన్ని సంప్రదించండి</contactSupportLink>."
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "మీ వ్యక్తిత్వవర్ణనను సెటప్ చేయండి"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "అటాచ్మెంట్ దిగుమతి"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "మరిన్ని చర్యలు"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "మీ కథలను ఎవరు వీక్షించారనేది చూడటానికి రిసిప్ట్‌లను వీక్షించండి ప్రారంభించండి. మీ మొబైల్ పరికరంలో Signal యాప్‌ను తెరవండి, సెట్టింగ్స్ > కథలకు వెళ్ళండి."
@@ -9141,19 +9558,16 @@
     "messageformat": "చిన్న ట్వీక్‌లు, బగ్ ఫిక్స్‌లు, మరియు పనితీరు మెరుగుదలలు. Signal ఉపయోగించినందుకు మీకు ధన్యవాదాలు!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "వీడియో కాల్స్ కోసం పనితీరు మెరుగుదలలు."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "ఇప్పుడు మీ Signal Desktop పరిచయాలను పంచుకోవడానికి కూడా మద్దతునిస్తుంది కాబట్టి మీ స్మార్ట్ ఫోన్ ను తాకాల్సిన అవసరం లేకుండా, మీ కంప్యూటర్ మీదనే దృష్టి పెట్టవచ్చు."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "ఒకవేళ మీరు వీడియో కాల్‌లో చేరడానికి ప్రయత్నించినప్పుడు Signal కు కెమెరాను యాక్సెస్ చేయడానికి అనుమతి లేకపోతే Windows లో మీ సిస్టమ్ సెట్టింగ్లను తెరవడానికి సౌకర్యవంతమైన షార్ట్‌కట్‌ను కూడా మేము జోడించాము. ఇప్పుడు ఇతరులు మిమ్మల్ని చూడగలిగేలా మీరు ఏం చెయ్యాలో తెలుసుకోవడం మరింత సులభం."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "కనెక్ట్ చేసిన ఆడియో పరికరాల నిర్వహణ మరియు పనితీరు మెరుగుపరచబడ్డాయి."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "ఇప్పుడు సందేశ ఫోల్డర్లలో మరియు సెర్చ్ ఇంటర్ ఫేస్ లో కూడా చదవని సందేశాల ఫిల్టర్ అందుబాటులో ఉంది, అందువలన మీరు ఇప్పటివరకు చదవని సందేశాలను సులభంగా చూడగలరు."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "నెట్ వర్క్ సరిగాలేని పరిస్థితులలో కూడా అప్ లోడ్ లు మరింత విశ్వసనీయంగా జరిగేలా మెరుగుపరచబడింది. ధన్యవాదాలు,<GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "&quot;(N)&quot; షార్ట్ కట్ ఇప్పుడు సరిగ్గా థంబ్స్ డౌన్ ఎమోజీని సూచిస్తుంది. బగ్ ను ఫిక్స్ చేసిననందుకు <lnicola></lnicola> ధన్యవాదాలు."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "ఇప్పుడు మీ టాప్ స్టిక్కర్లను భద్రపరచుకోవడానికి ప్రత్యేక స్థానం ఉంది. మీకు నచ్చిన స్టిక్కర్లను సులభంగా మళ్ళీ ఉపయోగించుకోవడానికి వాటిలో దేనినైనా మీ ఇష్టమైన స్టిక్కర్ల జాబితాకు జోడించండి."
   }
 }

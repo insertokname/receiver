@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "មិនទាន់សម្រេច"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "Hue"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "Saturation"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "ភ្លឺ"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "ត្រឡប់ក្រោយ"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "បិទ"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "កំពុងផ្ទុក"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "ចាក់"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "ផ្អាក"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "ទាញយក"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "បោះបង់ការទាញយក"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "កំពុងផ្ញើ"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "បានផ្ញើ"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "បានបញ្ជូន"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "បានអាន"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "ការផ្ញើបានផ្អាក"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "មិនអាចផ្ញើបាន"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "បង្ហាញពាក្យសម្ងាត់"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "កំពុងផ្ទុក"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "សម្អាត"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "ឧបករណ៍ចម្បងរបស់អ្នកគ្រប់គ្រងអ្វីដែលបានភ្ជាប់ អ្នកអាចភ្ជាប់ឧបករណ៍បានរហូតដល់ 5។"
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "ការកំណត់គណនី និងការបម្រុងទុកអាចគ្រប់គ្រងបានតែនៅលើឧបករណ៍ចម្បងរបស់អ្នកប៉ុណ្ណោះ។"
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "ការកំណត់គណនី និងការបម្រុងទុកសុវត្ថិភាព Signal អាចគ្រប់គ្រងបានតែនៅលើឧបករណ៍ចម្បងរបស់អ្នកប៉ុណ្ណោះ។"
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "សកម្មភាពច្រើនទៀត"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "បញ្ចូលទៅក្នុងបញ្ជីសំណព្វ"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "ដកចេញពីបញ្ជីសំណព្វ"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "ថតចម្លងតំណភ្ជាប់"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "ការជជែកដែលបានទុកក្នុងបណ្ណសារ"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "សកម្មភាពច្រើនទៀត"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "បញ្ចូលថតឯកសារជជែក"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal អាចផ្ទៀងផ្ទាត់ការអ៊ីនគ្រីបដោយស្វ័យប្រវត្តិបានតែនៅក្នុងការជជែកដែលអ្នកបានភ្ជាប់ជាមួយនរណាម្នាក់តាមរយៈលេខទូរសព្ទប៉ុណ្ណោះ។ ប្រសិនបើការជជែកត្រូវបានចាប់ផ្តើមជាមួយឈ្មោះអ្នកប្រើ ឬក្រុមដែលមានឈ្មោះដូចគ្នា សូមផ្ទៀងផ្ទាត់ការអ៊ីនគ្រីបទាំងសងខាងដោយប្រៀបធៀបលេខនៅលើអេក្រង់មុន ឬស្គែនកូដនៅលើឧបករណ៍របស់ពួកគេ។"
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "យល់ព្រម"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "លេខសុវត្ថិភាពមួយនឹងត្រូវបានបង្កើតឡើងជាមួយបុគ្គលនេះ បន្ទាប់ពីអ្នកផ្ញើសារទៅវិញទៅមកជាមួយគេ។"
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "ឥឡូវនេះ Signal អាចផ្ទៀងផ្ទាត់ការអ៊ីនគ្រីបដោយស្វ័យប្រវត្តិបាន"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "សម្រាប់ទំនាក់ទំនងដែលអ្នកបានភ្ជាប់ជាមួយតាមរយៈលេខទូរសព្ទ Signal អាចបញ្ជាក់ដោយស្វ័យប្រវត្តិថាតើការភ្ជាប់នោះមានសុវត្ថិភាពឬអត់ ដោយប្រើដំណើរការមួយដែលហៅថា តម្លាភាពកូនសោ។ ដើម្បីសុវត្ថិភាពបន្ថែម អ្នកនៅតែអាចផ្ទៀងផ្ទាត់ការភ្ជាប់ដោយដៃបាន ដោយប្រើកូដ QR ឬដោយប្រៀបធៀបលេខសុវត្ថិភាព។"
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>ចំពោះទំនាក់ទំនងដែលអ្នកបានភ្ជាប់ជាមួយតាមរយៈលេខទូរសព្ទ Signal អាចបញ្ជាក់ដោយស្វ័យប្រវត្តិថាតើការភ្ជាប់នោះមានសុវត្ថិភាពឬអត់ ដោយប្រើដំណើរការមួយដែលហៅថា តម្លាភាពកូនសោ។</paragraph><paragraph>ដើម្បីសុវត្ថិភាពបន្ថែម អ្នកនៅតែអាចផ្ទៀងផ្ទាត់ការភ្ជាប់ដោយដៃបាន ដោយប្រើកូដ QR ឬដោយប្រៀបធៀបលេខសុវត្ថិភាព។</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "ថតឯកសារ {chatFolderName} ត្រូវបានបញ្ចូល"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "ឧបករណ៍ថ្មី \"{name}\" ត្រូវបានភ្ជាប់ដោយជោគជ័យ"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" ត្រូវបានផ្តាច់"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "ឈ្មោះឧបករណ៍ត្រូវបានធ្វើបច្ចុប្បន្នភាព"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "ការធ្វើសមកាលកម្មសារបានបញ្ចប់"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "អ្នកមិនអាចជ្រើសរើសរូបថត និងវីដេអូរួមជាមួយឯកសារបានទេ។"
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "មិនអាចផ្ញើឯកសារវីដេអូនេះបានទេ ព្រោះវាធំពេក។ អ្នកអាចផ្ញើឯកសារវីដេអូដែលមានទំហំរហូតដល់ {limit,number}{units}។"
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "មិនអាចផ្ញើវីដេអូបានទេ ដោយសារវាវែងជាង {maxDuration}"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "មិនអាចផ្ទុកឯកសារភ្ជាប់ដែលបានជ្រើសរើស។"
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "ផ្ញើសារ"
-  },
-  "icu:home": {
-    "messageformat": "ផ្ទះ"
-  },
-  "icu:work": {
-    "messageformat": "ការងារ"
-  },
-  "icu:mobile": {
-    "messageformat": "ចល័ត"
-  },
-  "icu:email": {
-    "messageformat": "អ៊ីមែល"
-  },
-  "icu:phone": {
-    "messageformat": "ទូរស័ព្ទ"
-  },
-  "icu:address": {
-    "messageformat": "អាសយដ្ឋាន"
   },
   "icu:poBox": {
     "messageformat": "ប្រអប់សំបុត្រ"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "សារដែលបាត់ដោយស្វ័យប្រវត្តិនឹងឈប់ខ្ទាស់ នៅពេលមុខងារកំណត់ម៉ោងរបស់វាផុតកំណត់ ហើយសារត្រូវបានដកចេញពីការជជែក។"
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "យល់ព្រម"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, other {សារដែលបានខ្ទាស់}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "បោះបង់"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "មុខងារការពារអ្នកផ្ញើ"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "អនុញ្ញាតពីនរណាម្នាក់"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "បើកមុខងារការពារអ្នកផ្ញើសម្រាប់សារមកពីអ្នកក្រៅបញ្ជីទំនាក់ទំនង និងមនុស្សដែលអ្នកមិនបានចែករំលែកប្រូហ្វាល់អ្នកជាមួយ។ <learnMoreLink>ស្វែងយល់បន្ថែម</learnMoreLink>។"
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "បង្ហាញរូបស្ថានភាព"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "វានឹងលុបព័ត៌មានគណនី ប្រូហ្វាល់ និងសារទាំងអស់របស់អ្នក។ អ្នកក៏នឹងត្រូវបានដកចេញពីក្រុម Signal ទាំងអស់ផងដែរ។ កម្មវិធីនឹងបិទបន្ទាប់ពីដំណើរការនេះត្រូវបានបញ្ចប់។"
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "លុបគណនី"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "វានឹងលុបព័ត៌មានគណនី ប្រូហ្វាល់ និងសារទាំងអស់របស់អ្នក។ អ្នកក៏នឹងត្រូវបានដកចេញពីក្រុម Signal ទាំងអស់ផងដែរ។"
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "បញ្ជាក់លេខទូរសព្ទរបស់អ្នក"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "លេខកូដប្រទេស"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "លេខទូរសព្ទ"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "លុប"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "អ្នកមានទិន្នន័យដែលលែងប្រើ ពីការដំឡើង Signal Desktop ពីមុន។ ប្រសិនបើអ្នកជ្រើសរើសបន្ត វានឹងត្រូវលុបចោល ហើយអ្នកនឹងចាប់ផ្តើមសាឡើងវិញទាំងអស់។"
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "ចាក់សំឡេងហៅ"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "បង្ហាញសារជូនដំណឹងសម្រាប់ការហៅ"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "បើកការហៅចូល"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "អ្នកប្រហែលមិនអាចដំឡើងកញ្ចប់ស្ទីកគ័រនេះឡើងវិញ ប្រសិនបើអ្នកមិនមានសារដើម។"
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "ដកកញ្ចប់ស្ទីកគ័រចេញ?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "ការធ្វើបែបនេះនឹងដកកញ្ចប់ស្ទីកគ័រចេញ។ អ្នកមិនអាចបញ្ចូលវាឡើងវិញបានទេ ប្រសិនបើគ្មានតំណ ឬសារដែលមានស្ទីកគ័រនោះ។"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "ដកចេញ"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "ទាំងអស់"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "ស្ទីកគ័ររបស់ខ្ញុំ"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "លាក់កញ្ចប់ស្ទីកគ័រ?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "ការធ្វើបែបនេះនឹងដកកញ្ចប់ស្ទីកគ័រចេញ។ អ្នកមិនអាចបញ្ចូលវាឡើងវិញបានទេ ប្រសិនបើគ្មានតំណ ឬសារដែលមានស្ទីកគ័រនោះ។"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "លាក់"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "បញ្ចូល"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "ដកចេញ"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "លាក់"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "អូសដើម្បីតម្រៀបកញ្ចប់ស្ទីកគ័រឡើងវិញ"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "ស្ទីកគ័រដែលគ្មានរូបអារម្មណ៍"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "មើលព័ត៌មានលម្អិតអំពីស្ទីកគ័រ"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "ព័ត៌មានលម្អិតអំពីស្ទីកគ័រ"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "បញ្ចូលទៅក្នុងបញ្ជីសំណព្វ"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "ដកចេញពីបញ្ជីសំណព្វ"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "កញ្ចប់ស្ទីកគ័រដោយ {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "ស្ទីកគ័រត្រូវបានបញ្ចូលទៅក្នុងបញ្ជីសំណព្វ"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "ស្ទីកគ័រត្រូវបានដកចេញពីបញ្ជីសំណព្វ"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "ចុចម៉ៅស៍ខាងស្ដាំលើស្ទីកគ័រ ដើម្បីបញ្ចូលទៅក្នុងបញ្ជីសំណព្វ"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, other {អ្នកអាចបញ្ចូលបានតែ {count,number} ស្ទីកគ័រប៉ុណ្ណោះទៅក្នុងបញ្ជីសំណព្វ}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "បានលាក់កញ្ចប់ស្ទីកគ័រ"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "មិនធ្វើវិញ"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "កញ្ចប់ស្ទីកគ័រត្រូវបានបង្ហាញវិញ"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "មើលកញ្ចប់"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "កញ្ចប់ស្ទីកគ័រ"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "បញ្ជីសំណព្វ"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "បានប្រើប្រាស់ថ្មីៗ"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "បានប្រើប្រាស់ថ្មីៗ"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "បញ្ជីសំណព្វ"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "ពិសេស"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "ពុំមានស្ទីកគ័រ"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "បញ្ចូលទៅក្នុងបញ្ជីសំណព្វ"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "ដកចេញពីបញ្ជីសំណព្វ"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "ការមើលស្ទីកគ័រជាមុន"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "ដំណើរការដោយ GIPHY"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "លុបការស្វែងរក"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "ពណ៌ស្បែក"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "ការកំណត់"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "ការកំណត់ការហៅ"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, other {{people,number} នាក់នៅក្នុងការហៅ}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "លំនាំដើម"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "លំនាំដើម៖ {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "លំនាំដើម៖ {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "ការប្រាស្រ័យទាក់ទងលំនាំដើម៖ {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "បិទសំឡេងការជូនដំណឹង"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "ទេ អរគុណ"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "យល់ព្រម"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "មិនអាចកែសារបានទេ"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "ការស្ទង់មតិ"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "ទំនាក់ទំនង"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "ជ្រើសរើសទំនាក់ទំនង"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "ស្វែងរក"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "គ្មានទំនាក់ទំនង"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "គ្មានលទ្ធផលសម្រាប់ “{searchQuery}”"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "ចែករំលែកទំនាក់ទំនង"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "នរណាដែលអ្នកចែករំលែកប្រូហ្វាល់នេះជាមួយ នឹងអាចផ្ញើសារទៅកាន់ {name}។"
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "ផ្ញើទំនាក់ទំនង"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "កែឈ្មោះ"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "កែឈ្មោះ"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "ខាងដើម"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "នាមខ្លួន"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "ឈ្មោះកណ្តាល"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "ត្រកូល"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "ខាងចុង"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "ស្ថាប័ន"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "កែរូបថត"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "ជ្រើសរើសរូបថតមួយ"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "រូបថតទំនាក់ទំនង"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "រូបថតប្រូហ្វាល់"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "រូបតំណាងលំនាំដើម"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "បញ្ចូលឯកសារភ្ជាប់ ឬការស្ទង់មតិ"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "កែសារ"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "រាប់បញ្ចូលទាំងការជជែកដែលបានបិទសំឡេងនៅក្នុងស្លាកចំនួន"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "ឈ្មោះហៅក្រៅ"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "លុប"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "បោះបង់"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "អ្នកអាចបញ្ជូនបន្តបានត្រឹមតែ 30 សារប៉ុណ្ណោះ"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "គណនី"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "ទូទៅ"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "ប្រព័ន្ធ"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "ភ្ជាប់ឧបករណ៍ថ្មី"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "ផ្ទៀងផ្ទាត់អត្តសញ្ញាណរបស់អ្នក ដើម្បីភ្ជាប់ឧបករណ៍ថ្មី។"
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "ភ្ជាប់ឧបករណ៍"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "តម្រូវឱ្យមានការផ្ទៀងផ្ទាត់ដើម្បីភ្ជាប់ឧបករណ៍ថ្មី។"
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "ប្រើ Signal នៅលើឧបករណ៍ផ្សេងទៀត។ សាររបស់អ្នកនឹងធ្វើសមកាលកម្មទៅឧបករណ៍ដែលបានភ្ជាប់របស់អ្នក។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "ភ្ជាប់ឧបករណ៍ថ្មី"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "ឧបករណ៍ដែលបានភ្ជាប់"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "បានភ្ជាប់នៅ {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "សកម្មចុងក្រោយនៅ {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "បើកម៉ឺនុយ"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "ប្តូរឈ្មោះ"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "ផ្តាច់"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "សារ និងព័ត៌មានជជែកត្រូវបានការពារដោយការអ៊ីនគ្រីបទាំងសងខាងនៅលើឧបករណ៍ទាំងអស់"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal នៅលើឧបករណ៍ដែលបានភ្ជាប់"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "ការផ្ញើសារទាំងអស់នៅលើឧបករណ៍ដែលបានភ្ជាប់គឺមានលក្ខណៈឯកជន"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "សារនៅក្នុង Signal នឹងត្រូវបានធ្វើសមកាលកម្មជាមួយ Signal នៅលើកុំព្យូទ័ររបស់អ្នក បន្ទាប់ពីវាត្រូវបានភ្ជាប់រួច។"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "នៅលើឧបករណ៍ផ្សេងទៀតរបស់អ្នក សូមចូលទៅកាន់ <linkToSignal>signal.org/download</linkToSignal> ដើម្បីដំឡើង Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "កែឈ្មោះឧបករណ៍"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "ផ្តាច់ \"{name}\""
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "ឧបករណ៍នេះនឹងមិនអាចផ្ញើ ឬទទួលសារបានទៀតទេ ប្រសិនបើវាត្រូវបានផ្តាច់។"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "ផ្តាច់"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "ស្គែនកូដ QR"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "ស្កែនកូដ QR ដែលបានបង្ហាញលើឧបករណ៍ដើម្បីភ្ជាប់"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "ការភ្ជាប់ឧបករណ៍បានបរាជ័យ"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "សូមប្រាកដថាអ្នកកំពុងប្រើប្រាស់ Signal កំណែចុងក្រោយបំផុត ហើយកំពុងស្គែនកូដ QR ពីក្នុងកម្មវិធី Signal ផ្ទាល់ មិនមែនពីកម្មវិធីផ្សេងនោះទេ។"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "ព្យាយាមម្តងទៀត"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "បញ្ចប់ការភ្ជាប់"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "ប្រវត្តិផ្ទេរសារ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "ផ្ទេរសារជាអក្សររបស់អ្នក និងមេឌៀរយៈពេល 45 ថ្ងៃចុងក្រោយរបស់អ្នក"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "កុំផ្ទេរ"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "គ្មានសារ ឬមេឌៀចាស់ណាមួយនឹងត្រូវបានផ្ទេរទៅឧបករណ៍ដែលបានភ្ជាប់របស់អ្នកទេ"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "កំពុងធ្វើសមកាលកម្មសារ…"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "បំពេញបាន {percentage,number,percent}"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "កុំបិទ Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "កំពុងភ្ជាប់ឧបករណ៍"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "ឧបករណ៍របស់អ្នកកំពុងត្រូវបានភ្ជាប់…"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "ការភ្ជាប់ឧបករណ៍បានបរាជ័យ"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "មានបញ្ហាខុសប្រក្រតី! សូមធានាថាឧបករណ៍ទាំងពីរបានភ្ជាប់អ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត។"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "ស្វែងយល់បន្ថែម"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "ព្យាយាមម្តងទៀត"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "ទំហំផ្ទុកមិនគ្រប់គ្រាន់ទេ"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "អ្នកមិនមានទំហំផ្ទុកទំនេរគ្រប់គ្រាន់នៅលើឧបករណ៍របស់អ្នកដើម្បីផ្ទេរសាររបស់អ្នកទេ។ បង្កើនទំហំផ្ទុកទំនេរខ្លះ ហើយព្យាយាមម្តងទៀត ឬភ្ជាប់ឧបករណ៍របស់អ្នកដោយមិនចាំបាច់ផ្ទេរសាររបស់អ្នក។"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "ការធ្វើសមកាលកម្មសារមិនបានជោគជ័យ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "ឧបករណ៍របស់អ្នកត្រូវបានភ្ជាប់ដោយជោគជ័យ ប៉ុន្តែសាររបស់អ្នកមិនអាចផ្ទេរបានទេ។"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "ស្វែងយល់បន្ថែម"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "បន្ត"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "ការធ្វើសមកាលកម្មសារមិនបានជោគជ័យ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "សាររបស់អ្នកមិនអាចផ្ទេរទៅឧបករណ៍ដែលបានភ្ជាប់របស់អ្នកទេ។ អ្នកអាចសាកល្បងភ្ជាប់ឡើងវិញ និងផ្ទេរម្តងទៀត ឬបន្តដោយមិនផ្ទេរប្រវត្តិសាររបស់អ្នក។"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "បន្តដោយមិនចាំបាច់ផ្ទេរ"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "ព្យាយាមម្តងទៀត"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "រួមបញ្ចូលកំណត់ត្រាបញ្ហា?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "ការរួមបញ្ចូលកំណត់ត្រាបញ្ហារបស់អ្នកជួយយើងវិភាគ និងដោះស្រាយបញ្ហា ហើយមិនមានព័ត៌មានកំណត់អត្តសញ្ញាណទេ។ ស្រេចចិត្តអ្នកទេ។"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "រួមបញ្ចូលកំណត់ត្រាបញ្ហា"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "មើល"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "ទេ អរគុណ"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "ការរំលឹកលេខកូដសម្ងាត់"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "គេនឹងស្នើទៅអ្នកតិចជាងមុននៅពេលខាងមុខ"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "ការចាក់សោការចុះឈ្មោះ"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "សំឡេង"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "ស្លាកកម្មវិធី"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "ស្លាកមិនទាន់អាន"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop មិនអាចដំឡើងកំណែបានទេ ប៉ុន្តែមានកំណែថ្មីមួយដែលអាចប្រើបាន។ សូមចូលទៅកាន់ {downloadUrl} ហើយដំឡើងកំណែថ្មីនោះដោយផ្ទាល់ បន្ទាប់មកទាក់ទងផ្នែកជំនួយ ឬរាយការណ៍អំពីបញ្ហានេះ។"
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "និមិត្តសញ្ញា Signal"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "រក្សាឯកជនភាពជូនអ្នក។"
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "សូមមានភាពជាខ្លួនឯងនៅក្នុងគ្រប់សារទាំងអស់។"
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "ភ្ជាប់គណនីរបស់អ្នក"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "ជម្រើសច្រើនទៀត"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal គឺជាស្ថាប័នមិនស្វែងរកប្រាក់ចំណេញ"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "លក្ខខណ្ឌ និងគោលការណ៍ឯកជនភាព"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "ជម្រើសច្រើនទៀត"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "បង្កើតគណនីថ្មី"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "បង្កើតគណនី Signal ថ្មីមួយដោយប្រើលេខទូរសព្ទរបស់អ្នក។"
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "និមិត្តសញ្ញា Signal"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "មានបញ្ហាក្នុងការចុះឈ្មោះឬ?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "ត្រូវប្រាកដថា ទូរសព្ទរបស់អ្នកមានសេវា ដើម្បីទទូលបានសារ SMS ឬការហៅ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "សូមបញ្ជាក់ថា អ្នកអាចទទួលការហៅទូរសព្ទទៅកាន់លេខនោះបាន"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "សូមពិនិត្យមើលថា តើអ្នកបានបញ្ចូលលេខទូរសព្ទរបស់អ្នកបានត្រឹមត្រូវឬទេ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "ប្រសិនបើអ្នកនៅតែមិនអាចចុះឈ្មោះបាន សូមអនុវត្តតាម<troubleshootingLink>ជំហានដោះស្រាយបញ្ហា</troubleshootingLink>ទាំងនេះ ឬ<contactSupportLink>ទាក់ទងផ្នែកជំនួយ</contactSupportLink>។"
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "រៀបចំប្រូហ្វាល់របស់អ្នក"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "ទាញយកឯកសារភ្ជាប់"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "សកម្មភាពច្រើនទៀត"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "បើកមុខងារមើលសារដើម្បីមើលថានរណាខ្លះដែលបានមើលរឿងរ៉ាវរបស់អ្នក។ បើកកម្មវិធី Signal នៅលើឧបករណ៍ចល័តរបស់អ្នក ហើយចូលទៅកាន់ការកំណត់ > រឿងរ៉ាវ។"
@@ -9141,19 +9558,16 @@
     "messageformat": "ការកែប្រែបន្តិចបន្តួច ការដោះស្រាយបញ្ហា និងការបង្កើនប្រតិបត្តិការ។ សូមអរគុណចំពោះការប្រើប្រាស់ Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "ដោយសារមានការកែលម្អដំណើរការមួយចំនួន CPU របស់អ្នកនឹងដំណើរការបានប្រសើរជាងមុនបន្តិចក្នុងអំឡុងពេលហៅជាវីដេអូ (ទោះបីជាអ្នកមិនញញឹមក៏ដោយ)។"
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "ឥឡូវនេះ Signal Desktop ក៏អាចប្រើបានចំពោះការចែករំលែកទំនាក់ទំនងដែរ ដូច្នេះអ្នកអាចបន្តសម្លឹងមើលអេក្រង់កុំព្យូទ័ររបស់អ្នកបាន ដោយមិនចាំបាច់ប៉ះទូរសព្ទឆ្លាតវៃរបស់អ្នកឡើយ។"
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "យើងក៏បានបន្ថែមផ្លូវកាត់ដ៏ងាយស្រួលមួយដែរ ដើម្បីបើកការកំណត់ប្រព័ន្ធរបស់យើងនៅលើ Windows ប្រសិនបើអ្នកព្យាយាមចូលរួមការហៅជាវីដេអូ ប៉ុន្តែ Signal មិនមានការអនុញ្ញាតក្នុងការប្រើប្រាស់កាមេរ៉ា។ ឥឡូវនេះ កាន់តែងាយស្រួលជាងមុនក្នុងការមើលថាអ្នកត្រូវធ្វើអ្វីខ្លះ ដូច្នេះអ្នកផ្សេងទៀតអាចមើលឃើញអ្នកបាន។"
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "ការគ្រប់គ្រង និងដំណើរការកាន់តែប្រសើរឡើងសម្រាប់ឧបករណ៍សំឡេងដែលបានតភ្ជាប់។"
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "ឥឡូវនេះ មុខងារច្រោះសារដែលមិនទាន់អានក៏អាចប្រើបាននៅក្នុងថតសារ និងអ៊ីនធើហ្វេសស្វែងរកផងដែរ ដូច្នេះអ្នកអាចមើលអ្វីដែលអ្នកបានខកខានយ៉ាងងាយស្រួល។"
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "បានកែលម្អភាពអាចទុកចិត្តបានលើការបង្ហោះ ក្នុងស្ថានភាពបណ្តាញមិនល្អ។ សូមអរគុណ <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "ផ្លូវកាត់ &quot;(N)&quot; ភ្ជាប់ទៅកាន់រូបអារម្មណ៍មេដៃចុះក្រោមបានយ៉ាងត្រឹមត្រូវ។ សូមឱ្យមេដៃសរសើរ <lnicola></lnicola> ចំពោះការជួសជុលបញ្ហានេះ។"
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "ឥឡូវនេះ អ្នកអាចរក្សាទុកស្ទីកគ័រដែលអ្នកចូលចិត្តប្រើនៅកន្លែងតែមួយបានហើយ។ បញ្ចូលស្ទីកគ័រណាមួយទៅក្នុងបញ្ជីសំណព្វរបស់អ្នក ដើម្បីឱ្យងាយស្រួលប្រើស្ទីកគ័រដែលអ្នកពេញចិត្ត។"
   }
 }

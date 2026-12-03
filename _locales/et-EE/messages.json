@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "Ootel"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "Toon"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "Küllastus"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "Heledus"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "Tagasi"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "Sulge"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "Laadimine"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "Esita"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "Pane pausile"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "Laadi alla"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "Tühista allalaadimine"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "Saatmine"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "Saadetud"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "Kohale toimetatud"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "Loetud"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "Saatmine peatatud"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "Saatmine ebaõnnestus"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "Näita parooli"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "Laadimine"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "Eemalda"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "Oma põhiseadme kaudu saad hallata lingitud seadmeid, mida võib olla kuni 5."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "Konto sätteid ja varukoopiaid saab hallata ainult su peamisest seadmest."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "Konto sätteid ja Signali turvalisi varukoopiaid saad hallata ainult oma peamisest seadmest."
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "Rohkem tegevusi"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "Lisa lemmikute hulka"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "Eemalda lemmikute hulgast"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "Kopeeri link"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "Arhiveeritud vestlused"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "Rohkem tegevusi"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "Lisa vestluste kaust"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal saab krüpteeringut automaatselt kontrollida ainult vestlustes, kus oled kellegagi telefoninumbri kaudu ühendatud. Kui vestlust alustati ühise kasutajanime või grupiga, kontrolli otspunktkrüpteeringut, võrreldes eelmisel kuval olevaid numbreid või skannides tema seadmes kuvatavat koodi."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "Sobib"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Pärast seda, kui te omavahel sõnumeid vahetate, luuakse selle isikuga turvanumber."
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal saab nüüd krüptimist automaatselt kontrollida"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "Kontaktide puhul, kellega lõid ühenduse telefoninumbri kaudu, kinnitab Signal automaatselt, kas ühendus on turvaline, kasutades protsessi nimega võtme läbipaistvus. Täiendava turvalisuse eesmärgil saab ühendusi endiselt kinnitada ka käsitsi QR-koodi abil või turvanumbreid võrreldes."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>Kontaktide puhul, kellega lõid ühenduse telefoninumbri kaudu, kinnitab Signal automaatselt, kas ühendus on turvaline, kasutades protsessi nimega võtme läbipaistvus.</paragraph><paragraph>Täiendava turvalisuse eesmärgil saab ühendusi endiselt kinnitada ka käsitsi QR-koodi abil või turvanumbreid võrreldes.</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Lisatud kaust: „{chatFolderName}“"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Uus seade „{name}“ on edukalt lingitud"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "Seadme „{name}“ linkimine tühistatud"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Seadme nimi uuendatud"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Sõnumite sünkroonimine on valmis"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Sa ei saa fotosid ja videoid koos failidega valida."
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "Seda videofaili ei saa saata, sest see on liiga suur. Sa saad saata videofaile suurusega kuni {limit,number} {units}."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "Videot ei saa saata, sest see on pikem kui {maxDuration}"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Valitud manuse laadimine ei õnnestunud."
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "Saada sõnum"
-  },
-  "icu:home": {
-    "messageformat": "kodu"
-  },
-  "icu:work": {
-    "messageformat": "töö"
-  },
-  "icu:mobile": {
-    "messageformat": "mobiil"
-  },
-  "icu:email": {
-    "messageformat": "e-post"
-  },
-  "icu:phone": {
-    "messageformat": "telefon"
-  },
-  "icu:address": {
-    "messageformat": "aadress"
   },
   "icu:poBox": {
     "messageformat": "postkast"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Kaduvate sõnumite esiletõstud eemaldatakse, kui nende taimer aegub ja sõnum vestlusest eemaldatakse."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "Sobib"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Esiletõstetud sõnum} other {Esiletõstetud sõnumid}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "Loobu"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "Varjatud saatja"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "Luba kõigilt"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "Luba varjatud saatja sissetulevate sõnumite puhul, mis tulevad kontaktiks mitte olevatelt isikutelt ja nendelt, kellega sa pole oma profiili jaganud. <learnMoreLink>Rohkem teavet</learnMoreLink>."
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "Näita olekuikooni"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "See toiming kustutab sinu konto teabe, profiili ja kõik su sõnumid. Sind eemaldatakse ka kõigist Signali gruppidest. Rakendus sulgub pärast selle protsessi lõpuleviimist."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "Kustuta konto"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "See toiming kustutab sinu konto teabe, profiili ja kõik su sõnumid. Sind eemaldatakse ka kõigist Signali gruppidest."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "Kinnita oma telefoninumber"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "Riigikood"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "Telefoninumber"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "Kustuta"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Sul on Signal Desktop-i varasematest paigaldustest jäänud üleliigseid andmeid. Kui valid jätkamise, siis need andmed kustutatakse ja sa alustad algusest peale."
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "Mängi helistamistoone"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "Kuva kõnede korral teavitust"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "Luba sissetulevad kõned"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Sa ei saa seda kleebisepakki uuesti paigaldada, kui sul pole enam algsõnumit."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Kas eemaldada kleebiste komplekt?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "See eemaldab kleebiste komplekti. Sa ei saa seda uuesti lisada ilma lingi või kleebise sõnumita."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Eemalda"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Kõik"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Minu kleebised"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Kas peita kleebiste komplekt?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "See eemaldab kleebiste komplekti. Sa ei saa seda uuesti lisada ilma lingi või kleebise sõnumita."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Peida"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Lisa"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Eemalda"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Peida"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Lohista kleebiste komplekti järjekorra muutmiseks"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "Kleebis ilma emojita"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "Vaata kleebise andmeid"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "Kleebise andmed"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "Lisa lemmikute hulka"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "Eemalda lemmikute hulgast"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "Kleebiste komplekt kasutajalt {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "Kleebis on lisatud lemmikute hulka"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "Kleebis on lemmikute hulgast eemaldatud"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Paremklõpsa kleebisel, et see lemmikute hulka lisada"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {Saad lemmikute hulka lisada vaid {count,number} kleebise} other {Saad lemmikute hulka lisada vaid {count,number} kleebist}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Kleebiste komplekt peidetud"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Võta tagasi"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Kleebiste komplekti kuvatakse"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Vaata komplekti"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "Kleebiste komplektid"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "Lemmikud"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "Hiljuti kasutatud"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "Hiljuti kasutatud"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "Lemmikud"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "Esiletõstetud"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "Kleebiseid ei leitud"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "Lisa lemmikute hulka"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "Eemalda lemmikute hulgast"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "Kleebise eelvaade"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "GIPHY poolt"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "Tühjenda otsing"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "Nahatoon"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "Sätted"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "Kõne sätted"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {{people,number} kõnes} other {{people,number} kõnes}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "Vaikimisi"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "Vaikimisi: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "Vaikimisi: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "Vaikimisi suhtlus: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "Vaigista teavitused"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Tänan, ei"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "Sobib"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Sõnumit ei saa muuta"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "Küsitlus"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "Kontakt"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "Vali kontakt"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "Otsi"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "Kontakte pole"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "„{searchQuery}“ ei andnud otsingutulemusi"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "Jaga kontakti"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "Kõik, kellega seda profiili jagad, saavad saata kasutajale {name} sõnumi."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "Saada kontakt"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "Muuda nime"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "Muuda nime"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "Eesliide"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "Eesnimi"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "Keskmine nimi"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "Perekonnanimi"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "Järelliide"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "Organisatsioon"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "Muuda fotot"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "Vali foto"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "Kontakti foto"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "Profiilifoto"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "Vaikimisi avatar"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "Lisa manus või küsitlus"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "Muuda sõnumit"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "Arvesta vaigistatud vestlused märkide arvu hulka"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "Hüüdnimi"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Kustuta"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Loobu"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Saad edastada vaid kuni 30 sõnumit"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Konto"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Ühendatud seadmed"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Üldine"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Süsteem"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "uut seadet linkida"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Uue seadme linkimiseks kinnita oma isik."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Lingi seade"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Uue seadme linkimiseks on vajalik autentimine."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Lingitud seadmed"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Kasuta Signalit teises seadmes. Sinu sõnumid sünkroonitakse sinu lingitud seadmetega. <learnMore>Rohkem teavet</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Lingi uus seade"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Lingitud seadmed"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Lingitud seade"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "{date} lingitud"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "{date} viimati aktiivne"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Ava menüü"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Nimeta ümber"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Eemalda ühendus"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Sõnumid ja vestluste info on kaitstud kõigis seadmetes otspunktkrüpteeringuga"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal lingitud seadmes"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Kogu sõnumivahetus lingitud seadmetes on privaatne"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Signali sõnumid sünkroonitakse pärast sidumist su arvutis avatud Signali kontoga."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Signali paigaldamiseks külasta oma teises seadmes lehte <linkToSignal>signal.org/download</linkToSignal>"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Muuda seadme nime"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Eemalda seade „{name}“"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Kui seade on eemaldatud, ei saa selles enam sõnumeid saata ega vastu võtta."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Eemalda ühendus"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Skanni QR-kood"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Skanni linkimiseks seadmes kuvatavat QR-koodi"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Seadme linkimine ei õnnestunud"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Veendu, et sul on Signali uusim versioon ning et skannid QR-koodi Signalis, mitte mõnes teises äpis."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Proovi uuesti"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Vii linkimine lõpule"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Edasta sõnumiajalugu"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Kanna üle oma tekstisõnumid ja viimase 45 päeva meedia"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Ära edasta"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Lingitud seadmesse ei edastata vanu sõnumeid ega meediat"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Sõnumite sünkroonimine …"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} valmis"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Ära sulge Signalit"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Seadme linkimine"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Sinu seadet lingitakse …"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Seadme linkimine ei õnnestunud"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Midagi läks valesti! Veendu, et mõlemad seadmed on internetiga ühendatud ja proovi uuesti."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Võta ühendust kasutajatoega"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Rohkem infot"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Proovi uuesti"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Pole piisavalt salvestusruumi"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Sinu seadmes pole sõnumite edastamiseks piisavalt vaba salvestusruumi. Vabasta ruumi ja proovi uuesti või lingi oma seade ilma sõnumeid edastamata."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Sõnumite sünkroniseerimine nurjus"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Sinu seade lingiti edukalt, aga su sõnumeid ei saanud edastada."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Võta ühendust kasutajatoega"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Rohkem infot"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Jätka"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Sõnumite sünkroniseerimine nurjus"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Sinu sõnumeid ei saanud sinu lingitud seadmesse edastada. Saad proovida uuesti linkida ja edastada, või jätkata ilma sõnumiajalugu üle kandmata."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Jätka ilma andmeid üle kandmata"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Proovi uuesti"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Kas lisada silumislogi?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Silumislogi lisamine aitab meil probleemi diagnoosida ja lahendada ega sisalda isikuandmeid. See on valikuline."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Lisa silumislogi"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Vaata"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Tänan, ei"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Võta ühendust kasutajatoega"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "PIN-koodi meeldetuletused"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "Aja möödudes hakatakse seda sinult harvemini küsima"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "Registreerimislukk"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "Helid"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "Äpi märk"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "Lugemata märgid"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktopi uuendamine nurjus, kuid uus versioon on saadaval. Ava {downloadUrl} ja paigalda uus versioon käsitsi ning teavita probleemist kasutajatuge või saada veateade."
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signali logo"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "Võta privaatsus endaga kaasa."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "Ole igas sõnumis sina ise."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "Seo oma konto"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "Rohkem valikuid"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal on mittetulundusühing"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "Tingimused ja privaatsuseeskirjad"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "Rohkem valikuid"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "Loo uus konto"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "Loo oma telefoninumbri abil uus Signali konto."
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Signali logo"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "Sobib"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "Probleemid registreerimisega?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "Kontrolli, et su telefon oleks SMS-i või kõne saamiseks levis."
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "Kinnita, kas saad numbril telefonikõnesid vastu võtta"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "Veendu, et oled oma telefoninumbri õigesti sisestanud"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "Kui sa endiselt registreeruda ei saa, proovi <troubleshootingLink>tõrkeotsingu juhiseid</troubleshootingLink> või <contactSupportLink>võta ühendust kasutajatoega</contactSupportLink>."
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "Seadista oma profiil"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Laadi manus alla"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Rohkem tegevusi"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Luba kättesaamiskinnitused, et näha, kes on su lugusid vaadanud. Ava enda nutiseadmes Signali äpp ja vali Sätted -> Lood."
@@ -9141,19 +9558,16 @@
     "messageformat": "Väikesed muudatused, vigade parandused ja jõudluse täiustused. Aitäh, et kasutad Signalit!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "Parandasime videokõnede jõudlust."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Kontaktide jagamise tugi."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "Samuti lisasime mugava otsetee süsteemi sätete avamiseks Windowsis, kui proovid liituda videokõnega ja Signalil ei ole kaamerale juurdepääsu."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "Ühendatud audioseadmete parem haldamine ja jõudlus."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Nüüd toetavad ka sõnumikaustad ja otsinguliides lugemata sõnumite filtrit."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Parem üleslaadimiste usaldusväärsus kehvades võrgutingimustes. Aitäh, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Otsetee „(N)“ viitab õigesti pöial allapoole emojile. Aitäh selle paranduse eest, <lnicola></lnicola>!"
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "Nüüd saad mis tahes kleebise oma lemmikute hulka lisada, et seda oleks lihtne leida."
   }
 }

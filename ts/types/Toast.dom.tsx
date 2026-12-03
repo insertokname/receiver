@@ -57,13 +57,17 @@ export enum ToastType {
   FileSaved = 'FileSaved',
   FileSize = 'FileSize',
   GroupLinkCopied = 'GroupLinkCopied',
+  _InternalMainProcessLoggingError = '_InternalMainProcessLoggingError',
+  _InternalHeapSizeWarning = '_InternalHeapSizeWarning',
   InvalidConversation = 'InvalidConversation',
   InvalidStorageServiceHeaders = 'InvalidStorageServiceHeaders',
   LeftGroup = 'LeftGroup',
   LinkCopied = 'LinkCopied',
+  LinkedDeviceAdded = 'LinkedDeviceAdded',
+  LinkedDeviceRemoved = 'LinkedDeviceRemoved',
+  LinkedDeviceNameUpdated = 'LinkedDeviceNameUpdated',
+  LinkedDeviceSyncComplete = 'LinkedDeviceSyncComplete',
   LoadingFullLogs = 'LoadingFullLogs',
-  _InternalMainProcessLoggingError = '_InternalMainProcessLoggingError',
-  _InternalHeapSizeWarning = '_InternalHeapSizeWarning',
   MaxAttachments = 'MaxAttachments',
   MediaNoLongerAvailable = 'MediaNoLongerAvailable',
   MessageBodyTooLong = 'MessageBodyTooLong',
@@ -82,6 +86,12 @@ export enum ToastType {
   RemoteConfigChanged = 'RemoteConfigChanged',
   ReportedSpamAndBlocked = 'ReportedSpamAndBlocked',
   SQLError = 'SQLError',
+  StickerFavoriteAdded = 'StickerFavoriteAdded',
+  StickerFavoriteRemoved = 'StickerFavoriteRemoved',
+  StickerFavoritesHint = 'StickerFavoritesHint',
+  StickerFavoritesTooMany = 'StickerFavoritesTooMany',
+  StickerPackHidden = 'StickerPackHidden',
+  StickerPackUnhidden = 'StickerPackUnhidden',
   StickerPackInstallFailed = 'StickerPackInstallFailed',
   StoryMuted = 'StoryMuted',
   StoryReact = 'StoryReact',
@@ -102,6 +112,7 @@ export enum ToastType {
   ViewOnceDisabled = 'ViewOnceDisabled',
   ViewOnceEnabled = 'ViewOnceEnabled',
   VideoFileSize = 'VideoFileSize',
+  VideoFileDuration = 'VideoFileDuration',
   VoiceNoteLimit = 'VoiceNoteLimit',
   VoiceNoteMustBeTheOnlyAttachment = 'VoiceNoteMustBeTheOnlyAttachment',
   WhoCanFindMeReadOnly = 'WhoCanFindMeReadOnly',
@@ -191,6 +202,10 @@ export type AnyToast =
       toastType: ToastType.FileSize | ToastType.VideoFileSize;
       parameters: { limit: number; units: string };
     }
+  | {
+      toastType: ToastType.VideoFileDuration;
+      parameters: { maxDuration: number };
+    }
   | { toastType: ToastType.GroupLinkCopied }
   | {
       toastType: ToastType.DecryptionError;
@@ -199,16 +214,20 @@ export type AnyToast =
         deviceId: number;
       };
     }
-  | { toastType: ToastType.InvalidConversation }
-  | { toastType: ToastType.InvalidStorageServiceHeaders }
-  | { toastType: ToastType.LeftGroup }
-  | { toastType: ToastType.LinkCopied }
-  | { toastType: ToastType.LoadingFullLogs }
   | {
       toastType: ToastType._InternalMainProcessLoggingError;
       parameters: { count: number; logLines: Array<string> };
     }
   | { toastType: ToastType._InternalHeapSizeWarning }
+  | { toastType: ToastType.InvalidConversation }
+  | { toastType: ToastType.InvalidStorageServiceHeaders }
+  | { toastType: ToastType.LeftGroup }
+  | { toastType: ToastType.LinkCopied }
+  | { toastType: ToastType.LinkedDeviceAdded; parameters: { name: string } }
+  | { toastType: ToastType.LinkedDeviceRemoved; parameters: { name: string } }
+  | { toastType: ToastType.LinkedDeviceNameUpdated }
+  | { toastType: ToastType.LinkedDeviceSyncComplete }
+  | { toastType: ToastType.LoadingFullLogs }
   | { toastType: ToastType.MaxAttachments }
   | { toastType: ToastType.MediaNoLongerAvailable }
   | { toastType: ToastType.MessageBodyTooLong }
@@ -242,6 +261,15 @@ export type AnyToast =
   | { toastType: ToastType.ReceiptSaveFailed }
   | { toastType: ToastType.ReportedSpam }
   | { toastType: ToastType.ReportedSpamAndBlocked }
+  | { toastType: ToastType.StickerFavoriteAdded }
+  | { toastType: ToastType.StickerFavoriteRemoved }
+  | { toastType: ToastType.StickerFavoritesHint }
+  | { toastType: ToastType.StickerFavoritesTooMany }
+  | {
+      toastType: ToastType.StickerPackHidden;
+      parameters: { packId: string };
+    }
+  | { toastType: ToastType.StickerPackUnhidden }
   | { toastType: ToastType.StickerPackInstallFailed }
   | { toastType: ToastType.SQLError }
   | { toastType: ToastType.StoryMuted }

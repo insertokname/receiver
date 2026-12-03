@@ -84,13 +84,10 @@ import type { HydratedBodyRangesType } from '../../types/BodyRange.std.ts';
 import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 
 import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
-import type {
-  ContactNameColorType,
-  ConversationColorType,
-  CustomColorType,
-} from '../../types/Colors.std.ts';
+import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
+import type { BubbleColorRenderData } from '../../types/ChatStyle.std.ts';
 import { createRefMerger } from '../../util/refMerger.std.ts';
-import { getCustomColorStyle } from '../../util/getCustomColorStyle.std.ts';
+import { getBubbleColorRenderDataBackground } from '../../util/getCustomColorStyle.std.ts';
 import { DAY, HOUR, MINUTE, SECOND } from '../../util/durations/index.std.ts';
 import { BadgeImageTheme } from '../../badges/BadgeImageTheme.std.ts';
 import { getBadgeImageFileLocalPath } from '../../badges/getBadgeImageFileLocalPath.std.ts';
@@ -115,7 +112,7 @@ import type { TapToViewNotAvailableModalData } from '../TapToViewNotAvailableMod
 import { FileThumbnail } from '../FileThumbnail.dom.tsx';
 import { FunStaticEmoji } from '../fun/FunEmoji.dom.tsx';
 import { useGroupedAndOrderedReactions } from '../../util/groupAndOrderReactions.std.ts';
-import type { AxoMenuBuilder } from '../../axo/AxoMenuBuilder.dom.tsx';
+import type { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
 import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
 import type { RenderAudioAttachmentProps } from '../../state/smart/renderAudioAttachment.preload.tsx';
 import type { MemberLabelType } from '../../types/GroupMemberLabels.std.ts';
@@ -125,7 +122,6 @@ import { Emoji } from '../../axo/emoji.std.ts';
 import { AxoButton } from '../../axo/AxoButton.dom.tsx';
 import { TargetedMessageSource } from '../../state/ducks/conversationsEnums.std.ts';
 import { isReleaseNoteCtaId } from '../../types/releaseNotes.std.ts';
-import { AxoTokens } from '../../axo/AxoTokens.std.ts';
 
 const { drop, take, unescape } = lodash;
 
@@ -214,9 +210,8 @@ export type PropsData = {
   renderingContext: RenderingContextType;
   contactNameColor?: ContactNameColorType;
   contactLabel?: MemberLabelType;
-  conversationColor: ConversationColorType;
+  bubbleColor: BubbleColorRenderData;
   conversationTitle: string;
-  customColor?: CustomColorType;
   conversationId: string;
   displayLimit?: number;
   activeCallConversationId?: string;
@@ -264,9 +259,8 @@ export type PropsData = {
   payment?: AnyPaymentEvent;
   poll?: PollWithResolvedVotersType;
   quote?: {
-    conversationColor: ConversationColorType;
+    bubbleColor: BubbleColorRenderData;
     conversationTitle: string;
-    customColor?: CustomColorType;
     text: string;
     rawAttachment?: QuotedAttachmentForUIType;
     payment?: AnyPaymentEvent;
@@ -285,8 +279,7 @@ export type PropsData = {
   };
   storyReplyContext?: {
     authorTitle: string;
-    conversationColor: ConversationColorType;
-    customColor?: CustomColorType;
+    bubbleColor: BubbleColorRenderData;
     emoji?: Emoji.Variant;
     isFromMe: boolean;
     rawAttachment?: QuotedAttachmentForUIType;
@@ -1221,7 +1214,7 @@ export class Message extends PureComponent<Props, State> {
         );
       }
 
-      if (isSticker || isImage(attachments) || isVideo(attachments)) {
+      if (isSticker || isImage(attachments) || this.#isVideo(attachments)) {
         const bottomOverlay = !isSticker && !collapseMetadata;
 
         return (
@@ -2061,10 +2054,9 @@ export class Message extends PureComponent<Props, State> {
 
   #renderQuote(): ReactNode {
     const {
-      conversationColor,
+      bubbleColor,
       conversationId,
       conversationTitle,
-      customColor,
       direction,
       disableScroll,
       i18n,
@@ -2101,9 +2093,8 @@ export class Message extends PureComponent<Props, State> {
         authorTitle={quote.authorTitle}
         authorLabel={quote.authorLabel}
         bodyRanges={quote.bodyRanges}
-        conversationColor={conversationColor}
+        bubbleColor={bubbleColor}
         conversationTitle={conversationTitle}
-        customColor={customColor}
         isViewOnce={isViewOnce}
         isGiftBadge={isGiftBadge}
         referencedMessageNotFound={referencedMessageNotFound}
@@ -2118,8 +2109,7 @@ export class Message extends PureComponent<Props, State> {
   #renderStoryReplyContext(): ReactNode {
     const {
       conversationTitle,
-      conversationColor,
-      customColor,
+      bubbleColor,
       direction,
       i18n,
       storyReplyContext,
@@ -2145,9 +2135,8 @@ export class Message extends PureComponent<Props, State> {
         )}
         <Quote
           authorTitle={storyReplyContext.authorTitle}
-          conversationColor={conversationColor}
+          bubbleColor={bubbleColor}
           conversationTitle={conversationTitle}
-          customColor={customColor}
           i18n={i18n}
           isFromMe={storyReplyContext.isFromMe}
           isGiftBadge={false}
@@ -2646,7 +2635,7 @@ export class Message extends PureComponent<Props, State> {
     }
 
     if (attachments && attachments.length) {
-      return isImage(attachments) || isVideo(attachments);
+      return isImage(attachments) || this.#isVideo(attachments);
     }
 
     if (previews && previews.length) {
@@ -2759,7 +2748,7 @@ export class Message extends PureComponent<Props, State> {
       detail = formatFileSize(firstAttachment.size);
     }
 
-    if (isVideo(attachments) || isGIF(firstAttachment)) {
+    if (this.#isVideo(attachments) || isGIF(firstAttachment)) {
       return {
         title: i18n('icu:Message--tap-to-view--video'),
         detail,
@@ -3182,7 +3171,7 @@ export class Message extends PureComponent<Props, State> {
       attachments.length > 0 &&
       !isAttachmentPending &&
       ((isImage(attachments) && hasImage(attachments)) ||
-        (isVideo(attachments) && hasVideoScreenshot(attachments)))
+        (this.#isVideo(attachments) && hasVideoScreenshot(attachments)))
     ) {
       event.preventDefault();
       event.stopPropagation();
@@ -3261,7 +3250,7 @@ export class Message extends PureComponent<Props, State> {
     return (
       attachments?.length &&
       !isImage(attachments) &&
-      !isVideo(attachments) &&
+      !this.#isVideo(attachments) &&
       !isAudio(attachments)
     );
   }
@@ -3271,8 +3260,7 @@ export class Message extends PureComponent<Props, State> {
       attachments,
       attachmentDroppedDueToSize,
       contact,
-      conversationColor,
-      customColor,
+      bubbleColor,
       deletedForEveryone,
       direction,
       id,
@@ -3301,7 +3289,7 @@ export class Message extends PureComponent<Props, State> {
       isTargeted &&
       direction === 'incoming' &&
       !isStickerLike &&
-      (text || (!isVideo(attachments) && !isImage(attachments)));
+      (text || (!this.#isVideo(attachments) && !isImage(attachments)));
     const isClickable =
       isTapToView ||
       (this.#isGenericAttachment(attachments) &&
@@ -3343,10 +3331,9 @@ export class Message extends PureComponent<Props, State> {
       !(attachmentDroppedDueToSize && !text) &&
       direction === 'outgoing'
     ) {
-      Object.assign(containerStyles, getCustomColorStyle(customColor));
       Object.assign(containerStyles, {
         '--module-message__container-bg':
-          AxoTokens.ChatBubble.anyColorNameToCssBackground(conversationColor),
+          getBubbleColorRenderDataBackground(bubbleColor),
       });
     }
 
@@ -3403,6 +3390,15 @@ export class Message extends PureComponent<Props, State> {
           {this.#renderText()}
         </span>
       </span>
+    );
+  }
+
+  #isVideo(
+    attachments: ReadonlyArray<AttachmentForUIType> | undefined
+  ): boolean {
+    return isVideo(
+      attachments,
+      this.props.direction === 'outgoing' ? 'transcodable' : 'playable'
     );
   }
 

@@ -8,14 +8,59 @@
   "icu:AxoButton.Pending": {
     "messageformat": "நிலுவையில் உள்ளது"
   },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "சாயல்"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "செறிவூட்டல்"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "வெளிர்"
+  },
   "icu:AxoDialog.Back": {
     "messageformat": "மீண்டும்"
   },
   "icu:AxoDialog.Close": {
     "messageformat": "நெருக்கமான"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "ஏற்றுதல்"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "இயக்கு"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "நிறுத்து"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "பதிவிறக்க"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "பதிவிறக்கத்தை ரத்து செய்"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "அனுப்புகிறது"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "அனுப்புதல்"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "விநியோகிக்கப்பட்டது"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "படித்தவை"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "அனுப்புதல் இடைநிறுத்தப்பட்டது"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "அனுப்ப முடியவில்லை"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "கடவுச்சொல்லைக் காட்டுக"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "ஏற்றுதல்"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "அழி"
@@ -76,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "இணைக்கப்பட்டுள்ள சாதனங்களை உங்களின் பிரதான சாதனமே நிர்வகிக்கும், அதிகபட்சமாக 5 சாதனங்கள் வரை நீங்கள் இணைக்கலாம்."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "கணக்கு அமைப்புகள் மற்றும் காப்புப்பிரதிகளை உங்கள் முதன்மைச் சாதனத்தில் மட்டுமே நிர்வகிக்க முடியும்."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "கணக்கு அமைப்புகள் மற்றும் Signal பாதுகாப்பு காப்புப்பிரதிகளை உங்கள் முதன்மைச் சாதனத்தில் மட்டுமே நிர்வகிக்க முடியும்."
@@ -260,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "மேலும் செயல்கள்"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "பிடித்தவையில் சேர்"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "பிடித்தவையிலிருந்து அகற்று"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "இணைப்பை நகலெடுக்க"
   },
@@ -280,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "காப்பகப்படுத்தப்பட்ட சாட்ஸ்"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "மேலும் செயல்கள்"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "சாட் கோப்புறையைச் சேர்த்திடுக"
@@ -641,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "தொலைபேசி எண் மூலமாக நீங்கள் தொடர்புகொள்ளும் நபர்களுடனான அரட்டைகளில் மட்டுமே சிக்னலால் குறியாக்கத்தைத் தானாகச் சரிபார்க்க முடியும். பயனர் பெயர் அல்லது பொதுவான தொகுப்பின் மூலம் அரட்டை தொடங்கப்பட்டிருந்தால், முந்தைய திரையில் உள்ள எண்களை ஒப்பிட்டு அல்லது அவர்களின் சாதனத்திலுள்ள குறியீட்டை ஸ்கேன் செய்து, எண்டு-டு-எண்டு குறியாக்கத்தைச் சரிபார்க்கவும்."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "சரி"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "இவருடன் நீங்கள் செய்திகளைப் பரிமாறிய பிறகு அவருடன் ஒரு பாதுகாப்பு எண் உருவாக்கப்படும்."
   },
@@ -670,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "சிக்னலால் இப்போது மறைகுறியாக்கத்தைத் தானாகச் சரிபார்க்க இயலும்"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "தொலைபேசி எண் மூலம் இணைக்கப்பட்டுள்ள தொடர்புகளுக்கு, 'குறியீடு வெளிப்படைத்தன்மை' எனும் செயல்முறையைப் பயன்படுத்தி இணைப்பு பாதுகாப்பாக உள்ளதா என்பதை சிக்னலால் தானாகவே உறுதிசெய்ய முடியும். கூடுதல் பாதுகாப்பிற்கு, QR குறியீடு மூலமாகவோ அல்லது பாதுகாப்பு எண்களை ஒப்பிட்டோ நீங்கள் இணைப்புகளைக் கைமுறையாகச் சரிபார்க்கலாம்."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>தொலைபேசி எண் மூலம் இணைக்கப்பட்டுள்ள தொடர்புகளுக்கு, 'குறியீடு வெளிப்படைத்தன்மை' எனும் செயல்முறையைப் பயன்படுத்தி இணைப்பு பாதுகாப்பாக உள்ளதா என்பதை Signal-ஆல் தானாகவே உறுதிசெய்ய முடியும்.</paragraph><paragraph>கூடுதல் பாதுகாப்பிற்கு, QR குறியீடு மூலமாகவோ அல்லது பாதுகாப்பு எண்களை ஒப்பிட்டோ நீங்கள் இணைப்புகளைக் கைமுறையாகச் சரிபார்க்கலாம்.</paragraph>"
@@ -758,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} கோப்புறை சேர்க்கப்பட்டது"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "\"{name}\" எனும் புதிய சாதனம் வெற்றிகரமாக இணைக்கப்பட்டது"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" இணைப்பு நீக்கப்பட்டது"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "சாதனத்தின் பெயர் புதுப்பிக்கப்பட்டது"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "செய்தி ஒத்திசைவு நிறைவடைந்தது"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "கோப்புகளுடன் புகைப்படங்களையும் வீடியோக்களையும் தேர்ந்தெடுக்க முடியாது."
   },
@@ -772,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "இந்த வீடியோ கோப்பின் அளவு மிகவும் பெரியதாக இருப்பதால் அதை அனுப்ப முடியாது. நீங்கள் {limit,number}{units} வரை வீடியோ கோப்புகளை அனுப்ப முடியும்."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "வீடியோவை அனுப்ப முடியாது, ஏனெனில் அது {maxDuration}-ஐ விட நீளமாக உள்ளது"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "தேர்ந்தெடுக்கப்பட்ட இணைப்பு ஏற்ற முடியவில்லை."
@@ -922,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "செய்தி அனுப்ப"
-  },
-  "icu:home": {
-    "messageformat": "வீடு"
-  },
-  "icu:work": {
-    "messageformat": "வேலை"
-  },
-  "icu:mobile": {
-    "messageformat": "கைபேசி"
-  },
-  "icu:email": {
-    "messageformat": "மின்னஞ்சல்"
-  },
-  "icu:phone": {
-    "messageformat": "தொலைபேசி"
-  },
-  "icu:address": {
-    "messageformat": "முகவரி"
   },
   "icu:poBox": {
     "messageformat": "அஞ்சல் பெட்டி"
@@ -1351,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "மறைந்து போகும் மெசேஜ்கள் காலக்கெடு முடிந்து சாட்டிலிருந்து அவை நீக்கப்படும்போது, அவை பின் அகற்றப்படும்."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "சரி"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {பின் செய்யப்பட்ட மெசேஜ்} other {பின் செய்யப்பட்ட மெசேஜ்கள்}}"
@@ -1814,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "ரத்துசெய்"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "சீல் அனுப்பியவர்"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "யாரிடமிருந்தும் அனுமதிக்கவும்"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "தொடர்புகள் அல்லாதவர்களிடமிருந்தும், உங்கள் சுயவிவரத்தைப் பகிராத நபர்களிடமிருந்தும் உள்வரும் செய்திகளுக்கு சீல் அனுப்பியவரை இயக்கவும். <learnMoreLink>மேலும் அறிக</learnMoreLink>."
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "நிலை ஐகானைக் காட்டு"
   },
@@ -2243,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "இது உங்கள் கணக்குத் தகவல், சுயவிவரம் மற்றும் உங்களின் அனைத்து மெசேஜ்களையும் நீக்கும். நீங்கள் அனைத்துச் சிக்னல் தொகுப்புகளில் இருந்தும் அகற்றப்படுவீர்கள். இந்தச் செயல்முறை முடிந்ததும் செயலி மூடப்படும்."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "கணக்கை நீக்கு"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "இது உங்கள் கணக்குத் தகவல், சுயவிவரம் மற்றும் உங்களின் அனைத்து மெசேஜ்களையும் நீக்கும். நீங்கள் அனைத்துச் சிக்னல் தொகுப்புகளில் இருந்தும் அகற்றப்படுவீர்கள்."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "உங்கள் தொலைபேசி எண்ணை உறுதிப்படுத்தவும்"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "நாட்டின் குறியீடு"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "தொலைபேசி எண்"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "நீக்கு"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "சிக்னல் டெஸ்க்டாப்பின் முந்தைய நிறுவலிலிருந்து பயன்படுத்த முடியாத தரவு உங்கள் டெஸ்க்டாப்பில் உள்ளது. தொடர நீங்கள் தேர்வுசெய்தால் Signal desktop update, அது நீக்கப்படும், நீங்கள் புதிதாகத் தொடங்குவீர்கள்."
   },
@@ -2395,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "அழைப்பு ஒலிகளை இயக்கு"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "அழைப்புகளுக்கான அறிவிப்புகளைக் காட்டுக"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "உள்வரும் அழைப்புகளை இயக்கவும்"
@@ -2837,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "உங்களிடம் இனி மூல செய்தி இல்லையென்றால் இந்த ஸ்டிக்கர் பேக்கை மீண்டும் நிறுவ முடியாது."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "ஸ்டிக்கர் பேக்கை அகற்றவா?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "இது ஸ்டிக்கர் பேக்கை அகற்றும். இணைப்பு அல்லது ஸ்டிக்கர் செய்தி இல்லாமல் உங்களால் இதை மீண்டும் சேர்க்க முடியாது."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "அகற்று"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "அனைத்து"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "எனது ஸ்டிக்கர்கள்"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "ஸ்டிக்கர் பேக்கை மறைக்கவா?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "இது ஸ்டிக்கர் பேக்கை அகற்றும். இணைப்பு அல்லது ஸ்டிக்கர் செய்தி இல்லாமல் உங்களால் இதை மீண்டும் சேர்க்க முடியாது."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "மறை"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "சேர்க்கவும்"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "அகற்று"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "மறை"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "ஸ்டிக்கர் பேக்கை மறுவரிசைப்படுத்த இழுக்கவும்"
@@ -2885,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "எமோஜி அல்லாத ஸ்டிக்கர்"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "ஸ்டிக்கர் விவரங்களைக் காண்க"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "ஸ்டிக்கர் விவரங்கள்"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "பிடித்தவையில் சேர்"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "பிடித்தவையிலிருந்து அகற்று"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "{author}இன் ஸ்டிக்கர் பேக்"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "பிடித்தவையில் ஸ்டிக்கர் சேர்க்கப்பட்டது"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "பிடித்தவையிலிருந்து ஸ்டிக்கர் அகற்றப்பட்டது"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "பிடித்தவையில் சேர்க்க, ஸ்டிக்கரை வலது கிளிக் செய்யுங்கள்"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {பிடித்தவையில் உங்களால் {count,number} ஸ்டிக்கரை மட்டுமே சேர்க்க முடியும்} other {பிடித்தவையில் உங்களால் {count,number} ஸ்டிக்கர்களை மட்டுமே சேர்க்க முடியும்}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "ஸ்டிக்கர் பேக் மறைக்கப்பட்டது"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "செயல்தவிர்"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "ஸ்டிக்கர் பேக் காட்டப்பட்டது"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "பேக்கைக் காண்க"
@@ -2996,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "ஸ்டிக்கர் பேக்குகள்"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "பிடித்தவை"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "சமீபத்தில் பயன்படுத்தப்பட்டது"
   },
@@ -3008,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "சமீபத்தில் பயன்படுத்தப்பட்டது"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "பிடித்தவை"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "இடம்பெற்றது"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "ஸ்டிக்கர்கள் எதுவும் கிடைக்கவில்லை"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "பிடித்தவையில் சேர்"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "பிடித்தவையிலிருந்து அகற்று"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "ஸ்டிக்கர் முன்னோட்டம்"
@@ -3070,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "GIPHY மூலம் வழங்கப்படுகிறது"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "தேடலை நீக்கு"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "ஸ்கின் டோன்"
@@ -3869,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "அமைப்புகள்"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "அழைப்பு அமைப்புகள்"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {{people,number} அழைப்பில்} other {{people,number} அழைப்பில்}}"
   },
@@ -3974,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "இயல்புநிலை"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "இயல்புநிலை: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "இயல்புநிலை: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "இயல்புநிலைத் தொடர்புகள்: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "அறிவிப்புகளை ஒலியடக்கு"
   },
@@ -4042,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "தேவையில்லை,நன்றி"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "சரி"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "மெசேஜை திருத்தம் செய்ய முடியாது"
@@ -4826,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "வாக்கெடுப்பு"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "தொடர்பு"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "தொடர்புகளை தேர்ந்தெடு"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "தேடு"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "தொடர்புகள் இல்லை"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "''{searchQuery}\"-க்கான முடிவுகள் எதுவும் கிடைக்கவில்லை"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "தொடர்பைப் பகிர்"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "இந்தச் சுயவிவரத்தை நீங்கள் யாருடன் பகிர்ந்துகொள்கிறீர்களோ, அவர்களால் {name}-க்குச் செய்தி அனுப்ப முடியும்."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "தொடர்பை அனுப்பவும்"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "பெயரைத் திருத்தவும்"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "பெயரைத் திருத்தவும்"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "முன்னொட்டு"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "முதல் பெயர்"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "நடுப்பெயர்"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "கடந்த பெயர்"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "பின்னொட்டு"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "அமைப்பு"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "படத்தை திருத்த"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "படத்தைத் தேர்ந்தெடுக்கவும்"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "தொடர்பின் புகைப்படம்"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "சுயவிவரப் படம்"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "இயல்புநிலை அவதார்"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "இணைப்பு அல்லது வாக்கெடுப்பைச் சேர்த்திடுக"
   },
@@ -4864,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "செய்தியைத் திருத்தவும்"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "பேட்ஜ் எண்ணிக்கையில் ஒலியடக்கிய சாட்களைச் சேர்க்கவும்"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "புனைப்பெயர்"
@@ -5447,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "நீக்கு"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "ரத்துசெய்"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "நீங்கள் 30 மெசேஜ்கள் வரை மட்டுமே முன்னனுப்ப முடியும்"
@@ -6094,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "பயனர் கணக்கு"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "இணைக்கப்பட்ட சாதனங்கள்"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "பொது"
   },
@@ -6162,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "அமைப்பு"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "புதிய சாதனத்தை இணை"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "புதிய சாதனத்தை இணைக்க, உங்கள் அடையாளத்தைச் சரிபாருங்கள்."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "சாதனத்தை இணை"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "புதிய சாதனத்தை இணைக்க, அங்கீகாரம் தேவை."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "இணைக்கப்பட்ட சாதனங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "வேறொரு சாதனத்தில் Signalஐப் பயன்படுத்துங்கள். இணைக்கப்பட்ட உங்கள் சாதனங்களுக்கு, உங்களின் செய்திகள் ஒத்திசைக்கப்படும். <learnMore>மேலும் அறிக</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "புதிய சாதனத்தை இணை"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "இணைக்கப்பட்ட சாதனங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "இணைக்கப்பட்ட சாதனங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "{date} இணைக்கப்பட்டது."
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "கடைசியாக செயலில் {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "மெனுவைத் திறக்கவும்"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "மறுபெயரிடுக"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "இணைப்புநீக்கு"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "அனைத்து சாதானங்களிலும் எண்டு-டு-எண்டு குறியாக்கம் மூலம் மெசேஜ்கள் மற்றும் சாட் தகவல்கள் பாதுகாக்கப்பட்டன"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "இணைக்கப்பட்ட சாதனத்தில் Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "இணைக்கப்பட்ட சாதனங்களில் உள்ள அனைத்து மெசேஜ்களும் தனிப்பட்டவை"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "உங்கள் டெஸ்க்டாப் இணைக்கப்பட்ட பிறகு, Signal செய்திகள் அதில் உள்ள Signal உடன் ஒத்திசைக்கப்படும்."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Signalஐ நிறுவ, உங்கள் மற்றொரு சாதனத்தில் <linkToSignal>signal.org/download</linkToSignal> இணையதளத்தைப் பார்வையிடுங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "சாதனத்தின் பெயரைத் திருத்துங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "\"{name}\" இன் இணைப்பை நீக்குதல்"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "இந்தச் சாதனத்தின் இணைப்பு நீக்கப்பட்டால், இனி இதனால் செய்திகளை அனுப்பவோ பெறவோ முடியாது."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "இணைப்புநீக்கு"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "QR குறியீட்டை ஸ்கேன் செய்யுங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "இணைக்க சாதனத்தில் காட்டப்படும் QR குறியீட்டை ஸ்கேன் செய்யுங்கள்"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "சாதனத்தை இணைப்பதில் தோல்வி"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "நீங்கள் Signal இன் சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள் என்பதையும், வேறொரு செயலியிலிருந்து அல்லாமல் Signal இன் உள்ளிருந்தே QR குறியீட்டை ஸ்கேன் செய்கிறீர்கள் என்பதையும் உறுதிப்படுத்திக்கொள்ளுங்கள்."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "மீண்டும் முயற்சி செய்"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "இணைப்பதை நிறைவுசெய்"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "செய்தி வரலாற்றை இடமாற்றுக"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "உங்களின் மெசேஜ்களையும், கடைசி 45 நாட்களின் ஊடகத்தையும் இடமாற்றவும்"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "இடமாற்றம் செய்ய வேண்டாம்"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "இணைக்கப்பட்ட சாதனத்திற்கு பழைய மெசேஜ்கள் அல்லது ஊடகம் எதுவும் இடமாற்றப்படாது"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "செய்திகள் ஒத்திசைக்கப்படுகின்றன..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} நிறைவடைந்துள்ளது"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Signalஐ மூட வேண்டாம்"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "இணைக்கும் சாதனம்"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "உங்கள் சாதனம் இணைக்கப்படுகிறது..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "சாதனத்தை இணைப்பதில் தோல்வி"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "ஏதோ தவறு ஏற்பட்டுள்ளது! இரண்டு சாதனங்களும் இணையத்துடன் இணைக்கப்பட்டுள்ளதா என்பதை உறுதிசெய்துவிட்டு, மீண்டும் முயலவும்."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "ஆதரவைத் தொடர்பு கொள்க"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "மேலும் அறிக"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "மீண்டும் முயற்சி செய்"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "போதுமான சேமிப்பக இடம் இல்லை"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "உங்கள் செய்திகளை மாற்றுவதற்கு, உங்கள் சாதனத்தில் போதுமான காலி சேமிப்பகம் இல்லை. சிறிது இடத்தைக் காலியாக்கிவிட்டு மீண்டும் முயலுங்கள் அல்லது உங்கள் செய்திகளை மாற்றாமலேயே சாதனத்தை இணையுங்கள்."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "மெசேஜ்களை ஒத்திசைக்க முடியவில்லை"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "உங்கள் சாதனம் இணைக்கப்பட்டது, ஆனால் உங்கள் மெசேஜ்களை இடமாற்ற முடியாது."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "ஆதரவைத் தொடர்பு கொள்க"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "மேலும் அறிக"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "தொடர்க"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "மெசேஜ்களை ஒத்திசைக்க முடியவில்லை"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "இணைக்கப்பட்ட உங்கள் சாதனத்திற்கு உங்களின் செய்திகளை இடமாற்ற முடியவில்லை. நீங்கள் மீண்டும் இணைத்து செய்திகளை மாற்ற முயலலாம் அல்லது உங்கள் செய்தி வரலாற்றை மாற்றாமலேயே தொடரலாம்."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "இடமாற்றாமல் தொடர்க"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "மீண்டும் முயற்சி செய்"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "பிழைத்திருத்தப் பதிவைச் சேர்க்கவா?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "பிழைத்திருத்தப் பதிவைச் சேர்ப்பது, சிக்கலைக் கண்டறிந்து சரிசெய்ய எங்களுக்கு உதவுகிறது, மேலும் இதில் அடையாளத்தைக் கண்டறியும் தகவல்கள் எதுவும் இருக்காது. இது கட்டாயமல்ல."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "பிழைத்திருத்தப் பதிவைச் சேர்க்கவும்"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "காண்க"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "தேவையில்லை,நன்றி"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "ஆதரவைத் தொடர்பு கொள்க"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6283,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "கடவுஎண் பின் நினைவூட்டல்கள்"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "காலப்போக்கில் உங்களிடம் குறைவாகக் கேட்கப்படும்"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "பதிவு பூட்டு"
   },
@@ -6303,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "ஒலிகள்"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "செயலி பேட்ஜ்"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "படிக்கப்படாத பேட்ஜ்கள்"
@@ -7099,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal டெஸ்க்டாப்பை புதுப்பிக்க முடியவில்லை, ஆனால் புதிய பதிப்பு உள்ளது. {downloadUrl} க்குச் சென்று புதிய பதிப்பை கைமுறையாக நிறுவவும், பின்னர் ஆதரவைத் தொடர்புகொள்ளவும் அல்லது இந்தச் பிரச்சனைப் பற்றிய பிழையைப் பதிவு செய்யவும்."
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal லோகோ"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "தனியுரிமையை உங்களுடனே எடுத்துச் செல்லுங்கள்."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "ஒவ்வொரு செய்தியிலும் நீங்களாகவே இருங்கள்."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "உங்கள் கணக்கை இணைக்கவும்"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "அதிக விருப்பத்தேர்வுகள்"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "சிக்னல் ஓர் இலாப நோக்கற்ற அமைப்பாகும்"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கை"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "அதிக விருப்பத்தேர்வுகள்"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "புதிய கணக்கை உருவாக்கு"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "உங்கள் தொலைபேசி எண்ணைப் பயன்படுத்திப் புதிய Signal கணக்கை உருவாக்கவும்."
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Signal லோகோ"
   },
@@ -7293,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "பதிவு செய்வதில் சிக்கல் உள்ளதா?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "உங்கள் எஸ்எம்எஸ் அல்லது அழைப்பைப் பெற உங்கள் தொலைபேசியில் செல்லுலார் சிக்னல் இருப்பதை உறுதிப்படுத்திக் கொள்ளுங்கள்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "இந்த எண்ணுக்கு உங்களுக்குத் தொலைபேசி அழைப்பு வரும் என்பதை உறுதிப்படுத்தவும்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "உங்கள் தொலைபேசி எண்ணைச் சரியாக உள்ளிட்டுள்ளீர்களா என்பதைச் சரிபார்க்கவும்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "உங்களால் இன்னமும் பதிவுசெய்ய முடியவில்லை எனில், இந்தப் <troubleshootingLink>பிழைகாணல் படிகளைப்</troubleshootingLink> பின்பற்றவும் அல்லது <contactSupportLink>ஆதரவுக் குழுவைத் தொடர்புகொள்ளவும்</contactSupportLink>."
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "உங்கள் சுயவிவரத்தை அமைக்கவும்"
@@ -8028,6 +8442,9 @@
   },
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "இணைப்பு பதிவிறக்கவும்"
+  },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "மேலும் செயல்கள்"
   },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "உங்கள் ஸ்டோரீஸை யார் பார்த்தார்கள் என்பதைப் பார்க்க ரசீதுகளைக் காட்டு என்பதை இயக்கவும். உங்கள் மொபைல் டிவைஸில் Signal செயலியைத் திறந்து, அமைப்புகள் > ஸ்டோரீஸ் என்பதற்குச் செல்லவும்."
@@ -9141,19 +9558,16 @@
     "messageformat": "சிறு மாற்றங்கள், பிழை திருத்தங்கள் மற்றும் செயல்திறன் மேம்பாடுகள். சிக்னலைப் பயன்படுத்தியதற்கு நன்றி!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "வீடியோ அழைப்புகளுக்கான செயல்திறன் மேம்பாடுகள்."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "தொடர்புகளைப் பகிர்வதையும் ஆதரிக்கிறது."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "நீங்கள் வீடியோ அழைப்பில் இணைய முயலும்போது, கேமராவை அணுக Signal-க்கு அனுமதி இல்லை எனில், Windows-இல் உங்கள் சிஸ்டம் அமைப்புகளைத் திறப்பதற்கு ஏற்ற எளியவழி ஒன்றையும் சேர்த்துள்ளோம்."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "இணைக்கப்பட்ட ஆடியோ சாதனங்களுக்கான கையாளுதல் மற்றும் செயல்திறன் மேம்படுத்தப்பட்டுள்ளது."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "'படிக்கப்படாதவை' வடிகட்டி இப்போது செய்தி கோப்புறைகளிலும் தேடல் இடைமுகத்திலும் ஆதரிக்கப்படுகிறது."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "மோசமான நெட்வொர்க் நிலைகளிலும் பதிவேற்றத்தின் நம்பகத்தன்மை மேம்படுத்தப்பட்டுள்ளது. நன்றி, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "&quot;(N)&quot; குறுக்குவழி இப்போது தம்ப்ஸ் டவுன் எமோஜியைச் சரியாகக் காட்டுகிறது. பிழையைச் சரிசெய்ததற்காக <lnicola></lnicola>-க்கு தம்ப்ஸ் அப் வழங்குங்கள்."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "எளிதில் கண்டறியும் வகையில், இப்போது எந்தவொரு ஸ்டிக்கரையும் உங்களின் பிடித்தவை பட்டியலில் சேர்த்துக்கொள்ளலாம்."
   }
 }
