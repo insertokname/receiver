@@ -72,7 +72,28 @@ if git merge-base --is-ancestor "$tag" origin/main; then
 fi
 
 git switch -c "upstream/$tag" origin/main
-git merge --no-commit --no-ff "$tag" || true
+# main is the release it is based on plus receiver's changes, so that
+# release is the merge base. Git's own choice is an older commit of Signal's
+# main (release tags sit on release branches), which turns every file that
+# Signal's release branches changed into a conflict (122 of them for v8.37.0).
+base="v$current"
+if git rev-parse -q --verify "refs/tags/$base" > /dev/null && git merge-base --is-ancestor "$base" HEAD; then
+  merged=$(git merge-tree --write-tree --merge-base="$base" HEAD "$tag") || true
+  git merge --no-commit --no-ff -s ours "$tag" > /dev/null 2>&1
+  git read-tree -u --reset "$(printf '%s\n' "$merged" | head -1)"
+  # The conflicted paths (lines 2.. up to the first blank line: mode, object,
+  # stage, path) go into the index as they would after git merge.
+  printf '%s\n' "$merged" | sed -n '2,/^$/p' | sed '/^$/d' > "$(git rev-parse --git-dir)/upstream-conflicts"
+  if [ -s "$(git rev-parse --git-dir)/upstream-conflicts" ]; then
+    {
+      cut -f2- "$(git rev-parse --git-dir)/upstream-conflicts" | sort -u | sed 's/^/0 0000000000000000000000000000000000000000\t/'
+      cat "$(git rev-parse --git-dir)/upstream-conflicts"
+    } | git update-index --index-info
+  fi
+  rm -f "$(git rev-parse --git-dir)/upstream-conflicts"
+else
+  git merge --no-commit --no-ff "$tag" || true
+fi
 # .github/ stays receiver's: Signal's files there are dropped, whether the
 # release changed them (a conflict with their deletion here) or added them.
 for path in $(git diff --name-only --diff-filter=U -- .github) $(git diff --cached --name-only --diff-filter=A -- .github); do
