@@ -40,7 +40,7 @@ jobs:
   # the submodule revision and the build files, so it is cached as a whole
   # and the daily runs don't rebuild it.
   libsignal:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -257,6 +257,12 @@ jobs:
 
       - name: Install Desktop's dependencies (no install scripts)
         run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Type check of the repository (Desktop and the web build's .web.ts files)
+        run: |
+          pnpm run build:icu-types
+          pnpm --dir packages/types run build
+          pnpm run check:types
 
       - name: Build the web app (Desktop's renderer and SQL worker for the browser)
         run: bash web/renderer/build.sh
@@ -525,7 +531,7 @@ jobs:
   deploy:
     needs: [build, test]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       pages: write
@@ -540,7 +546,7 @@ jobs:
   live-smoke:
     needs: [build, deploy]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

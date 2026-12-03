@@ -53,8 +53,8 @@ SRC="$WORK/src"
 mkdir -p "$LIVE"
 
 echo "== deployed site: $URL"
-curl -sSf --retry 3 -o "$LIVE/SOURCE" "${URL}SOURCE"
-curl -sSf --retry 3 -o "$LIVE/SHA256SUMS" "${URL}SHA256SUMS"
+curl -sSf --retry 3 --connect-timeout 20 --max-time 120 -o "$LIVE/SOURCE" "${URL}SOURCE"
+curl -sSf --retry 3 --connect-timeout 20 --max-time 120 -o "$LIVE/SHA256SUMS" "${URL}SHA256SUMS"
 cat "$LIVE/SOURCE"
 if [ -z "$COMMIT" ]; then
   COMMIT="$(sed -n 's/^receiver \([0-9a-f]\{40\}\)$/\1/p' "$LIVE/SOURCE")"
@@ -68,8 +68,10 @@ cut -c67- "$LIVE/SHA256SUMS" | while IFS= read -r path; do
 done > "$LIVE/curl.cfg"
 # GitHub Pages now and then answers one request with a 503 that a retry
 # fixes. A file that still fails is logged with the headers that say which
-# server answered.
-curl -sSf --retry 3 --parallel --parallel-max 8 --config "$LIVE/curl.cfg" \
+# server answered. --max-time: after a 503, curl --parallel has hung until
+# the job's time limit (twice in November 2026); a time limit per file makes
+# it give up on that file instead (and retry it).
+curl -sSf --retry 3 --connect-timeout 20 --max-time 300 --parallel --parallel-max 8 --config "$LIVE/curl.cfg" \
   --write-out '%{onerror}%{stderr}%{http_code} %{url} x-github-request-id: %header{x-github-request-id}, x-served-by: %header{x-served-by}, x-cache: %header{x-cache}\n'
 (cd "$LIVE/files" && sha256sum --quiet -c "$LIVE/SHA256SUMS") || {
   echo "the deployed files do not match the deployed SHA256SUMS" >&2
@@ -93,7 +95,7 @@ git -C "$SRC" submodule update --quiet --init --depth 1 web/transport/webtor-rs 
 echo "== the Tor directory snapshot (data, not compared) from $URL"
 mkdir -p "$WORK/tor"
 for name in consensus certs microdescriptors; do
-  curl -sSf --retry 3 -o "$WORK/tor/$name.txt.br" "${URL}transport/tor/$name.txt.br"
+  curl -sSf --retry 3 --connect-timeout 20 --max-time 120 -o "$WORK/tor/$name.txt.br" "${URL}transport/tor/$name.txt.br"
 done
 
 echo "== building (as .github/workflows/web-pages.yml)"

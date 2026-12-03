@@ -138,13 +138,26 @@ export const FIREFOX = process.env.BROWSER === 'firefox';
  * (Chromium): puppeteer's default flags to leave out.
  */
 
-export async function launchBrowser({ blackholeHosts = [], args = [], firefoxPrefs = {}, proxyPort, ignoreDefaultArgs } = {}) {
+export async function launchBrowser(options = {}) {
+  // A busy CI runner now and then starts the browser slower than puppeteer's
+  // 30 s default: allow longer, and try once more.
+  try {
+    return await launchOnce(options);
+  } catch (error) {
+    if (error?.name !== 'TimeoutError') throw error;
+    console.error(`browser did not start (${error.message}), trying once more`);
+    return launchOnce(options);
+  }
+}
+
+function launchOnce({ blackholeHosts = [], args = [], firefoxPrefs = {}, proxyPort, ignoreDefaultArgs } = {}) {
   if (FIREFOX) {
     if (!process.env.FIREFOX) throw new Error('set FIREFOX to a Firefox executable');
     return puppeteer.launch({
       browser: 'firefox',
       executablePath: process.env.FIREFOX,
       headless: true,
+      timeout: 90_000,
       protocolTimeout: 0,
       extraPrefsFirefox: {
         'network.dns.localDomains': HOST,
@@ -188,6 +201,7 @@ export async function launchBrowser({ blackholeHosts = [], args = [], firefoxPre
   return puppeteer.launch({
     executablePath: process.env.CHROMIUM,
     headless: true,
+    timeout: 90_000,
     protocolTimeout: 0,
     ...(ignoreDefaultArgs ? { ignoreDefaultArgs } : {}),
     args: [
