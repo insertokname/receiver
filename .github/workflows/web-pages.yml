@@ -258,14 +258,16 @@ jobs:
       - name: Install Desktop's dependencies (no install scripts)
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      - name: Build the web app (Desktop's renderer and SQL worker for the browser)
+        run: bash web/renderer/build.sh
+
+      # After the web app build, which generates Desktop's protobuf code.
       - name: Type check of the repository (Desktop and the web build's .web.ts files)
         run: |
           pnpm run build:icu-types
           pnpm --dir packages/types run build
+          pnpm --dir packages/mock-server run build
           pnpm run check:types
-
-      - name: Build the web app (Desktop's renderer and SQL worker for the browser)
-        run: bash web/renderer/build.sh
 
       - name: node:crypto shim against Node's node:crypto
         run: node web/renderer/test/crypto-shim.mjs
