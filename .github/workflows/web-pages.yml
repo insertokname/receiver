@@ -258,6 +258,13 @@ jobs:
       - name: Install Desktop's dependencies (no install scripts)
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      # Signal's emoji search keywords (scripts/emoji-index.mjs), pinned by
+      # digest in build/optional-resources.json and checked on every build.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: web/dist/optional-resources
+          key: emoji-index-${{ hashFiles('build/optional-resources.json') }}
+
       - name: Build the web app (Desktop's renderer and SQL worker for the browser)
         run: bash web/renderer/build.sh
 
@@ -274,6 +281,9 @@ jobs:
 
       - name: node:buffer shim against Node's Buffer (base64url)
         run: node web/renderer/test/buffer-shim.mjs
+
+      - name: Emoji search keywords (the built files, the page's loader, Desktop's emoji search)
+        run: node --experimental-transform-types web/renderer/test/emoji-index.mjs
 
       - name: SQL transactions, storage full surfaces as SQLITE_FULL
         run: node web/sql/test/transaction.mjs

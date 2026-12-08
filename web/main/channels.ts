@@ -15,6 +15,7 @@ import { setUnreadBadge } from '../shell/badge.ts';
 import { showDebugLog } from '../shell/debug-log.ts';
 import { fetchLogData, formatDebugLog, installDebugLogChannels } from './debug-log.ts';
 import { clearLog } from './logs.ts';
+import { type EmojiIndexItem, loadEmojiIndex } from './emoji-index.ts';
 
 class NotAvailableError extends Error {
   override name = 'NotAvailableInWebBuildError';
@@ -144,13 +145,22 @@ export function installChannels({ config }: { config: RendererConfigType }): voi
 
   // Optional resources (large emoji font, localized emoji search, calling
   // sounds) are downloaded by Electron's main process from Signal's update
-  // server; the web build will ship or fetch them through Tor later. Until
-  // then the localized emoji search index is empty (emoji search uses the
-  // built-in English names) and everything else is unavailable.
-  handle('OptionalResourceService:getData', (_event, name: unknown) => {
-    if (typeof name === 'string' && /^emoji-index-[\w-]+\.json$/.test(name)) {
-      logOnce('optional-resources:emoji-index', 'localized emoji search data is not in the web build yet; emoji search uses English names');
-      return new TextEncoder().encode('[]');
+  // server. The emoji search keywords are static files of the site
+  // (emoji-index.ts); if they can't be loaded, emoji search uses the
+  // built-in English names. Everything else is unavailable.
+  handle('OptionalResourceService:getData', async (_event, name: unknown) => {
+    const locale = typeof name === 'string' ? /^emoji-index-([\w-]+)\.json$/.exec(name)?.[1] : undefined;
+    if (locale) {
+      let items: Array<EmojiIndexItem> = [];
+      try {
+        items = await loadEmojiIndex(locale);
+      } catch (error) {
+        logOnce(
+          'optional-resources:emoji-index',
+          `emoji search keywords not loaded, emoji search uses English names: ${error instanceof Error ? error.message : String(error)}`
+        );
+      }
+      return new TextEncoder().encode(JSON.stringify(items));
     }
     return reject('optional resources')();
   });

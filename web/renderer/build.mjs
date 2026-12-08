@@ -13,6 +13,7 @@
 //   stylesheets/          Desktop's compiled SCSS + Tailwind (asset:/// -> ../)
 //   fonts/ images/ sounds/
 //   locales/              compact locale messages + display names
+//   emoji-index/          Signal's emoji search keywords per locale (scripts/emoji-index.mjs)
 //   sql/worker.js         the SQL worker (web/sql/: Desktop's
 //                         ts/sql/Server.node.ts on SQLite3 Multiple Ciphers)
 //   sql/sqlite3.wasm, sql/signal_tokenizer.wasm
@@ -39,6 +40,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { build } from 'rolldown';
 
+import { prepareEmojiIndex } from '../scripts/emoji-index.mjs';
 import { addIntegrity } from '../scripts/sri.mjs';
 import { buildServiceWorker } from '../sw/build.mjs';
 import { netAssetsPlugin, transportTimerWorker, transportWasm } from './net-assets.mjs';
@@ -266,9 +268,17 @@ for (const entry of readdirSync(join(REPO, 'build/compact-locales'), { recursive
 for (const name of ['available-locales.json', 'country-display-names.json']) {
   localeFiles[name] = await sri(join(REPO, 'build', name));
 }
+// Emoji search keywords: checked against the SHA-512 digests Desktop pins
+// (build/optional-resources.json), here and again by the page.
+const emojiIndex = await prepareEmojiIndex();
+await mkdir(join(OUT, 'emoji-index'));
+for (const [locale, { file }] of Object.entries(emojiIndex)) {
+  await cp(file, join(OUT, 'emoji-index', `${locale}.json`));
+}
 const localAssets = {
   sqlWorker: { path: 'sql/worker.js', integrity: await sri(join(SQL_OUT, 'worker.js')) },
   locales: Object.fromEntries(Object.entries(localeFiles).sort(([a], [b]) => (a < b ? -1 : 1))),
+  emojiIndex: Object.fromEntries(Object.entries(emojiIndex).map(([locale, { integrity }]) => [locale, integrity])),
 };
 const LOCAL_ASSETS_ID = '\0web-local-assets';
 

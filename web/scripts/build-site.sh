@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 #
 # Assembles the static site in web/dist/site/ (deployed at /receiver/):
-#   index.html app.js chunks/ sql/ stylesheets/ fonts/ images/ sounds/ locales/
+#   index.html app.js chunks/ sql/ stylesheets/ fonts/ images/ sounds/ locales/ emoji-index/
 #                               the web app: Desktop's renderer (web/dist/app, renderer/build.sh)
 #   transport/                  the built transport (web/transport/dist); the app's copy of
 #                               its WebAssembly is transport/webtor_wasm_bg.wasm
@@ -126,5 +126,5 @@ echo "SHA256SUMS: $(wc -l < "$SITE/SHA256SUMS") files, $(sha256sum "$SITE/SHA256
 
 du -sh "$SITE"
 find "$SITE" -maxdepth 2 -not -path "$SITE/chunks/*" -not -path "$SITE/fonts/*" -not -path "$SITE/images/*" \
-  -not -path "$SITE/sounds/*" -not -path "$SITE/locales/*" -not -path "$SITE/stylesheets/*" | sort
+  -not -path "$SITE/sounds/*" -not -path "$SITE/locales/*" -not -path "$SITE/stylesheets/*" -not -path "$SITE/emoji-index/*" | sort
 echo "files: $(find "$SITE" -type f | wc -l)"

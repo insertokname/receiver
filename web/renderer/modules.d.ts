@@ -48,6 +48,8 @@ declare module 'virtual:web-local-assets' {
     sqlWorker: { path: string; integrity: string };
     /** SRI digest of every locale file, by path relative to locales/. */
     locales: Record<string, string>;
+    /** SRI digest of emoji-index/<locale>.json, by locale. */
+    emojiIndex: Record<string, string>;
   };
   export default assets;
 }

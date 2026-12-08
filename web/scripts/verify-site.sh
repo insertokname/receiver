@@ -24,7 +24,8 @@
 # Needs the toolchains web/README.md lists (the versions pinned there and in
 # .github/workflows/web-pages.yml: Rust toolchains from the rust-toolchain
 # files, wasm-pack, binaryen, clang for ring's C code, node, pnpm), curl,
-# git and network access (dependencies, the Tor directory snapshot of URL).
+# git and network access (dependencies, the Tor directory snapshot of URL,
+# Signal's emoji search keywords: scripts/emoji-index.mjs).
 set -euo pipefail
 
 WEB="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

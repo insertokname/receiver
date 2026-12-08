@@ -18,11 +18,12 @@ const HERE = fileURLToPath(new URL('.', import.meta.url));
 const MANIFEST_ID = '\0web-sw-manifest';
 
 // Downloaded when the app first uses them, not when the worker installs:
-// images, sounds, fonts (the ones index.html preloads are core) and the
+// images, sounds, fonts (the ones index.html preloads are core), emoji
+// search keywords (the app loads its language's and English) and the
 // translations other than English (the app needs one language).
 function isCore(path, preloaded) {
   if (preloaded.has(path)) return true;
-  if (/^(images|sounds|fonts)\//.test(path)) return false;
+  if (/^(images|sounds|fonts|emoji-index)\//.test(path)) return false;
   if (/^locales\/[^/]+\//.test(path) && !path.startsWith('locales/en/')) return false;
   return true;
 }

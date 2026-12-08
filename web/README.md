@@ -114,6 +114,15 @@ browser ESM. `renderer/resolve.mjs` decides what every import becomes:
 - libsignal is `libsignal/dist/package`; RingRTC's TypeScript is used with
   its native addon stubbed (calling is disabled); other native modules are
   stubs.
+- Signal's emoji search keywords (`emoji-index-<locale>.json`), which
+  Desktop downloads at runtime, are static files of the site
+  (`emoji-index/<locale>.json`): `scripts/emoji-index.mjs` downloads them
+  from Signal's update server at build time and checks them against the
+  SHA-512 digests in `build/optional-resources.json` (a mismatch fails the
+  build; verified copies are cached in `dist/optional-resources/`). The page
+  loads its language's file and English (`main/emoji-index.ts`; people type
+  English emoji names in any language); the service worker stores them
+  when first used.
 
 The page (`renderer/index.html`, from Desktop's `background.html`) has no inline script and
 the CSP `script-src 'self' 'wasm-unsafe-eval'`. `renderer/entry.ts` awaits
@@ -242,6 +251,7 @@ node sql/test/run.mjs                                 # storage: create/migrate,
 node renderer/run.mjs                                 # web app boots to Desktop's link QR code (decoded) under the app's CSP
 node renderer/run.mjs https://insertokname.github.io/receiver/
 node renderer/test/crypto-shim.mjs                    # node:crypto shim against Node's node:crypto
+node --experimental-transform-types renderer/test/emoji-index.mjs   # emoji search keywords: built files, loader, Desktop's emoji search (Node)
 node renderer/test/fs-shim.mjs                        # node:fs on the origin private file system, in the browser
 node net/test/run.mjs                                 # WebNet + HTTPS through Tor against Signal (bogus credentials only)
 node e2e/run.mjs                                      # end-to-end against Desktop's mock server (see below)
@@ -458,8 +468,8 @@ half-working app.
   import map by its hash). What the page fetches besides modules is checked
   against digests compiled into those modules: the WebAssembly (transport,
   libsignal, SQLite, the search tokenizer), the SQL worker (fetched with
-  its digest before it starts; a worker's own script cannot carry one) and
-  the locale files. The check pages (`test/`, `libsignal/`) get the same.
+  its digest before it starts; a worker's own script cannot carry one), the
+  locale files and the emoji search keywords. The check pages (`test/`, `libsignal/`) get the same.
   Not covered by SRI: the service worker's script (browsers fetch it
   themselves; it holds the SHA-256 of every file and switches to a new
   build only when the user clicks the update prompt) and the voice note
