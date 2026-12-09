@@ -24,6 +24,7 @@ import type { LocalBackupExportMetadata } from './LocalExport.std.ts';
 import type { ServerAlertsType } from './ServerAlert.std.ts';
 import type { AssertSameMembers } from './Util.std.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
+import type { EmojiUsageData } from '../axo/emojiUsage.std.ts'; // WEB-FORK
 import type { PartialRegistrationType } from './StandaloneRegistration.std.ts';
 import type { RegistrationQueueJobState } from '../jobs/registrationJobQueue.preload.ts';
 import type { AudioDevicePref } from './Calling.std.ts';
@@ -187,6 +188,7 @@ export type StorageAccessType = {
   lastReceivedAtCounter: number;
   preferredReactionEmoji: ReadonlyArray<Emoji.Variant>;
   emojiSkinToneDefault: Emoji.SkinTone;
+  emojiUsage: EmojiUsageData; // WEB-FORK: emoji search ranking, local only
   unreadCount: number;
   unreadCountBadgeType: UnreadCountBadgeType;
   'challenge:conversations': ReadonlyArray<RegisteredChallengeType>;
@@ -396,6 +398,7 @@ export const STORAGE_KEYS_TO_PRESERVE_AFTER_UNLINK = [
   'showStickerPickerHint',
   'showStickersIntroduction',
   'emojiSkinToneDefault',
+  'emojiUsage', // WEB-FORK
   'textFormatting',
   'unreadCountBadgeType',
   'zoomFactor',

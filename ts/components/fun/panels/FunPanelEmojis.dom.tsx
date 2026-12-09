@@ -63,6 +63,7 @@ import { useFunContext } from '../FunProvider.dom.tsx';
 import { FunResults, FunResultsHeader } from '../base/FunResults.dom.tsx';
 import { FunTooltip } from '../base/FunTooltip.dom.tsx';
 import { Emoji } from '../../../axo/emoji.std.ts';
+import { recordEmojiQuery } from '../../../axo/emojiUsage.std.ts'; // WEB-FORK
 
 function getTitleForSection(
   i18n: LocalizerType,
@@ -310,6 +311,10 @@ export function FunPanelEmojis({
 
   const handleSelectEmoji = useCallback(
     (emojiSelection: FunEmojiSelection, shouldClose: boolean) => {
+      if (searchQuery !== '') {
+        // WEB-FORK: emoji search ranking learns what was picked for a query
+        recordEmojiQuery(Emoji.getParent(emojiSelection.emoji), searchQuery);
+      }
       onFunSelectEmoji(emojiSelection);
       onSelectEmoji(emojiSelection);
       if (closeOnSelect || shouldClose) {
@@ -317,7 +322,7 @@ export function FunPanelEmojis({
         onClose();
       }
     },
-    [onFunSelectEmoji, onSelectEmoji, onClose, closeOnSelect]
+    [onFunSelectEmoji, onSelectEmoji, onClose, closeOnSelect, searchQuery]
   );
 
   const handleSkinTonePopoverOpenChange = useCallback((open: boolean) => {

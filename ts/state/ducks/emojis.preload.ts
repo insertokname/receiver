@@ -6,6 +6,7 @@ import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.s
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import type { FunEmojiSelection } from '../../components/fun/panels/FunPanelEmojis.dom.tsx';
 import { Emoji } from '../../axo/emoji.std.ts';
+import { recordEmojiUse } from '../../axo/emojiUsage.std.ts'; // WEB-FORK
 import type { AsyncStateThunk } from '../types.std.ts';
 
 const { updateEmojiUsage } = DataWriter;
@@ -41,6 +42,7 @@ function onUseEmoji(
   return async dispatch => {
     try {
       const parent = Emoji.getParent(emojiSelection.emoji);
+      recordEmojiUse(parent); // WEB-FORK: emoji search ranking
       await updateEmojiUsage(parent, Date.now());
       dispatch(emojiUsed(parent));
     } catch (err) {

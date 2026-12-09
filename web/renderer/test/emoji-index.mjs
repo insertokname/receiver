@@ -3,7 +3,8 @@
 // Emoji search keywords (main/emoji-index.ts) end to end in Node: the built
 // app's emoji-index/ files served over HTTP, the page's
 // 'OptionalResourceService:getData' handler (main/channels.ts), the
-// renderer's schema, Desktop's Emoji.setupLocale and Emoji.search.
+// renderer's schema, Desktop's Emoji.setupLocale and Emoji.search (and its
+// ranking).
 // Checks English, a merged locale, a locale without its own file, and that
 // a file that doesn't match its digest leaves search on the built-in names.
 //
@@ -88,6 +89,19 @@ check(top('grave')[0] === '🪦', `en: grave -> ${top('grave').join(' ')}`);
 check(top('rip').includes('🪦'), `en: rip -> ${top('rip').join(' ')}`);
 check(Emoji.search('dead').includes('💀'), 'en: dead finds 💀');
 check(top('lol').includes('😂'), `en: lol -> ${top('lol').join(' ')}`);
+// Ranking (ts/axo/emojiSearch.std.ts): best match and popularity first
+for (const [query, emoji, within] of [
+  ['grave', '🪦', 1],
+  ['lol', '😂', 1],
+  ['cry', '😢', 1],
+  ['dead', '💀', 2],
+  ['sad', '😭', 3],
+  ['heart', '❤️', 1],
+  ['thumbs', '👍', 1],
+]) {
+  const at = top(query).indexOf(emoji);
+  check(at >= 0 && at < within, `en: ${query} -> ${emoji} at ${at} (${top(query).join(' ')})`);
+}
 console.log(`en: ${english.length} items; grave -> ${top('grave').slice(0, 5).join(' ')}; rip -> ${top('rip').slice(0, 5).join(' ')}`);
 
 for (const [locale, word] of [['hu', 'sírkő'], ['de', 'Grabstein']]) {

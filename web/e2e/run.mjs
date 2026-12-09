@@ -48,6 +48,9 @@
 //                screen) once nothing else in it has a use for it
 //   (ah)         settings: the Settings tab is not covered and takes one
 //                click; every page of Settings opens, with a username link
+//   (aj)         emoji suggestions in the composer: Signal's keywords
+//                (:grave -> 🪦), a long list scrolls with the arrow keys,
+//                a colon inserts the highlighted one, picks are learned
 //   (ai)         groups: our profile key credential (fetched on demand)
 //                and a group change made with it
 //   (ae)         background tab: the app's tab hidden behind another one,
@@ -814,6 +817,117 @@ try {
     await page.keyboard.press('Escape');
     await expectOpen('with the search field in focus');
     return `closed to "${welcome}"; suggestions, the details panel and the search field kept it open; the draft stayed`;
+  });
+
+  await scenario('aj', 'emoji suggestions: Signal\'s keywords, a list that scrolls, a colon picks the highlighted one, picks are learned', async () => {
+    const COMPOSER = '.ConversationView__composition-area [data-testid=CompositionInput][data-enabled=true] .ql-editor';
+    const LIST = '.module-composition-input__suggestions';
+    const labels = () => page.$$eval(`${LIST}__row__short-name`, rows => rows.map(row => row.textContent));
+    const waitForFirst = async (label, what) => {
+      await page
+        .waitForFunction(
+          (selector, expected) => document.querySelector(selector)?.textContent === expected,
+          { timeout: 10_000 },
+          `${LIST}__row__short-name`,
+          label
+        )
+        .catch(async () => {
+          throw new Error(`${what}: suggestions are ${(await labels()).slice(0, 8).join(' ')}`);
+        });
+    };
+    const clear = async () => {
+      await page.keyboard.down('Control');
+      await page.keyboard.press('KeyA');
+      await page.keyboard.up('Control');
+      await page.keyboard.press('Backspace');
+    };
+
+    if (!(await page.$('.module-ConversationHeader'))) await openConversation(alice);
+    const editor = await waitForSelector(COMPOSER, 'an enabled composer');
+    await editor.click();
+    await clear();
+
+    // A long list scrolls; the arrow keys (wrapping around) keep the selected row in view.
+    await page.keyboard.type(':face');
+    await page.waitForFunction(selector => document.querySelectorAll(`${selector}__row`).length > 20, { timeout: 10_000 }, LIST).catch(() => {
+      throw new Error('no long list of suggestions for :face');
+    });
+    await page.keyboard.press('ArrowUp');
+    const scroll = await page.$eval(LIST, list => {
+      const rows = list.querySelectorAll('[role~=option]');
+      const selected = list.querySelector('[aria-selected=true]');
+      const rowRect = selected.getBoundingClientRect();
+      const listRect = list.getBoundingClientRect();
+      return {
+        rows: rows.length,
+        lastSelected: selected === rows[rows.length - 1],
+        visible: rowRect.top >= listRect.top && rowRect.bottom <= listRect.bottom,
+        scrollTop: list.scrollTop,
+        overflowY: getComputedStyle(list).overflowY,
+        height: Math.round(listRect.height),
+      };
+    });
+    if (!scroll.lastSelected || !scroll.visible || scroll.scrollTop <= 0 || scroll.overflowY !== 'auto') {
+      throw new Error(`ArrowUp in the suggestions: ${JSON.stringify(scroll)}`);
+    }
+    // ... and doesn't also start editing the last sent message
+    const afterArrow = await editor.evaluate(el => el.textContent);
+    if (afterArrow !== ':face') throw new Error(`after ArrowUp in the suggestions the composer has "${afterArrow}"`);
+    await page.keyboard.press('Escape');
+    await clear();
+
+    // Keywords: "grave" is 🪦's; the closing colon inserts it (typed as a
+    // character, as with keyboard layouts where it isn't Shift+;).
+    // The list stays up while typing (it is updated, not closed and reopened).
+    await page.keyboard.type('RIP :grav');
+    await waitForFirst(':headstone:', ':grav');
+    await page.evaluate(selector => {
+      const list = document.querySelector(selector);
+      window.__emojiListReplaced = false;
+      new MutationObserver((_, observer) => {
+        if (!list.isConnected) {
+          window.__emojiListReplaced = true;
+          observer.disconnect();
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }, LIST);
+    await page.keyboard.type('e');
+    await waitForFirst(':headstone:', ':grave');
+    if (await page.evaluate(() => window.__emojiListReplaced)) throw new Error('the suggestions closed and reopened as a key was typed');
+    await page.keyboard.type(':');
+    await page.waitForFunction(selector => !document.querySelector(selector), { timeout: 10_000 }, LIST);
+    const inserted = await editor.evaluate(el => [...el.querySelectorAll('[data-emoji]')].map(node => node.dataset.emoji));
+    if (inserted.join() !== '🪦') throw new Error(`the colon inserted ${JSON.stringify(inserted)}`);
+    await page.keyboard.press('Enter');
+    const deadline = Date.now() + STEP_TIMEOUT_MS;
+    for (;;) {
+      // eslint-disable-next-line no-await-in-loop
+      const { body } = await withTimeout(alice.waitForMessage(), deadline - Date.now(), 'the contact to receive the emoji');
+      if (body === 'RIP 🪦') break;
+      console.log(`contact got another message first: ${JSON.stringify(body)?.slice(0, 60)}`);
+    }
+
+    // Picks are learned: 😔 picked for "pen" comes first for "pen" afterwards.
+    await editor.click();
+    await page.keyboard.type(':pen');
+    await page.waitForFunction(selector => document.querySelector(selector), { timeout: 10_000 }, LIST);
+    const before = await labels();
+    const pensive = before.indexOf(':pensive:');
+    if (pensive <= 0) throw new Error(`:pen suggests ${before.slice(0, 8).join(' ')}`);
+    for (let i = 0; i < pensive; i += 1) await page.keyboard.press('ArrowDown'); // eslint-disable-line no-await-in-loop
+    await page.keyboard.press('Tab');
+    await page.keyboard.type(':pen');
+    await waitForFirst(':pensive:', ':pen after picking 😔 for it');
+    // Shift+; (the US layout's colon key) picks it too
+    await page.keyboard.down('Shift');
+    await page.keyboard.press('Semicolon');
+    await page.keyboard.up('Shift');
+    await page.waitForFunction(selector => !document.querySelector(selector), { timeout: 10_000 }, LIST);
+    const picked = await editor.evaluate(el => [...el.querySelectorAll('[data-emoji]')].map(node => node.dataset.emoji));
+    const text = await editor.evaluate(el => el.textContent);
+    if (picked.join() !== '😔,😔' || text.includes(':')) throw new Error(`after Tab and Shift+; the composer has ${JSON.stringify({ picked, text })}`);
+    await clear();
+    return `:face ${scroll.rows} rows in ${scroll.height} px, ArrowUp scrolled ${scroll.scrollTop} px; :grave + ':' sent "RIP 🪦"; :pen ${before.slice(0, pensive + 1).join(' ')} -> :pensive: first, Shift+; inserted it`;
   });
 
   await scenario('ah', 'settings: the Settings tab takes the first click, every page of Settings opens, with a username link', async () => {

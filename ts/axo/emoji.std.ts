@@ -1,10 +1,10 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import getEmojiRegex from 'emoji-regex-xs';
-import Fuse from 'fuse.js';
-import type { FuseOptionKey, IFuseOptions } from 'fuse.js';
 import LOOSE_EMOJI_DATA from '../../build/emoji-data.json' with { type: 'json' };
 import { assert } from './_internal/assert.std.tsx';
+import { createEmojiSearchIndex } from './emojiSearch.std.ts'; // WEB-FORK
+import type { EmojiSearchIndex } from './emojiSearch.std.ts'; // WEB-FORK
 
 function lazy<T>(fn: () => T): () => T {
   let cached: T;
@@ -116,57 +116,14 @@ const ALL_PARENTS_WITH_DEFAULT_RANK = lazy(() => {
   return parents;
 });
 
-type EmojiSearchFuseKey = FuseOptionKey<SearchIndexEntry> & {
-  name: keyof SearchIndexEntry;
-};
-
-const EmojiSearchFuseKeys: Array<EmojiSearchFuseKey> = [
-  { name: 'completion', weight: 100 },
-  { name: 'completionAlts', weight: 1 },
-  { name: 'emoticon', weight: 50 },
-  { name: 'emoticonAlts', weight: 1 },
-];
-
-const EmojiSearchFuseFuzzyOptions: IFuseOptions<SearchIndexEntry> = {
-  shouldSort: false,
-  threshold: 0.2,
-  minMatchCharLength: 1,
-  keys: EmojiSearchFuseKeys,
-  includeScore: true,
-  includeMatches: true,
-};
-
-const EmojiSearchFuseExactOptions: IFuseOptions<SearchIndexEntry> = {
-  shouldSort: false,
-  threshold: 0,
-  minMatchCharLength: 1,
-  keys: EmojiSearchFuseKeys,
-  includeScore: true,
-  includeMatches: true,
-};
-
-/** @internal */
-type EmojiSearchFuses = Readonly<{
-  size: number;
-  getExact: () => Fuse<SearchIndexEntry>;
-  getFuzzy: () => Fuse<SearchIndexEntry>;
-}>;
-
+// WEB-FORK: ranking in emojiSearch.std.ts, built once per localizer
 /** @internal */
 function createEmojiSearchFuses(
   searchIndex: ReadonlyArray<SearchIndexEntry>
-): EmojiSearchFuses {
-  const size = searchIndex.length;
-  const INDEX = lazy(() => Fuse.createIndex(EmojiSearchFuseKeys, searchIndex));
-  return {
-    size,
-    getExact: lazy(
-      () => new Fuse(searchIndex, EmojiSearchFuseExactOptions, INDEX())
-    ),
-    getFuzzy: lazy(
-      () => new Fuse(searchIndex, EmojiSearchFuseFuzzyOptions, INDEX())
-    ),
-  };
+): EmojiSearchIndex {
+  return createEmojiSearchIndex(searchIndex, input => {
+    return _toEmojiCompletionQuery(input as Emoji.ShortName);
+  });
 }
 
 /**
@@ -178,7 +135,7 @@ function createEmojiSearchFuses(
 type EmojiLocalizer = Readonly<{
   getShortName: (parent: Emoji.Parent) => Emoji.ShortName;
   matchCompletion: (completion: Emoji.CompletionQuery) => Emoji.Parent | null;
-  getSearchFuses: () => EmojiSearchFuses;
+  getSearchFuses: () => EmojiSearchIndex; // WEB-FORK
 }>;
 
 /** @internal */
@@ -212,6 +169,11 @@ const DEFAULT_ENGLISH_INDEXES = lazy(() => {
 });
 
 /** @internal */
+const DEFAULT_ENGLISH_SEARCH = lazy(() => {
+  return createEmojiSearchFuses(DEFAULT_ENGLISH_INDEXES().searchIndex);
+}); // WEB-FORK
+
+/** @internal */
 const DEFAULT_ENGLISH_LOCALIZER: EmojiLocalizer = {
   getShortName(value) {
     return getParentInfo(value).shortName;
@@ -219,9 +181,7 @@ const DEFAULT_ENGLISH_LOCALIZER: EmojiLocalizer = {
   matchCompletion(completion) {
     return DEFAULT_ENGLISH_INDEXES().completionToParent.get(completion) ?? null;
   },
-  getSearchFuses() {
-    return createEmojiSearchFuses(DEFAULT_ENGLISH_INDEXES().searchIndex);
-  },
+  getSearchFuses: DEFAULT_ENGLISH_SEARCH, // WEB-FORK
 };
 
 /** @internal */
@@ -785,6 +745,10 @@ export namespace Emoji {
       return { parentToShortName, completionToParent, searchIndex };
     });
 
+    const LOCALE_SEARCH = lazy(() => {
+      return createEmojiSearchFuses(LOCALE_INDEXES().searchIndex);
+    }); // WEB-FORK
+
     CURRENT_EMOJI_LOCALIZER = {
       getShortName(parent) {
         return (
@@ -798,9 +762,7 @@ export namespace Emoji {
           DEFAULT_ENGLISH_LOCALIZER.matchCompletion(completion)
         );
       },
-      getSearchFuses() {
-        return createEmojiSearchFuses(LOCALE_INDEXES().searchIndex);
-      },
+      getSearchFuses: LOCALE_SEARCH, // WEB-FORK
     };
   }
 
@@ -809,41 +771,8 @@ export namespace Emoji {
       return []; // fast path
     }
 
-    const fuses = getLocalizer().getSearchFuses();
-
+    // WEB-FORK: ranking in emojiSearch.std.ts
     const query = _toEmojiCompletionQuery(input.trim() as ShortName);
-    const fuse = query.length < 2 ? fuses.getExact() : fuses.getFuzzy();
-    const results = fuse.search(query.substring(0, 32));
-
-    const scores = results.map(result => {
-      const { item, matches } = result;
-      const { parent } = item;
-
-      const match = matches?.[0]?.value;
-
-      let score: number;
-      if (item.completion.startsWith(query)) {
-        // Primary completion prefix matches in [0,1] range
-        score = 1 - query.length / item.completion.length;
-      } else if (match != null && match.startsWith(query)) {
-        // Alt prefix matches in [1,2] range
-        score = 2 - query.length / match.length;
-      } else {
-        const queryScore = result.score ?? 0;
-        const rankScore = item.rank / fuses.size;
-        // Other matches in [2,] range ordered by score and rank
-        score = 2 + queryScore + rankScore;
-      }
-
-      return { parent, score };
-    });
-
-    const sorted = scores.toSorted((a, b) => {
-      return a.score - b.score;
-    });
-
-    return sorted.slice(0, limit).map(result => {
-      return result.parent;
-    });
+    return getLocalizer().getSearchFuses().search(query, limit);
   }
 }

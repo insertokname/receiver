@@ -3,6 +3,9 @@
 
 import { assert } from 'chai';
 import sinon from 'sinon';
+import { flushSync } from 'react-dom';
+import { createRoot } from 'react-dom/client';
+import type { Root } from 'react-dom/client';
 
 import { EmojiCompletion } from '../../../quill/emoji/completion.dom.tsx';
 import type {
@@ -356,6 +359,268 @@ describe('emojiCompletion', () => {
           assert.equal(emojiCompletion.results.length, 0);
         });
       });
+    });
+  });
+
+  // WEB-FORK: emoji search ranking and the scrolling suggestions
+  describe('onTextChange with suggestions shown', () => {
+    let insertEmojiStub: sinon.SinonStub<[InsertEmojiOptionsType], void>;
+
+    beforeEach(() => {
+      insertEmojiStub = sinon.stub(emojiCompletion, 'insertEmoji');
+    });
+
+    afterEach(() => {
+      insertEmojiStub.restore();
+    });
+
+    function type(text: string, justPressedColon: boolean) {
+      mockQuill.getSelection.returns({ index: text.length, length: 0 });
+      mockQuill.getLeaf.returns([{ value: () => text }, text.length]);
+      return emojiCompletion.onTextChange(justPressedColon);
+    }
+
+    it('shows up to 50 suggestions', () => {
+      type(':face', false);
+      assert.equal(emojiCompletion.results.length, 50);
+      assert.equal(emojiCompletion.resultsQuery, 'face');
+    });
+
+    it('a colon inserts the highlighted suggestion', () => {
+      type(':smil', false);
+      assert.isAbove(emojiCompletion.results.length, 1);
+      emojiCompletion.index = 1;
+      const highlighted = emojiCompletion.results[1];
+
+      assert.isFalse(type(':smil', true));
+
+      const firstArgs = insertEmojiStub.args[0];
+      assert.exists(firstArgs);
+      const [{ emoji, index, range, justPressedColon, query }] = firstArgs;
+      assert.equal(emoji, highlighted);
+      assert.equal(index, 0);
+      assert.equal(range, 5);
+      assert.isTrue(justPressedColon);
+      assert.equal(query, 'smil');
+    });
+
+    it('a colon after an exact name inserts that emoji', () => {
+      emojiCompletion.results = [SMILE_CAT, SMILE];
+      emojiCompletion.resultsQuery = 'smile';
+      emojiCompletion.index = 0;
+
+      assert.isFalse(type(':smile', true));
+
+      const firstArgs = insertEmojiStub.args[0];
+      assert.exists(firstArgs);
+      const [{ emoji, range }] = firstArgs;
+      assert.equal(emoji, SMILE);
+      assert.equal(range, 6);
+    });
+
+    it('a colon typed faster than the suggestions inserts the best one for the text', () => {
+      emojiCompletion.results = [SMILE_CAT];
+      emojiCompletion.resultsQuery = 'sm';
+      emojiCompletion.index = 0;
+
+      assert.isFalse(type(':soc', true));
+
+      const firstArgs = insertEmojiStub.args[0];
+      assert.exists(firstArgs);
+      const [{ emoji }] = firstArgs;
+      assert.equal(emoji, Emoji.search('soc', 1)[0]);
+    });
+
+    it('a colon without suggestions shown is just a colon', () => {
+      emojiCompletion.results = [];
+
+      assert.isTrue(type(':smil', true));
+      assert.isFalse(insertEmojiStub.called);
+    });
+
+    it('a colon the key binding did not see picks the highlighted suggestion', () => {
+      // Keyboard layouts where it isn't Shift+;: the colon is in the text
+      type(':smil', false);
+      emojiCompletion.index = 1;
+      const highlighted = emojiCompletion.results[1];
+
+      type(':smil:', false);
+
+      const firstArgs = insertEmojiStub.args[0];
+      assert.exists(firstArgs);
+      const [{ emoji, index, range, justPressedColon, query }] = firstArgs;
+      assert.equal(emoji, highlighted);
+      assert.equal(index, 0);
+      assert.equal(range, 6);
+      assert.isFalse(justPressedColon);
+      assert.equal(query, 'smil');
+    });
+
+    it('a colon the key binding did not see, typed faster than the suggestions, picks the best one for the text', () => {
+      type(':sm', false);
+      assert.isAbove(emojiCompletion.results.length, 0);
+
+      type(':smil:', false);
+
+      const firstArgs = insertEmojiStub.args[0];
+      assert.exists(firstArgs);
+      const [{ emoji, range }] = firstArgs;
+      assert.equal(emoji, Emoji.search('smil', 1)[0]);
+      assert.equal(range, 6);
+    });
+
+    it('pasted :text: is replaced only if it is an exact name', () => {
+      type(':face', false);
+      assert.isAbove(emojiCompletion.results.length, 0);
+
+      assert.isTrue(type(':smil:', false));
+      assert.isFalse(insertEmojiStub.called);
+      assert.equal(emojiCompletion.results.length, 0);
+    });
+  });
+
+  describe('onSelectionChange', () => {
+    beforeEach(() => {
+      emojiCompletion.results = [SMILE, SMILE_CAT];
+      emojiCompletion.index = 1;
+    });
+
+    it('keeps the suggestions while typing moves the caret', () => {
+      emojiCompletion.onSelectionChange(
+        { index: 5, length: 0 },
+        { index: 4, length: 0 }
+      );
+      emojiCompletion.onSelectionChange(
+        { index: 4, length: 0 },
+        { index: 5, length: 0 }
+      );
+      assert.equal(emojiCompletion.results.length, 2);
+      assert.equal(emojiCompletion.index, 1);
+    });
+
+    it('closes them when the caret moves elsewhere', () => {
+      emojiCompletion.onSelectionChange(
+        { index: 12, length: 0 },
+        { index: 4, length: 0 }
+      );
+      assert.equal(emojiCompletion.results.length, 0);
+    });
+
+    it('closes them for a selection', () => {
+      emojiCompletion.onSelectionChange(
+        { index: 2, length: 3 },
+        { index: 4, length: 0 }
+      );
+      assert.equal(emojiCompletion.results.length, 0);
+    });
+
+    it('closes them when the composer loses focus', () => {
+      emojiCompletion.onSelectionChange(null);
+      assert.equal(emojiCompletion.results.length, 0);
+    });
+  });
+
+  describe('render', () => {
+    let container: HTMLDivElement;
+    let style: HTMLStyleElement;
+    let root: Root;
+
+    beforeEach(() => {
+      container = document.body.appendChild(document.createElement('div'));
+      // Layout of the app's stylesheet that matters here
+      style = document.head.appendChild(document.createElement('style'));
+      style.textContent = `
+        .module-composition-input__suggestions { overflow: hidden; }
+        .module-composition-input__suggestions--scroller {
+          max-height: 300px;
+          overflow-y: auto;
+        }
+        .module-composition-input__suggestions__row {
+          display: flex;
+          height: 34px;
+          width: 100%;
+        }
+      `;
+      root = createRoot(container);
+      emojiCompletion.options.setEmojiPickerElement = element => {
+        flushSync(() => root.render(element));
+      };
+      emojiCompletion.render = EmojiCompletion.prototype.render;
+    });
+
+    afterEach(() => {
+      flushSync(() => root.unmount());
+      emojiCompletion.destroy();
+      container.remove();
+      style.remove();
+    });
+
+    function getList(): HTMLElement {
+      const list = document.querySelector<HTMLElement>('[role="listbox"]');
+      assert.exists(list);
+      return list;
+    }
+
+    function isSelectedRowVisible(): boolean {
+      const list = getList();
+      const row = list.querySelector('[aria-selected="true"]');
+      assert.exists(row);
+      const rowRect = (row as HTMLElement).getBoundingClientRect();
+      const listRect = list.getBoundingClientRect();
+      return rowRect.top >= listRect.top && rowRect.bottom <= listRect.bottom;
+    }
+
+    it('shows the rows as before, in a list that scrolls', () => {
+      emojiCompletion.results = Emoji.search('face', 50);
+      emojiCompletion.index = 0;
+      emojiCompletion.render();
+
+      const list = getList();
+      assert.isTrue(
+        list.classList.contains('module-composition-input__suggestions')
+      );
+      assert.isTrue(
+        list.classList.contains(
+          'module-composition-input__suggestions--scroller'
+        )
+      );
+      const rows = list.querySelectorAll(
+        '.module-composition-input__suggestions__row'
+      );
+      assert.equal(rows.length, 50);
+      const [first] = emojiCompletion.results;
+      assert.exists(first);
+      assert.equal(
+        rows[0]?.querySelector(
+          '.module-composition-input__suggestions__row__short-name'
+        )?.textContent,
+        `:${Emoji.getCompletionLabel(first)}:`
+      );
+      assert.isAbove(list.scrollHeight, list.clientHeight);
+    });
+
+    it('arrow keys keep the selected row in view', () => {
+      emojiCompletion.results = Emoji.search('face', 50);
+      emojiCompletion.index = 0;
+      emojiCompletion.render();
+      const list = getList();
+      assert.equal(list.scrollTop, 0);
+
+      emojiCompletion.changeIndex(-1);
+      assert.equal(emojiCompletion.index, 49);
+      assert.isAbove(list.scrollTop, 0);
+      assert.isTrue(isSelectedRowVisible());
+
+      emojiCompletion.changeIndex(1);
+      assert.equal(emojiCompletion.index, 0);
+      assert.equal(list.scrollTop, 0);
+      assert.isTrue(isSelectedRowVisible());
+
+      for (let i = 0; i < 12; i += 1) {
+        emojiCompletion.changeIndex(1);
+        assert.isTrue(isSelectedRowVisible(), `row ${i + 1}`);
+      }
+      assert.isAbove(list.scrollTop, 0);
     });
   });
 

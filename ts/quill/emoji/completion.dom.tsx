@@ -18,10 +18,30 @@ import { FunStaticEmoji } from '../../components/fun/FunEmoji.dom.tsx';
 import type { FunEmojiSelection } from '../../components/fun/panels/FunPanelEmojis.dom.tsx';
 import { strictAssert } from '../../util/assert.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
+import { recordEmojiQuery } from '../../axo/emojiUsage.std.ts'; // WEB-FORK
 
 const { isNumber, debounce } = lodash;
 
 const log = createLogger('completion');
+
+// WEB-FORK: more results in a scrolling list, shown without a noticeable delay
+const MAX_RESULTS = 50;
+const TEXT_CHANGE_DELAY = 20;
+
+/** Scrolls the list (only) so that the selected row is visible */
+function scrollRowIntoView(row: HTMLElement | null): void {
+  const list = row?.parentElement;
+  if (row == null || list == null) {
+    return;
+  }
+  const rowRect = row.getBoundingClientRect();
+  const listRect = list.getBoundingClientRect();
+  if (rowRect.top < listRect.top) {
+    list.scrollTop -= listRect.top - rowRect.top;
+  } else if (rowRect.bottom > listRect.bottom) {
+    list.scrollTop += rowRect.bottom - listRect.bottom;
+  }
+}
 
 export type EmojiCompletionOptions = {
   onSelectEmoji: (emojiSelection: FunEmojiSelection) => void;
@@ -35,11 +55,16 @@ export type InsertEmojiOptionsType = Readonly<{
   range: number;
   withTrailingSpace?: boolean;
   justPressedColon?: boolean;
+  /** What the user typed to pick it, to learn from (WEB-FORK) */
+  query?: string;
 }>;
 
 // oxlint-disable-next-line react/prefer-function-component
 export class EmojiCompletion {
   results: ReadonlyArray<Emoji.Parent>;
+
+  /** The token `results` are for (WEB-FORK) */
+  resultsQuery: string | null = null;
 
   index: number;
 
@@ -50,6 +75,9 @@ export class EmojiCompletion {
   quill: Quill;
 
   outsideClickDestructor?: () => void;
+
+  /** Updates or closes the suggestions shortly (WEB-FORK) */
+  debouncedOnTextChange: () => void;
 
   constructor(quill: Quill, options: EmojiCompletionOptions) {
     this.results = [];
@@ -66,14 +94,19 @@ export class EmojiCompletion {
       return true;
     };
 
-    const changeIndex = (by: number) => (): boolean => {
-      if (this.results.length) {
-        this.changeIndex(by);
-        return false;
-      }
+    const changeIndex =
+      (by: number) =>
+      (_range: unknown, context?: { event?: Event }): boolean => {
+        if (this.results.length) {
+          this.changeIndex(by);
+          // WEB-FORK: not also "edit the last message" (CompositionArea),
+          // which it is while the draft typed so far isn't saved yet
+          context?.event?.stopPropagation();
+          return false;
+        }
 
-      return true;
-    };
+        return true;
+      };
 
     this.quill.keyboard.addBinding({ key: 'ArrowUp' }, changeIndex(-1));
     this.quill.keyboard.addBinding({ key: 'ArrowRight' }, clearResults);
@@ -95,7 +128,11 @@ export class EmojiCompletion {
       () => this.onTextChange(true)
     );
 
-    const debouncedOnTextChange = debounce(() => this.onTextChange(), 100);
+    const debouncedOnTextChange = debounce(
+      () => this.onTextChange(),
+      TEXT_CHANGE_DELAY // WEB-FORK
+    );
+    this.debouncedOnTextChange = debouncedOnTextChange; // WEB-FORK
 
     this.quill.on(Emitter.events.TEXT_CHANGE, (_now, _before, source) => {
       if (source === 'user') {
@@ -132,7 +169,22 @@ export class EmojiCompletion {
     return getBlotTextPartitions(text, index);
   }
 
-  onSelectionChange(): void {
+  onSelectionChange(
+    range?: Readonly<{ index: number; length: number }> | null,
+    oldRange?: Readonly<{ index: number; length: number }> | null
+  ): void {
+    // WEB-FORK: typing a character moves the caret too, before the text
+    // change is seen; the text change updates or closes the suggestions
+    // (closing them here made them blink on every key)
+    if (
+      this.results.length > 0 &&
+      range?.length === 0 &&
+      oldRange?.length === 0 &&
+      Math.abs(range.index - oldRange.index) <= 1
+    ) {
+      this.debouncedOnTextChange();
+      return;
+    }
     // Selection should never change while we're editing an emoji
     this.reset();
   }
@@ -172,6 +224,28 @@ export class EmojiCompletion {
             index: range.index - leftTokenText.length - numberOfColons,
             range: leftTokenText.length + numberOfColons,
             justPressedColon,
+            query: justPressedColon ? leftTokenText : undefined, // WEB-FORK
+          });
+          return INTERCEPT;
+        }
+        // WEB-FORK: a colon typed while suggestions are shown picks the
+        // highlighted one (already in the text when the key binding didn't
+        // see it, as with keyboard layouts where it isn't Shift+;)
+        const typedAfterSuggestions =
+          this.resultsQuery != null &&
+          leftTokenText.startsWith(this.resultsQuery);
+        const suggestion =
+          justPressedColon || typedAfterSuggestions
+            ? this.getHighlightedResult(leftTokenText)
+            : undefined;
+        if (suggestion != null) {
+          const colons = isSelfClosing ? 2 : 1;
+          this.insertEmoji({
+            emoji: suggestion,
+            index: range.index - leftTokenText.length - colons,
+            range: leftTokenText.length + colons,
+            justPressedColon,
+            query: leftTokenText,
           });
           return INTERCEPT;
         }
@@ -200,10 +274,11 @@ export class EmojiCompletion {
         return PASS_THROUGH;
       }
 
-      const showEmojiResults = Emoji.search(leftTokenText, 10);
+      const showEmojiResults = Emoji.search(leftTokenText, MAX_RESULTS); // WEB-FORK
 
       if (showEmojiResults.length > 0) {
         this.results = showEmojiResults;
+        this.resultsQuery = leftTokenText; // WEB-FORK
         this.index = Math.min(this.results.length - 1, this.index);
         this.render();
       } else if (this.results.length !== 0) {
@@ -214,6 +289,19 @@ export class EmojiCompletion {
     }
 
     return PASS_THROUGH;
+  }
+
+  // WEB-FORK
+  /** The highlighted suggestion for `token`, if suggestions are shown */
+  getHighlightedResult(token: string): Emoji.Parent | undefined {
+    if (this.results.length === 0 || token.length < 2) {
+      return undefined;
+    }
+    if (token === this.resultsQuery) {
+      return this.results[this.index];
+    }
+    // Typed faster than the suggestions were updated
+    return Emoji.search(token, 1)[0];
   }
 
   getAttributesForInsert(index: number): Record<string, unknown> {
@@ -253,6 +341,7 @@ export class EmojiCompletion {
       index: range.index - tokenText.length - 1,
       range: tokenText.length + 1,
       withTrailingSpace: true,
+      query: tokenText, // WEB-FORK
     });
   }
 
@@ -262,6 +351,7 @@ export class EmojiCompletion {
     range,
     withTrailingSpace = false,
     justPressedColon = false,
+    query,
   }: InsertEmojiOptionsType): void {
     const skinTone = this.options.emojiSkinToneDefault ?? Emoji.SkinTone.None;
     const variant = Emoji.getVariant(emoji, skinTone);
@@ -288,6 +378,10 @@ export class EmojiCompletion {
       this.quill.setSelection(index + 1, 0, 'user');
     }
 
+    if (query) {
+      recordEmojiQuery(emoji, query); // WEB-FORK: emoji search ranking
+    }
+
     this.options.onSelectEmoji({
       emoji: variant,
     });
@@ -298,6 +392,7 @@ export class EmojiCompletion {
   reset(): void {
     if (this.results.length) {
       this.results = [];
+      this.resultsQuery = null; // WEB-FORK
       this.index = 0;
 
       this.render();
@@ -364,7 +459,8 @@ export class EmojiCompletion {
         {({ ref, style }) => (
           <div
             ref={ref}
-            className="module-composition-input__suggestions"
+            // WEB-FORK: scrolls like the mention suggestions
+            className="module-composition-input__suggestions module-composition-input__suggestions--scroller"
             style={style}
             role="listbox"
             aria-expanded
@@ -385,6 +481,10 @@ export class EmojiCompletion {
                 <button
                   type="button"
                   key={result}
+                  // WEB-FORK: keeps the selected row in view
+                  ref={
+                    emojiResultsIndex === index ? scrollRowIntoView : undefined
+                  }
                   id={`emoji-result--${result}`}
                   role="option button"
                   aria-selected={emojiResultsIndex === index}

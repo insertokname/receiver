@@ -21,6 +21,7 @@ import {
   loadDonationReceipts,
 } from './donationsLoader.preload.ts';
 import { loadLocalizedEmojiList } from './localizedEmojiListLoader.dom.ts';
+import { loadEmojiUsage } from './emojiUsageLoader.preload.ts'; // WEB-FORK
 import { getStoriesForRedux, loadStories } from './storyLoader.preload.ts';
 import { getUserDataForRedux, loadUserData } from './userLoader.dom.ts';
 import {
@@ -67,6 +68,7 @@ export async function loadAll(): Promise<void> {
     loadChatFolders(),
     loadDistributionLists(),
     loadDonationReceipts(),
+    loadEmojiUsage(), // WEB-FORK: emoji search ranking
     loadGifsState(),
     loadLinkedDevices(),
     loadLocalizedEmojiList(),
