@@ -29,9 +29,9 @@ import { isAciString } from '../../util/isAciString.std.ts';
 import { promoteDraftAttachment } from '../../util/promoteDraftAttachment.preload.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { TARGETED_CONVERSATION_CHANGED } from './conversations.preload.ts';
-import { SIGNAL_ACI } from '../../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../../types/ReservedConversations.std.ts';
 import { TEXT_ATTACHMENT } from '../../types/MIME.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { SafetyNumberChangeSource } from '../../types/SafetyNumberChangeSource.std.ts';
@@ -39,14 +39,14 @@ import {
   StoryViewDirectionType,
   StoryViewModeType,
 } from '../../types/Stories.std.ts';
-import { areStoryViewReceiptsEnabled } from '../../util/Settings.preload.ts';
+import { areStoryViewReceiptsEnabled } from '../../util/Settings.dom.ts';
 import { assertDev, strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { blockSendUntilConversationsAreVerified } from '../../util/blockSendUntilConversationsAreVerified.dom.ts';
 import { deleteStoryForEveryone as doDeleteStoryForEveryone } from '../../util/deleteStoryForEveryone.preload.ts';
 import { deleteGroupStoryReplyForEveryone as doDeleteGroupStoryReplyForEveryone } from '../../util/deleteGroupStoryReplyForEveryone.preload.ts';
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { markOnboardingStoryAsRead } from '../../util/markOnboardingStoryAsRead.preload.ts';
 import { markViewed } from '../../services/MessageUpdater.preload.ts';
 import { queueAttachmentDownloads } from '../../util/queueAttachmentDownloads.preload.ts';
@@ -76,9 +76,9 @@ import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { verifyStoryListMembers as doVerifyStoryListMembers } from '../../util/verifyStoryListMembers.preload.ts';
 import { viewSyncJobQueue } from '../../jobs/viewSyncJobQueue.preload.ts';
 import { getOwn } from '../../util/getOwn.std.ts';
-import { SHOW_TOAST } from './toast.preload.ts';
-import { ToastType } from '../../types/Toast.dom.tsx';
-import type { ShowToastActionType } from './toast.preload.ts';
+import { SHOW_TOAST } from './toast.dom.ts';
+import { ToastType } from '../../types/Toast.std.ts';
+import type { ShowToastActionType } from './toast.dom.ts';
 import {
   conversationJobQueue,
   conversationQueueJobEnum,
@@ -86,8 +86,8 @@ import {
 import { ReceiptType } from '../../types/Receipt.std.ts';
 import { cleanupMessages } from '../../util/cleanup.preload.ts';
 import { AttachmentDownloadUrgency } from '../../types/AttachmentDownload.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type {
   AsyncStateThunk,
   StateDispatch,

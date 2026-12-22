@@ -4,22 +4,24 @@
 import pTimeout from 'p-timeout';
 import { usernames } from '@signalapp/libsignal-client';
 
-import { whoami } from '../textsecure/WebAPI.preload.ts';
-import { isDone as isRegistrationDone } from '../util/registration.preload.ts';
+import { getAccountIdentity } from '../textsecure/WebAPI.preload.ts';
+import { isDone as isRegistrationDone } from '../util/registration.dom.ts';
 import { getConversation } from '../util/getConversation.preload.ts';
 import { MINUTE, DAY } from '../util/durations/index.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { explodePromise } from '../util/explodePromise.std.ts';
 import { storageJobQueue } from '../util/JobQueue.std.ts';
 import { getProfile } from '../util/getProfile.preload.ts';
-import { isSharingPhoneNumberWithEverybody } from '../util/phoneNumberSharingMode.preload.ts';
+import { isSharingPhoneNumberWithEverybody } from '../util/phoneNumberSharingMode.dom.ts';
 import { bytesToUuid } from '../util/uuidToBytes.std.ts';
-import { CheckScheduler } from '../util/CheckScheduler.preload.ts';
+import { CheckScheduler } from '../util/CheckScheduler.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Bytes from '../Bytes.std.ts';
-import { runStorageServiceSyncJob } from './storage.preload.ts';
+import {
+  runStorageServiceSyncJob,
+  waitForStorageServiceSyncComplete,
+} from './storage.preload.ts';
 import { writeProfile } from './writeProfile.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('usernameIntegrity');
 
@@ -64,11 +66,11 @@ class UsernameIntegrityService {
     }
 
     const { usernameHash: remoteHash, usernameLinkHandle: remoteLink } =
-      await whoami();
+      await getAccountIdentity();
 
     let failed = false;
 
-    if (remoteHash !== Bytes.toBase64url(usernames.hash(username))) {
+    if (!Bytes.areEqual(remoteHash, usernames.hash(username))) {
       log.error('remote username mismatch');
       await itemStorage.put('usernameCorrupted', true);
       failed = true;
@@ -123,11 +125,9 @@ class UsernameIntegrityService {
   }
 
   async #fixProfile(): Promise<void> {
-    const { promise: once, resolve } = explodePromise<void>();
-
-    window.Whisper.events.once('storageService:syncComplete', () => resolve());
-
-    await pTimeout(once, { milliseconds: STORAGE_SERVICE_TIMEOUT });
+    await pTimeout(waitForStorageServiceSyncComplete(), {
+      milliseconds: STORAGE_SERVICE_TIMEOUT,
+    });
 
     const me = window.ConversationController.getOurConversationOrThrow();
 

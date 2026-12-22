@@ -10,6 +10,7 @@
 // in sql.ts; the network-backed ones belong to Phase 4.
 
 import type { RendererConfigType } from '../../ts/types/RendererConfig.std.ts';
+import { getFreeDiskSpace } from '../../ts/util/getFreeDiskSpace.node.ts';
 import { handle, logOnce, onSend, onSync, sendToRenderer, stub } from './ipc.ts';
 import { setUnreadBadge } from '../shell/badge.ts';
 import { showDebugLog } from '../shell/debug-log.ts';
@@ -33,7 +34,6 @@ const BROWSER_DOWNLOADS = 'Downloads';
 export function installChannels({ config }: { config: RendererConfigType }): void {
   // Synchronous queries.
   onSync('OS.getClassName', () => 'os-linux');
-  onSync('get-user-data-path', () => config.userDataPath);
 
   // Window and app shell. The browser owns the window: these are no-ops.
   handle('getMainWindowStats', () => ({
@@ -182,9 +182,8 @@ export function installChannels({ config }: { config: RendererConfigType }): voi
 
   // Captcha challenges (Phase 4) and HEIC conversion (needs a worker).
   stub('send', 'challenge:request', undefined, 'captcha challenges come with the network layer');
-  onSend('convert-image', (_event, uuid: unknown) => {
-    sendToRenderer(`convert-image:${String(uuid)}`, {
-      error: new NotAvailableError('HEIC conversion is not available in the web build'),
-    });
-  });
+  handle('convert-image', reject('HEIC conversion'));
+
+  // Attachment downloads pause when the space left runs low.
+  handle('get-free-disk-space', () => getFreeDiskSpace(config.userDataPath));
 }

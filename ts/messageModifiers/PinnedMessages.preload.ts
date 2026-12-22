@@ -1,16 +1,16 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
 import type { DurationInSeconds } from '../util/durations/duration-in-seconds.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import type { MessageModifierTarget } from './helpers/findMessageModifierTarget.preload.ts';
-import { findMessageModifierTarget } from './helpers/findMessageModifierTarget.preload.ts';
-import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.preload.ts';
+import type { MessageModifierTarget } from './helpers/findMessageModifierTarget.dom.ts';
+import { findMessageModifierTarget } from './helpers/findMessageModifierTarget.dom.ts';
+import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.dom.ts';
 import { isGroupV2 } from '../util/whatTypeOfConversation.dom.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import { getPinnedMessagesLimit } from '../util/pinnedMessages.dom.ts';
+import { getPinnedMessagesLimit } from '../util/pinnedMessages.std.ts';
 import { getPinnedMessageExpiresAt } from '../util/pinnedMessages.std.ts';
 import { pinnedMessagesCleanupService } from '../services/expiring/pinnedMessagesCleanupService.preload.ts';
 import { drop } from '../util/drop.std.ts';

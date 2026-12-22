@@ -1,7 +1,6 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useCallback, useState, type JSX } from 'react';
-import { Button } from 'react-aria-components';
 import { action } from '@storybook/addon-actions';
 import { type ComponentMeta } from '../../storybook/types.std.ts';
 import {
@@ -16,7 +15,7 @@ import {
   MOCK_GIFS_PAGINATED_ONE_PAGE,
   MOCK_RECENT_EMOJIS,
 } from '../../test-helpers/funPickerMocks.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
@@ -59,7 +58,7 @@ function Template(props: TemplateProps) {
       onSelectGif={() => null}
     >
       <FunPicker {...props} open={open} onOpenChange={handleOpenChange}>
-        <Button>Open FunPicker</Button>
+        <button type="button">Open FunPicker</button>
       </FunPicker>
     </FunProvider>
   );

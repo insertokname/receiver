@@ -10,7 +10,7 @@ import {
   ComparableBackup,
   Purpose,
 } from '@signalapp/libsignal-client/dist/MessageBackup.js';
-import assert from 'node:assert/strict';
+import { assert } from 'chai';
 import * as sinon from 'sinon';
 
 import { clearData } from './helpers.preload.ts';
@@ -20,7 +20,7 @@ import {
   getMediaIdFromMediaName,
   getMediaName,
 } from '../../services/backups/util/mediaId.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { BackupCdnMediaObjectType } from '../../sql/Interface.std.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { initialize as initializeExpiringMessageService } from '../../services/expiringMessagesDeletion.preload.ts';
@@ -128,7 +128,7 @@ describe('backup/integration', () => {
       const { data: exported } =
         await backupsService.exportForCrossClientIntegrationTest();
 
-      const actualStream = new MemoryStream(Buffer.from(exported));
+      const actualStream = new MemoryStream(exported);
       const expectedStream = new MemoryStream(expectedBuffer);
 
       const actual = await ComparableBackup.fromUnencrypted(

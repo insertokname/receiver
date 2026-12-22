@@ -4,9 +4,12 @@
 import { assert } from 'chai';
 import path from 'node:path';
 import fs from 'node:fs';
-import os from 'node:os';
 import fse from 'fs-extra';
 import * as Attachments from '../../windows/main/attachments.preload.ts';
+import {
+  getAbsoluteAttachmentPath,
+  getAbsoluteTempPath,
+} from '../../util/migrations.preload.ts';
 import { createDeleter } from '../../../app/attachments.node.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { createName, getRelativePath } from '../../util/attachmentPath.node.ts';
@@ -17,30 +20,28 @@ const NAME_LENGTH = 64;
 const PATH_LENGTH = PREFIX_LENGTH + NUM_SEPARATORS + NAME_LENGTH;
 
 describe('Attachments', () => {
-  const USER_DATA = window.SignalContext.getPath('userData');
-
   let tempRootDirectory: string;
 
   before(() => {
-    tempRootDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'Signal'));
+    tempRootDirectory = fs.mkdtempSync(
+      path.join(window.SignalContext.config.tempPath, 'Signal')
+    );
   });
 
   after(async () => {
     await fse.remove(tempRootDirectory);
   });
 
-  describe('copyIntoAttachmentsDirectory', () => {
+  describe('copyAttachment', () => {
     let filesToRemove: Array<string>;
 
-    const getFakeAttachmentsDirectory = () => {
-      const result = path.join(
-        USER_DATA,
-        `fake-attachments-${Date.now()}-${Math.random()
-          .toString()
-          .substring(2)}`
-      );
+    const getFakeAttachment = async () => {
+      const relative = `fake-attachments-${Date.now()}-${Math.random()}`;
+      const result = getAbsoluteAttachmentPath(relative);
+      await fse.ensureFile(result);
+      await fse.writeFile(result, 'hello world');
       filesToRemove.push(result);
-      return result;
+      return relative;
     };
 
     // These tests use the `userData` path. In `electron-mocha`, these are temporary
@@ -54,79 +55,31 @@ describe('Attachments', () => {
       filesToRemove = [];
     });
 
-    it('throws if passed a non-string', () => {
-      assert.throws(() => {
-        Attachments.copyIntoAttachmentsDirectory({
-          targetDir: 1234 as unknown as string,
-          sourceDir: 1234 as unknown as string,
-        });
-      }, TypeError);
-      assert.throws(() => {
-        Attachments.copyIntoAttachmentsDirectory({
-          targetDir: null as unknown as string,
-          sourceDir: null as unknown as string,
-        });
-      }, TypeError);
-    });
-
-    it('returns a function that rejects if the source path is not a string', async () => {
-      const copier = Attachments.copyIntoAttachmentsDirectory({
-        sourceDir: getFakeAttachmentsDirectory(),
-        targetDir: getFakeAttachmentsDirectory(),
-      });
-      await assert.isRejected(copier(123 as unknown as string));
-    });
-
     it('returns a function that rejects if the source path is not in the user config directory', async () => {
-      const copier = Attachments.copyIntoAttachmentsDirectory({
-        sourceDir: getFakeAttachmentsDirectory(),
-        targetDir: getFakeAttachmentsDirectory(),
-      });
       await assert.isRejected(
-        copier(path.join(tempRootDirectory, 'hello.txt')),
+        window.IPC.copyAttachment({
+          path: '../123',
+          from: 'draft',
+          to: 'attachment',
+        }),
         "'sourcePath' must be relative to the user config directory"
       );
     });
 
-    it('returns a function that copies the source path into the attachments directory and returns its path and size', async () => {
-      const attachmentsPath = getFakeAttachmentsDirectory();
-      const someOtherPath = path.join(USER_DATA, 'somethingElse');
-      await fse.outputFile(someOtherPath, 'hello world');
-      filesToRemove.push(someOtherPath);
+    it('returns a function that copies the source path into the attachments directory and returns its path', async () => {
+      const attachmentPath = await getFakeAttachment();
 
-      const copier = Attachments.copyIntoAttachmentsDirectory({
-        sourceDir: USER_DATA,
-        targetDir: attachmentsPath,
+      const newPath = await window.IPC.copyAttachment({
+        path: attachmentPath,
+        from: 'attachment',
+        to: 'temporary',
       });
-      const { path: relativePath, size } = await copier(someOtherPath);
 
-      const absolutePath = path.join(attachmentsPath, relativePath);
-      assert.notEqual(someOtherPath, absolutePath);
+      assert.notEqual(attachmentPath, newPath);
       assert.strictEqual(
-        await fs.promises.readFile(absolutePath, 'utf8'),
+        await fs.promises.readFile(getAbsoluteTempPath(newPath), 'utf8'),
         'hello world'
       );
-
-      assert.strictEqual(size, 'hello world'.length);
-    });
-  });
-
-  describe('createWriterForNew', () => {
-    it('should write file to disk and return path', async () => {
-      const input = Bytes.fromString('test string');
-      const tempDirectory = path.join(
-        tempRootDirectory,
-        'Attachments_createWriterForNew'
-      );
-
-      const outputPath =
-        await Attachments.createWriterForNew(tempDirectory)(input);
-      const output = await fse.readFile(path.join(tempDirectory, outputPath));
-
-      assert.lengthOf(outputPath, PATH_LENGTH);
-
-      const inputBuffer = Buffer.from(input);
-      assert.deepEqual(inputBuffer, output);
     });
   });
 
@@ -161,6 +114,25 @@ describe('Attachments', () => {
     });
   });
 
+  describe('getUnusedFilename', () => {
+    it('replaces leading dots when saving into baseDir', () => {
+      const baseDir = fs.mkdtempSync(path.join(tempRootDirectory, 'unused'));
+      fs.writeFileSync(path.join(baseDir, '_dog.jpg'), '');
+
+      assert.strictEqual(
+        Attachments.getUnusedFilename({ filename: '.dog.jpg', baseDir }),
+        '_dog-1.jpg'
+      );
+    });
+
+    it('keeps leading dots without baseDir', () => {
+      assert.strictEqual(
+        Attachments.getUnusedFilename({ filename: '.gitignore' }),
+        '.gitignore'
+      );
+    });
+  });
+
   describe('createName', () => {
     it('should return random file name with correct length', () => {
       assert.lengthOf(createName(), NAME_LENGTH);
@@ -192,9 +164,8 @@ describe('Attachments', () => {
       const fullPath = path.join(tempDirectory, relativePath);
       const input = Bytes.fromString('test string');
 
-      const inputBuffer = Buffer.from(input);
       await fse.ensureFile(fullPath);
-      await fse.writeFile(fullPath, inputBuffer);
+      await fse.writeFile(fullPath, input);
       await createDeleter(tempDirectory)(relativePath);
 
       const existsFile = await fse.pathExists(fullPath);

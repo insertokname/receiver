@@ -5,14 +5,14 @@ import type { ConversationAttributesType } from '../model-types.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import type { PreJoinConversationType } from '../state/ducks/conversations.preload.ts';
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import * as Bytes from '../Bytes.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { HTTPError } from '../types/HTTPError.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import type { ContactAvatarType } from '../types/Avatar.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import {
   applyNewAvatar,
   decryptGroupDescription,
@@ -31,7 +31,7 @@ import { sleep } from '../util/sleep.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import { getLocalAttachmentUrl } from '../util/getLocalAttachmentUrl.std.ts';
 import { removeConversation } from '../util/Conversation.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { getPreJoinConversation } from '../state/selectors/conversations.dom.ts';
 
 const log = createLogger('joinViaLink');

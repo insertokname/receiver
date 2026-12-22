@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "영상 통화를 사용하려면 Signal Desktop의 카메라 접근을 허용해야 합니다."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Signal 데스크톱의 카메라 접근을 허용하세요."
+  },
   "icu:allowAccess": {
     "messageformat": "권한 허용"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} 님이 \"{pollQuestion}\" 투표에 참여했습니다."
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "새 기기를 연동함"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "기기 보기"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "기기 연동 해제됨"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "전송 실패"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "종료된 그룹입니다"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "더 이상 이 그룹의 멤버가 아닙니다"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "안전 번호 보기"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "누군가로부터 스티커 팩을 받으면 스티커 팩이 여기에 표시됩니다."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "숨긴 스티커 팩"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "숨긴 스티커 팩 표시하기"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "숨긴 스티커 팩 표시하지 않기"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "설치"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "이대로 진행하면 스티커 팩이 삭제됩니다. 링크나 스티커 메시지가 없으면 다시 추가할 수 없습니다."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "이대로 진행하면 사용 가능한 팩에서 스티커 팩이 숨겨집니다."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "숨기기"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "숨기기"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "숨기기 취소"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "드래그하여 스티커 팩 순서 바꾸기"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "스티커 추가"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "답장"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "전송"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "취소"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "스티커"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "취소"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "스포일러"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "텍스트 서식 지정"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "맨 위로 스크롤하기"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "전체"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "반응"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "안전 팁"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "손 내리기"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "설정"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "통화 설정"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "전체화면 통화"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "{conversationTitle}와/과의 통화"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "미리보기 최대화"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "사용 가능한 기기 없음"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "기본값"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "기본값: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} 님이 {memberName} 님을 내보냈습니다."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} 님이 {memberName} 님을 내보내고 해당 사용자의 기기에서 그룹 메시지를 삭제했습니다."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} 님이 그룹을 나갔습니다."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "{memberName} 님을 내보냈습니다"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "내가 {memberName} 님을 내보내고 해당 사용자의 기기에서 그룹 메시지를 삭제했습니다."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "멤버가 {memberName} 님을 내보냈습니다."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} 님이 나를 내보냈습니다."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} 님이 나를 내보내고 이 기기의 그룹 메시지를 삭제했습니다."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "그룹을 나갔습니다."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "그룹을 종료했습니다"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "내가 그룹을 종료하고 그룹 메시지를 삭제했습니다."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} 님이 그룹을 종료했습니다"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} 님이 그룹을 종료하고 그룹 메시지를 삭제했습니다."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "종료된 그룹입니다"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "자세히 알아보기"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "업그레이드"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "새 그룹이 무엇인가요?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "새 그룹으로 업그레이드"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "새 그룹에는 @멘션 및 그룹 관리자와 같은 기능이 있으며 향후 더 많은 기능을 지원할 예정입니다."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "모든 메시지 기록 및 미디어는 업그레이드 전에 보관되었습니다."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "모든 메시지 기록 및 미디어는 업그레이드 전에 보관됩니다."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "이 그룹에 다시 참가하려면 초대를 수락해야 하며, 수락 전까지는 그룹 메시지를 받을 수 없습니다."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {멤버 {count,number}명은 그룹 초대를 수락해야 다시 참가할 수 있으며, 수락 전까지는 그룹 메시지를 받을 수 없습니다.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "이 멤버들은 새 그룹에 가입할 수 없으며 그룹에서 내보내기 처리됩니다."
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "이 멤버는 새 그룹에 가입할 수 없으며 그룹에서 내보내기 처리됩니다."
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {{count,number}명의 멤버는 새 그룹에 참가할 수 없어 그룹에서 내보내기 처리됩니다.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "이 멤버들은 새 그룹에 가입하지 못하여 그룹에서 내보내기 처리되었습니다."
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "동기화 일시 중지됨"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "통화 중 동기화 일시 중지됨"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize}/{totalSize} 복원됨"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "동기화를 계속하려면 ''{resumeButtonText}' 버튼을 클릭하세요"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "통화가 끝나면 동기화가 다시 시작됩니다"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "계속하기"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "그룹이 종료되어 메시지를 보낼 수 없습니다."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "더 이상 이 그룹의 멤버가 아니므로 메시지를 보낼 수 없습니다."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "한 번만 보기"
@@ -5259,10 +5295,28 @@
     "messageformat": "''{groupName}' 그룹을 종료할까요?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "그룹이 종료되면 멤버들이 더 이상 그룹에서 메시지를 보내거나 통화를 시작할 수 없습니다. 멤버에게 그룹이 종료되었다는 알림이 전송되며, 그룹이 종료되어도 멤버는 메시지 기록을 확인할 수 있습니다."
+    "messageformat": "그룹이 종료되면 멤버들이 더 이상 그룹에서 메시지를 보내거나 통화를 시작할 수 없습니다. 또한 내가 그룹을 종료했다는 알림이 멤버들에게 전송됩니다."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "그룹 종료"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "그룹 종료 및 메시지 삭제"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "\"{groupName}\" 그룹을 종료하고 그룹 메시지를 모든 사람에게서 삭제할까요?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "이 작업을 실행하면 해당 그룹의 메시지, 통화 기록, 스토리 및 멤버 목록이 모든 멤버에게서 삭제됩니다. 단, 그룹 이름과 그룹을 종료한 멤버 정보는 그대로 남습니다."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "일부 멤버가 메시지를 삭제할 수 없음"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "일부 그룹 멤버는 메시지 삭제 기능을 이용할 수 없습니다. 나머지 모든 멤버에게서 메시지를 삭제할까요?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "그래도 메시지 삭제"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "계속 진행하면 그룹이 영구 종료됩니다. 계속하시겠어요?"
@@ -5791,13 +5845,34 @@
     "messageformat": "최근에 프로필 이름을 {oldName}에서 {newName}(으)로 변경했습니다."
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "그룹에서 내보내기"
+    "messageformat": "삭제"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "내보내고 메시지 삭제"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "해당 사용자는 메시지 삭제 기능을 이용할 수 없습니다."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "''{name}' 님을 그룹에서 내보낼까요?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "그룹에서 ''{name}' 님을 내보낼까요? 해당 사용자는 그룹 링크를 통해 다시 참가할 수 없습니다."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "\"{name}\" 님을 그룹에서 내보낼까요?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "\"{name}\" 님을 내보내고 해당 사용자의 기기에서 그룹 메시지를 삭제할까요?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "해당 사용자에게 내가 그룹에서 내보냈다는 알림이 전송됩니다."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "해당 사용자에게 내가 그룹에서 내보냈다는 알림이 전송됩니다. 해당 사용자는 그룹 링크를 통해 다시 참여할 수 없습니다."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "이 작업을 실행하면 해당 사용자의 기기에서 \"{groupName}\" 그룹의 모든 메시지, 통화 기록, 스토리 및 멤버 목록이 삭제됩니다. 단, 그룹 이름과 해당 사용자를 내보낸 사람에 대한 정보는 그대로 남습니다."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "메시지를 계속 보내려면 인증해 주세요"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "기기 이름 수정"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "기기 이름을 변경할 수 없음"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "기기 이름을 바꾸지 못했습니다. 연결을 확인하고 다시 시도하세요."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "\"{name}\" 연동 해제"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "연동 해제"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "기기 연동을 해제할 수 없음"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "기기 연동을 해제하지 못했습니다. 연결을 확인하고 다시 시도하세요."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR 코드 스캔"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "다시 시작"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "시스템"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "애플리케이션"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "모든 메시지를 안심하고 전송하세요."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "계정 연동하기"
+    "messageformat": "계정 연동하기",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "옵션 더 보기"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "더는 사용할 수 없음"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "바로가기 메뉴"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "사용자 이름"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "주소"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "알 수 없는 그룹"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "원본 메시지 및 그룹을 찾을 수 없음"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "비공개로 답장하기"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "상대방이 직접 답장 기능을 지원하지 않는 Signal 버전을 사용 중입니다."
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "직접 답장하기"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "업데이트 내용"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "기능을 개선하고 버그를 수정해 성능을 최적화했습니다. Signal을 이용해 주셔서 감사합니다!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "연락처 공유 기능이 지원됩니다."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "연결된 오디오 기기의 기능 및 성능을 개선했습니다."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

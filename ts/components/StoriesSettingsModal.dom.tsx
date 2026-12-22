@@ -8,7 +8,7 @@ import lodash from 'lodash';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ConversationWithStoriesType } from '../state/selectors/conversations.dom.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { Row } from './ConversationList.dom.tsx';
 import type { StoryDistributionListWithMembersDataType } from '../types/Stories.std.ts';
 import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';
@@ -36,11 +36,11 @@ import {
   asyncShouldNeverBeCalled,
 } from '../util/shouldNeverBeCalled.std.ts';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { getGroupMemberships } from '../util/getGroupMemberships.dom.ts';
+import { getGroupMemberships } from '../util/getGroupMemberships.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { UserText } from './UserText.dom.tsx';
 import { SizeObserver } from '../hooks/useSizeObserver.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 
 const { noop } = lodash;
 
@@ -1205,7 +1205,7 @@ export function EditDistributionListModal({
               key={contact.id}
               avatarUrl={contact.avatarUrl}
               color={contact.color}
-              firstName={contact.firstName}
+              firstName={contact.titleShortNoDefault}
               hasAvatar={contact.hasAvatar}
               i18n={i18n}
               id={contact.id}

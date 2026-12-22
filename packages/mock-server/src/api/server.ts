@@ -16,10 +16,13 @@ import http2, {
 import { parse as parseURL } from 'url';
 import {
   PrivateKey,
-  PublicKey,
   initLogger,
   LogLevel as SignalClientLogLevel,
 } from '@signalapp/libsignal-client';
+import {
+  encryptProvisionMessage,
+  ProvisioningPublicKey,
+} from '@signalapp/libsignal-client/dist/Provisioning.js';
 import {
   GenericServerSecretParams,
   ServerSecretParams,
@@ -44,7 +47,6 @@ import {
   decryptStorageItem,
   decryptStorageManifest,
   encryptAttachment,
-  encryptProvisionMessage,
   generateServerCertificate,
 } from '../crypto';
 import { signalservice as Proto } from '../../protos/compiled';
@@ -56,6 +58,7 @@ import {
   IsSendRateLimitedOptions,
   ModifyGroupOptions,
   ModifyGroupResult,
+  ProfileFetch,
   ProvisionDeviceOptions,
   ProvisioningResponse,
   TransferArchiveResponse,
@@ -190,6 +193,10 @@ export class Server extends BaseServer {
   >();
   private provisionResultQueueByKey = new Map<string, ProvisionResultQueue>();
   private manifestQueueByAci = new Map<AciString, PromiseQueue<bigint>>();
+  private profileFetchQueueByAci = new Map<
+    AciString,
+    PromiseQueue<ProfileFetch>
+  >();
   private groupQueueById = new Map<string, PromiseQueue<number>>();
   private transferArchiveByDevice = new Map<Device, TransferArchiveResponse>();
   private transferCallbacksByDevice = new Map<
@@ -347,6 +354,14 @@ export class Server extends BaseServer {
     do {
       version = await queue.shift(timeout);
     } while (afterVersion !== undefined && version <= afterVersion);
+  }
+
+  /** The next v2 `GetProfile` for `aci`, in the order they arrived */
+  public async waitForProfileFetch(
+    aci: AciString,
+    timeout?: number,
+  ): Promise<ProfileFetch> {
+    return this.getProfileFetchQueue(aci).shift(timeout);
   }
 
   public async waitForGroupUpdate(group: GroupData): Promise<void> {
@@ -682,7 +697,7 @@ export class Server extends BaseServer {
       throw new Error('Expected `pub_key` in provision URL');
     }
 
-    const publicKey = PublicKey.deserialize(
+    const publicKey = ProvisioningPublicKey.deserialize(
       Buffer.from(query.pub_key, 'base64'),
     );
 
@@ -722,15 +737,7 @@ export class Server extends BaseServer {
       authCredentialSalt: primaryDevice.device.authCredentialSalt,
     });
 
-    const { body, ephemeralKey } = encryptProvisionMessage(
-      Buffer.from(envelopeData),
-      publicKey,
-    );
-
-    const envelope = Proto.ProvisionEnvelope.encode({
-      publicKey: ephemeralKey,
-      body,
-    });
+    const envelope = encryptProvisionMessage(publicKey, envelopeData);
 
     return { envelope: Buffer.from(envelope) };
   }
@@ -1073,11 +1080,22 @@ export class Server extends BaseServer {
         afterVersion,
       );
 
-      await this.waitForStorageManifest(
-        aci,
-        afterVersion,
-        deadline - Date.now(),
-      );
+      try {
+        await this.waitForStorageManifest(
+          aci,
+          afterVersion,
+          deadline - Date.now(),
+        );
+      } catch (error) {
+        const checkedVersion = afterVersion?.toString() ?? 'none';
+        const current =
+          this.getStorageManifest(aci)?.version?.toString() ?? 'none';
+        throw new Error(
+          `waitForStorageState: no new matching manifest within ${timeout}ms ` +
+            `(checked up to version=${checkedVersion}, current version=${current})`,
+          { cause: error },
+        );
+      }
 
       const state = await this.getStorageState({ aci, storageKey, recordIkm });
       assert(state, 'Missing storage state');
@@ -1217,6 +1235,20 @@ export class Server extends BaseServer {
     }
 
     return super.getStorageItems(aci, keys);
+  }
+
+  public override onProfileFetch(fetch: ProfileFetch): void {
+    debug('onProfileFetch', fetch);
+    this.getProfileFetchQueue(fetch.aci).push(fetch);
+  }
+
+  private getProfileFetchQueue(aci: AciString): PromiseQueue<ProfileFetch> {
+    let queue = this.profileFetchQueueByAci.get(aci);
+    if (!queue) {
+      queue = this.createQueue('api/Server/waitForProfileFetch');
+      this.profileFetchQueueByAci.set(aci, queue);
+    }
+    return queue;
   }
 
   protected override async onStorageManifestUpdate(

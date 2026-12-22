@@ -4,9 +4,10 @@
 import lodash from 'lodash';
 import type { ReadonlyMessageAttributesType } from '../model-types.std.ts';
 import type { StoryDataType } from '../state/ducks/stories.preload.ts';
+import * as Errors from '../types/errors.std.ts';
 import * as durations from '../util/durations/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import type { GetAllStoriesResultType } from '../sql/Interface.std.ts';
 import {
   getAttachmentsForMessage,
@@ -17,8 +18,8 @@ import { isNotNil } from '../util/isNotNil.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import { DurationInSeconds } from '../util/durations/index.std.ts';
-import { SIGNAL_ACI } from '../types/SignalConversation.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { SIGNAL_ACI } from '../types/ReservedConversations.std.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { backupsService } from './backups/index.preload.ts';
 
 const { pick } = lodash;
@@ -139,12 +140,24 @@ export function getStoryDataFromMessageAttributes(
   };
 }
 
+function tryGetStoryData(
+  message: ReadonlyMessageAttributesType
+): StoryDataType | undefined {
+  try {
+    return getStoryDataFromMessageAttributes(message);
+  } catch (error) {
+    log.error(
+      `getStoriesForRedux: failed to load story ${message.id}`,
+      Errors.toLogFormat(error)
+    );
+    return undefined;
+  }
+}
+
 export function getStoriesForRedux(): Array<StoryDataType> {
   strictAssert(storyData, 'storyData has not been loaded');
 
-  const stories = storyData
-    .map(getStoryDataFromMessageAttributes)
-    .filter(isNotNil);
+  const stories = storyData.map(tryGetStoryData).filter(isNotNil);
 
   storyData = undefined;
 

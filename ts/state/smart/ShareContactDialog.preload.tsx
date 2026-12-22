@@ -5,7 +5,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { ShareContactDialog } from '../../components/ShareContactDialog.dom.tsx';
 import { strictAssert } from '../../util/assert.std.ts';
-import { isSignalConnection } from '../../util/getSignalConnections.preload.ts';
+import { isSignalConnection } from '../../util/getSignalConnections.dom.ts';
 import type {
   ShareContactDraftType,
   ShareContactType,
@@ -22,7 +22,7 @@ import {
 } from '../selectors/conversations.dom.ts';
 import { getIntl, getRegionCode, getTheme } from '../selectors/user.std.ts';
 import { getItems } from '../selectors/items.dom.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { getE164 } from '../../util/getE164.std.ts';
 

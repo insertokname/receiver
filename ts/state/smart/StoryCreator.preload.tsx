@@ -5,6 +5,7 @@ import { memo, useMemo, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { ThemeType } from '../../types/Util.std.ts';
 import { LinkPreviewSourceType } from '../../types/LinkPreview.std.ts';
+import type { LinkPreviewDraftType } from '../../types/LinkPreview.std.ts';
 import type {
   DraftBodyRanges,
   HydratedBodyRangesType,
@@ -20,7 +21,7 @@ import {
   getNonGroupStories,
   selectMostRecentActiveStoryTimestampByGroupOrDistributionList,
 } from '../selectors/conversations.dom.ts';
-import { getAllSignalConnections } from '../selectors/conversations-extra.preload.ts';
+import { getAllSignalConnections } from '../selectors/conversations-extra.dom.ts';
 import { getDistributionListsWithMembers } from '../selectors/storyDistributionLists.dom.ts';
 import {
   getIntl,
@@ -29,7 +30,7 @@ import {
 } from '../selectors/user.std.ts';
 import { getAddStoryData } from '../selectors/stories.preload.ts';
 import { getLinkPreview } from '../selectors/linkPreviews.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getEmojiSkinToneDefault,
   getHasSetMyStoriesPrivacy,
@@ -39,7 +40,7 @@ import { imageToBlurHash } from '../../util/imageToBlurHash.dom.ts';
 import { processAttachment } from '../../util/processAttachment.preload.ts';
 import { hydrateRanges } from '../../util/BodyRange.node.ts';
 import { useHydrateDraftLinkPreview } from '../../hooks/useHydrateDraftLinkPreview.std.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useAudioPlayerActions } from '../ducks/audioPlayer.preload.ts';
 import { useComposerActions } from '../ducks/composer.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
@@ -53,6 +54,23 @@ export type PropsType = {
   file?: File;
   onClose: () => unknown;
 };
+
+// The draft in redux is the last preview loaded, not necessarily the applied one
+function getAppliedLinkPreview(
+  draftAttachment: StoryDraftAttachmentType,
+  linkPreview: LinkPreviewDraftType | undefined
+): LinkPreviewDraftType | undefined {
+  if (draftAttachment.type !== 'text') {
+    return undefined;
+  }
+  if (linkPreview == null) {
+    return undefined;
+  }
+  if (draftAttachment.attachment.preview?.url !== linkPreview.url) {
+    return undefined;
+  }
+  return linkPreview;
+}
 
 export const SmartStoryCreator = memo(function SmartStoryCreator() {
   const { debouncedMaybeGrabLinkPreview } = useLinkPreviewActions();
@@ -130,14 +148,19 @@ export const SmartStoryCreator = memo(function SmartStoryCreator() {
       conversationIds: Array<string>,
       draftAttachment: StoryDraftAttachmentType,
       bodyRanges: DraftBodyRanges | undefined
-    ) =>
-      sendStoryMessage(
+    ) => {
+      const appliedLinkPreview = getAppliedLinkPreview(
+        draftAttachment,
+        linkPreview
+      );
+      return sendStoryMessage(
         listIds,
         conversationIds,
         draftAttachment,
-        draftAttachment.type === 'text' ? linkPreview : undefined,
+        appliedLinkPreview,
         bodyRanges
-      ),
+      );
+    },
     [linkPreview, sendStoryMessage]
   );
 

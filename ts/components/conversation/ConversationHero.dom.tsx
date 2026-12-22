@@ -15,9 +15,9 @@ import type { GroupV2Membership } from './conversation-details/ConversationDetai
 import { StoryViewModeType } from '../../types/Stories.std.ts';
 import { SafetyTipsModal } from '../SafetyTipsModal.dom.tsx';
 import type { ContactModalStateType } from '../../types/globalModals.std.ts';
-import { type TailwindStyles, tw } from '../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { type TailwindStyles, tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 
 export type Props = {
   about?: string;
@@ -289,7 +289,9 @@ type TitleProps = {
 };
 
 const Title: FC<TitleProps> = props => {
-  const className = tw('mt-3 text-center text-[20px] leading-6 font-medium');
+  const className = tw(
+    'mt-3 max-w-full text-center text-[20px] leading-6 font-medium wrap-anywhere'
+  );
   const { onClick, title, isMe, isSignalConversation } = props;
   const contactName = (
     <ContactName

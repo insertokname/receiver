@@ -8,15 +8,15 @@ import { ConversationDetails } from '../../components/conversation/conversation-
 import {
   getGroupSizeHardLimit,
   getGroupSizeRecommendedLimit,
-} from '../../groups/limits.dom.ts';
+} from '../../groups/limits.std.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
 import type { CallHistoryGroup } from '../../types/CallDisposition.std.ts';
 import { assertDev } from '../../util/assert.std.ts';
-import { getGroupMemberships } from '../../util/getGroupMemberships.dom.ts';
+import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import {
   getBadgesSelector,
   getPreferredBadgeSelector,
-} from '../selectors/badges.preload.ts';
+} from '../selectors/badges.std.ts';
 import { getActiveCallState } from '../selectors/calling.std.ts';
 import {
   getAllComposableConversations,
@@ -44,9 +44,12 @@ import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useCallingActions } from '../ducks/calling.preload.ts';
 import { useSearchActions } from '../ducks/search.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import {
+  isSignalConversation,
+  isReservedConversation,
+} from '../../util/isReservedConversation.dom.ts';
 import { drop } from '../../util/drop.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
 import { getCanAddLabel } from '../../types/GroupMemberLabels.std.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
@@ -179,6 +182,12 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
     remoteConfig: items.remoteConfig,
     prodKey: 'desktop.groupMemberLabels.edit.prod',
   });
+  const isGroupSuperRemoveEnabled = isFeaturedEnabledSelector({
+    betaKey: 'desktop.groupSuperRemove.send.beta',
+    currentVersion: version,
+    remoteConfig: items.remoteConfig,
+    prodKey: 'desktop.groupSuperRemove.send.prod',
+  });
   const isTerminateGroupEnabled = isFeaturedEnabledSelector({
     betaKey: 'desktop.groupTerminate.send.beta',
     currentVersion: version,
@@ -279,7 +288,9 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
       isAdmin={isAdmin}
       isEditMemberLabelEnabled={isEditMemberLabelEnabled}
       isGroup={isGroup}
+      isReservedConversation={isReservedConversation(conversation)}
       isSignalConversation={isSignalConversation(conversation)}
+      isGroupSuperRemoveEnabled={isGroupSuperRemoveEnabled}
       isTerminateGroupEnabled={isTerminateGroupEnabled}
       leaveGroup={leaveGroup}
       hasMedia={hasMedia}

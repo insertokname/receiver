@@ -50,7 +50,7 @@ import {
   defaultChooseGroupMembersComposerState,
   defaultSetGroupMetadataComposerState,
 } from '../../../test-helpers/defaultComposerStates.std.ts';
-import { updateRemoteConfig } from '../../../test-helpers/RemoteConfigStub.dom.ts';
+import { updateRemoteConfig } from '../../../test-helpers/RemoteConfigStub.std.ts';
 import type { ShowSendAnywayDialogActionType } from '../../../state/ducks/globalModals.preload.ts';
 import { SHOW_SEND_ANYWAY_DIALOG } from '../../../state/ducks/globalModals.preload.ts';
 import type { StoryDistributionListsActionType } from '../../../state/ducks/storyDistributionLists.preload.ts';
@@ -124,21 +124,12 @@ describe('both/state/ducks/conversations', () => {
   const getEmptyRootState = () =>
     rootReducer(undefined, noopAction('getEmptyRootState'));
 
-  let sinonSandbox: sinon.SinonSandbox;
   let createGroupStub: sinon.SinonStub;
 
   beforeEach(async () => {
     await window.ConversationController.load();
 
-    sinonSandbox = sinon.createSandbox();
-
-    sinonSandbox.stub(window.Whisper.events, 'emit');
-
     createGroupStub = sinon.stub();
-  });
-
-  afterEach(() => {
-    sinonSandbox.restore();
   });
 
   describe('helpers', () => {

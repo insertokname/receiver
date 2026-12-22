@@ -26,8 +26,11 @@
 // gRPC GetUploadForm). Uploads then go to CDN 3, the mock's tus server.
 // PUT and GET /v2/keys (pre-key uploads and counts, Server.updateDeviceKeys
 // and the device's counts, as its gRPC Keys service; the mock dropped these
-// REST routes in Desktop 8.37) and GET /v1/devices (the account's devices,
-// as its gRPC GetDevices).
+// REST routes in Desktop 8.37), GET /v1/devices (the account's devices, as
+// its gRPC GetDevices), and, dropped in Desktop 8.39, GET
+// /v2/keys/<service ID>/<device> (pre-key bundles, as GetPreKeys), GET
+// /v1/accounts/whoami (GetAccountIdentity) and POST
+// /v1/profile/identity_check/batch (CheckIdentityKeys).
 //
 // The package is built in place (git-ignored protos/compiled.js and
 // src/**/*.js) by buildMockServer().
@@ -38,7 +41,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join, normalize } from 'node:path';
 
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 import { MOCK_SERVER_PACKAGE, MOCK_URL } from './config.mjs';
 
@@ -55,9 +58,11 @@ export function buildMockServer() {
 }
 
 /**
- * PUT /v2/keys, GET /v2/keys?identity=aci|pni and GET /v1/devices, as
- * Signal's server serves them (KeysController, DeviceController), on the
- * mock's own data.
+ * PUT /v2/keys, GET /v2/keys?identity=aci|pni, GET /v2/keys/<service
+ * ID>/<device>, GET /v1/devices, GET /v1/accounts/whoami and POST
+ * /v1/profile/identity_check/batch, as Signal's server serves them
+ * (KeysController, DeviceController, AccountController, ProfileController),
+ * on the mock's own data.
  */
 function restRoutes(server, connection) {
   const { PublicKey, KEMPublicKey } = require('@signalapp/libsignal-client');
@@ -68,6 +73,38 @@ function restRoutes(server, connection) {
       publicKey: Type.deserialize(Buffer.from(key.publicKey, 'base64')),
       signature: Buffer.from(key.signature, 'base64'),
     };
+  const getPreKeys = async ({ serviceId, deviceId = '*' }) => {
+    const devices = (await server.getAllDevicesByServiceId(serviceId)).filter(
+      ({ deviceId: id }) => deviceId === '*' || String(id) === deviceId
+    );
+    const [primary] = devices;
+    if (!primary) return [404, {}];
+    const serviceIdKind = primary.getServiceIdKind(serviceId);
+    const base64 = bytes => Buffer.from(bytes).toString('base64');
+    const key = ({ keyId, publicKey, signature }) => ({
+      keyId,
+      publicKey: base64(publicKey.serialize()),
+      ...(signature ? { signature: base64(signature) } : {}),
+    });
+    return [
+      200,
+      {
+        identityKey: base64((await primary.getIdentityKey(serviceIdKind)).serialize()),
+        devices: await Promise.all(
+          devices.map(async device => {
+            const { signedPreKey, preKey, pqPreKey } = await device.popSingleUseKey(serviceIdKind);
+            return {
+              deviceId: device.deviceId,
+              registrationId: device.getCheckedRegistrationId(serviceIdKind),
+              signedPreKey: key(signedPreKey),
+              pqPreKey: key(pqPreKey),
+              ...(preKey ? { preKey: key(preKey) } : {}),
+            };
+          })
+        ),
+      },
+    ];
+  };
   return [
     {
       method: 'put',
@@ -100,6 +137,43 @@ function restRoutes(server, connection) {
         const { device } = connection;
         if (!device) return [401, { error: 'Not authorized' }];
         return [200, { count: await device.getPreKeyCount(kind(query)), pqCount: await device.getKyberPreKeyCount(kind(query)) }];
+      },
+    },
+    { method: 'get', path: '/v2/keys/:serviceId/:deviceId', handler: getPreKeys },
+    // The router takes no '*' as a parameter.
+    { method: 'get', path: '/v2/keys/:serviceId/\\*', handler: getPreKeys },
+    {
+      method: 'get',
+      path: '/v1/accounts/whoami',
+      handler: async () => {
+        const { device } = connection;
+        if (!device) return [401, { error: 'Not authorized' }];
+        const usernameHash = await server.getUsernameHash(device.aci);
+        return [
+          200,
+          {
+            uuid: device.aci,
+            pni: device.pni?.replace(/^PNI:/, '') ?? null,
+            number: device.number ?? null,
+            usernameHash: usernameHash ? Buffer.from(usernameHash).toString('base64url') : null,
+            usernameLinkHandle: null,
+          },
+        ];
+      },
+    },
+    {
+      method: 'post',
+      path: '/v1/profile/identity_check/batch',
+      handler: async (_params, body) => {
+        const elements = [];
+        for (const { uuid, fingerprint } of JSON.parse(Buffer.from(body).toString()).elements) {
+          const target = await server.getDeviceByServiceId(uuid);
+          if (!target) continue;
+          const identityKey = (await target.getIdentityKey(target.getServiceIdKind(uuid))).serialize();
+          const actual = createHash('sha256').update(identityKey).digest().subarray(0, 4).toString('base64');
+          if (actual !== fingerprint) elements.push({ uuid, identityKey: Buffer.from(identityKey).toString('base64') });
+        }
+        return [200, { elements }];
       },
     },
     {

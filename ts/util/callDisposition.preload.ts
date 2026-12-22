@@ -13,7 +13,7 @@ import {
 import { ContentHint } from '@signalapp/libsignal-client';
 import lodash from 'lodash';
 import { strictAssert } from './assert.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { bytesToUuid, uuidToBytes } from './uuidToBytes.std.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
@@ -41,10 +41,10 @@ import { isAciString } from './isAciString.std.ts';
 import { isMe } from './whatTypeOfConversation.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
 import { SeenStatus, maxSeenStatus } from '../MessageSeenStatus.std.ts';
-import { canConversationBeUnarchived } from './canConversationBeUnarchived.preload.ts';
+import { canConversationBeUnarchived } from './canConversationBeUnarchived.dom.ts';
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
@@ -67,13 +67,13 @@ import { runStorageServiceUploadJob } from '../services/storage.preload.ts';
 import { parseLoose, parseStrict } from './schemas.std.ts';
 import { calling } from '../services/calling.preload.ts';
 import { cleanupMessages } from './cleanup.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { update as updateExpiringMessagesService } from '../services/expiringMessagesDeletion.preload.ts';
 import type { DurationInSeconds } from './durations/duration-in-seconds.std.ts';
 import { isFeaturedEnabledNoRedux } from './isFeatureEnabled.dom.ts';
 import type { GetUnreadCallMessagesAndMarkReadResult } from '../sql/Interface.std.ts';
-import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.preload.ts';
+import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.dom.ts';
 
 const { isEqual } = lodash;
 
@@ -724,11 +724,14 @@ function transitionCallHistory(
     `transitionCallHistory: Transitioned call history timestamp (before: ${callHistory?.timestamp}, after: ${timestamp})`
   );
 
+  const nextRingerId = ringerId ?? callHistory?.ringerId ?? null;
+  const nextStartedById = startedById ?? callHistory?.startedById ?? null;
+
   return parseStrict(callHistoryDetailsSchema, {
     callId,
     peerId,
-    ringerId,
-    startedById,
+    ringerId: nextRingerId,
+    startedById: nextStartedById,
     mode,
     type,
     direction,
@@ -1103,6 +1106,9 @@ async function updateLocalCallHistory({
         serverGuid,
         eventTimestamp: callEvent.eventTimestamp,
       });
+      if (updatedCallHistory == null) {
+        return null;
+      }
       return { prevCallHistory, updatedCallHistory };
     }
   );
@@ -1170,7 +1176,14 @@ async function updateLocalAdhocCallHistory(
       'updateAdhocCallHistory: Saving call history:',
       formatCallHistory(callHistory)
     );
-    await DataWriter.saveCallHistory(callHistory);
+    const saved = await DataWriter.saveCallHistory(callHistory);
+    if (!saved) {
+      log.warn(
+        'updateAdhocCallHistory: callId belongs to another peer, skipping:',
+        formatCallHistory(callHistory)
+      );
+      return null;
+    }
 
     /*
       If we're not a call link admin and this is the first call history for this link,
@@ -1216,7 +1229,7 @@ async function saveCallHistory({
   receivedAtMS: number | null;
   serverGuid: string | null;
   eventTimestamp: number | null;
-}): Promise<CallHistoryDetails> {
+}): Promise<CallHistoryDetails | null> {
   log.info(
     'saveCallHistory: Saving call history:',
     formatCallHistory(callHistory)
@@ -1226,7 +1239,14 @@ async function saveCallHistory({
     callHistory.status === DirectCallStatus.Deleted ||
     callHistory.status === GroupCallStatus.Deleted;
 
-  await DataWriter.saveCallHistory(callHistory);
+  const saved = await DataWriter.saveCallHistory(callHistory);
+  if (!saved) {
+    log.warn(
+      'saveCallHistory: callId belongs to another peer, skipping:',
+      formatCallHistory(callHistory)
+    );
+    return null;
+  }
 
   if (isDeleted) {
     window.reduxActions.callHistory.removeCallHistory(callHistory.callId);

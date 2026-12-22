@@ -16,12 +16,12 @@ import type { Props as AvatarProps } from '../Avatar.dom.tsx';
 import { Avatar } from '../Avatar.dom.tsx';
 import { useRestoreFocus } from '../../hooks/useRestoreFocus.dom.ts';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import { useEscapeHandling } from '../../hooks/useEscapeHandling.dom.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { FunStaticEmoji } from '../fun/FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { mapValues, orderBy } = lodash;
 
@@ -55,13 +55,13 @@ export type Props = OwnProps &
   Pick<AvatarProps, 'i18n'>;
 
 const DEFAULT_EMOJI_ORDER = [
-  Emoji.HEART,
-  Emoji.THUMBS_UP,
-  Emoji.THUMBS_DOWN,
-  Emoji.JOY,
-  Emoji.OPEN_MOUTH,
-  Emoji.CRY,
-  Emoji.RAGE,
+  Emoji.assertVariant('❤️'),
+  Emoji.assertParent('👍'),
+  Emoji.assertParent('👎'),
+  Emoji.assertVariant('😂'),
+  Emoji.assertVariant('😮'),
+  Emoji.assertVariant('😢'),
+  Emoji.assertVariant('😡'),
 ];
 
 type ReactionCategory = {

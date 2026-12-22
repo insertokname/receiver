@@ -21,7 +21,7 @@ import {
   getConversationIdentifier,
   getAddressableMessage,
   findMessageFromTarget,
-} from '../../util/syncIdentifiers.preload.ts';
+} from '../../util/syncIdentifiers.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
@@ -33,15 +33,15 @@ import {
 import { SECOND } from '../../util/durations/index.std.ts';
 import { showDownloadFailedToast } from '../../util/showDownloadFailedToast.dom.ts';
 import { singleProtoJobQueue } from '../singleProtoJobQueue.preload.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { addAttachmentToMessage } from '../../messageModifiers/AttachmentDownloads.preload.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import * as RemoteConfig from '../../RemoteConfig.dom.ts';
+import * as RemoteConfig from '../../RemoteConfig.std.ts';
 import { isTestOrMockEnvironment } from '../../environment.std.ts';
 import { BackfillFailureModalKind } from '../../components/BackfillFailureModal.dom.tsx';
 import { markAttachmentAsErrored } from '../../util/attachments/markAttachmentAsErrored.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 
 const log = createLogger('attachmentBackfill');
 
@@ -52,6 +52,13 @@ const PLACEHOLDER_ATTACHMENT: AttachmentType = {
   contentType: APPLICATION_OCTET_STREAM,
   size: 0,
 };
+
+function isMessageErased(message: MessageModel): boolean {
+  if (message.get('isErased')) {
+    return true;
+  }
+  return message.get('deletedForEveryone') === true;
+}
 
 function isBackfillEnabled(): boolean {
   if (window.ConversationController.areWePrimaryDevice()) {
@@ -84,9 +91,9 @@ export class AttachmentBackfill {
     const convo = window.ConversationController.get(message.conversationId);
     strictAssert(convo != null, 'Missing message conversation');
 
-    if (isSignalConversation(convo.attributes)) {
+    if (isReservedConversation(convo.attributes)) {
       log.info(
-        'attachmentBackfill: Signal conversation; not sending sync request'
+        'attachmentBackfill: reserved conversation; not sending sync request'
       );
       return;
     }
@@ -158,6 +165,12 @@ export class AttachmentBackfill {
       } else {
         throw missingCaseError(response.error);
       }
+      return;
+    }
+
+    if (isMessageErased(message)) {
+      log.warn(`${logId}: message was erased, ignoring response`);
+      this.#pendingRequests.delete(message.id);
       return;
     }
 
@@ -408,6 +421,11 @@ export class AttachmentBackfill {
 
     const logId = `attachmentBackfill.onTimeout(${message.get('sent_at')})`;
     log.info(`${logId}: onTimeout`);
+
+    if (isMessageErased(message)) {
+      log.warn(`${logId}: message was erased, ignoring timeout`);
+      return;
+    }
 
     const bodyAttachment = message.get('bodyAttachment');
     if (bodyAttachment != null && isDownloading(bodyAttachment)) {

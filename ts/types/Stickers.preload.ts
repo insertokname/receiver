@@ -9,7 +9,7 @@ import { strictAssert } from '../util/assert.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import { makeLookup } from '../util/makeLookup.std.ts';
 import { maybeParseUrl } from '../util/url.std.ts';
-import { getMessagesById } from '../messages/getMessagesById.preload.ts';
+import { getMessagesById } from '../messages/getMessagesById.dom.ts';
 import * as Bytes from '../Bytes.std.ts';
 import * as Errors from './errors.std.ts';
 import { deriveStickerPackKey, decryptAttachmentV1 } from '../Crypto.node.ts';
@@ -24,7 +24,7 @@ import {
   STICKER_PACK_DEFAULTS,
   type StorageServiceFieldsType,
 } from '../sql/Interface.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import type { StickersStateType } from '../state/ducks/stickers.preload.ts';
@@ -40,7 +40,7 @@ import {
 } from '../util/migrations.preload.ts';
 import { drop } from '../util/drop.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
-import { encryptLegacyAttachment } from '../util/encryptLegacyAttachment.preload.ts';
+import { encryptLegacyAttachment } from '../util/encryptLegacyAttachment.dom.ts';
 import { AttachmentDisposition } from '../util/getLocalAttachmentUrl.std.ts';
 import {
   isPackIdValid,
@@ -54,7 +54,7 @@ import {
   getStickerPackManifest,
 } from '../textsecure/WebAPI.preload.ts';
 import { getExistingAttachmentDataForReuse } from '../util/attachments/deduplicateAttachment.preload.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import {
   maybeUnhideStickerPack,
   updateFavoriteStickersAlreadyInstalled,
@@ -136,6 +136,16 @@ export type StickerManagerTabType = 'all' | 'my-stickers';
 
 export const STICKERPACK_ID_BYTE_LEN = 16;
 export const STICKERPACK_KEY_BYTE_LEN = 32;
+
+export function isValidStickerPackIdAndKey(
+  packId: Uint8Array<ArrayBuffer>,
+  packKey: Uint8Array<ArrayBuffer>
+): boolean {
+  if (packId.length !== STICKERPACK_ID_BYTE_LEN) {
+    return false;
+  }
+  return packKey.length === STICKERPACK_KEY_BYTE_LEN;
+}
 
 // Number of messages loaded and saved at the same time when resolving sticker
 // pack references.

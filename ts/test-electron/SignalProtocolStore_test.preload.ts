@@ -11,7 +11,7 @@ import {
 } from '@signalapp/libsignal-client';
 import { v4 as generateUuid } from 'uuid';
 
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { signal } from '../protobuf/compiled.std.js';
 import { sessionStructureToBytes } from '../util/sessionTranslation.node.ts';
 import * as durations from '../util/durations/index.std.ts';
@@ -38,7 +38,7 @@ import type {
   KeyPairType,
   UnprocessedType,
 } from '../textsecure/Types.d.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,
@@ -81,7 +81,7 @@ describe('SignalProtocolStore', () => {
     attempts: 0,
 
     isEncrypted: true,
-    content: Buffer.from('content'),
+    content: Bytes.fromString('content'),
     timestamp: SentTimestampMs.fromNumber(NOW),
   };
 
@@ -117,9 +117,7 @@ describe('SignalProtocolStore', () => {
       };
     }
 
-    return SessionRecord.deserialize(
-      Buffer.from(sessionStructureToBytes(proto))
-    );
+    return SessionRecord.deserialize(sessionStructureToBytes(proto));
   }
 
   function getSenderKeyRecord(): SenderKeyRecord {
@@ -146,7 +144,7 @@ describe('SignalProtocolStore', () => {
     };
 
     return SenderKeyRecord.deserialize(
-      Buffer.from(signal.proto.storage.SenderKeyRecordStructure.encode(proto))
+      signal.proto.storage.SenderKeyRecordStructure.encode(proto)
     );
   }
 
@@ -176,7 +174,7 @@ describe('SignalProtocolStore', () => {
         pubKey: identityKey.publicKey.serialize(),
       },
     });
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
 
     window.ConversationController.reset();
     await window.ConversationController.load();
@@ -185,7 +183,7 @@ describe('SignalProtocolStore', () => {
 
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   describe('getLocalRegistrationId', () => {
@@ -701,10 +699,11 @@ describe('SignalProtocolStore', () => {
   describe('updateIdentityAfterSync', () => {
     const newIdentity = getPublicKey();
     let keychangeTriggered: number;
+    let unsubscribeKeyChange: () => void;
 
     beforeEach(async () => {
       keychangeTriggered = 0;
-      store.on('keychange', () => {
+      unsubscribeKeyChange = store.onKeyChange(() => {
         keychangeTriggered += 1;
       });
 
@@ -720,7 +719,7 @@ describe('SignalProtocolStore', () => {
     });
 
     afterEach(() => {
-      store.removeAllListeners('keychange');
+      unsubscribeKeyChange();
     });
 
     it('should create an identity and set verified to DEFAULT', async () => {
@@ -1310,7 +1309,7 @@ describe('SignalProtocolStore', () => {
             ...unprocessedDefaults,
             id: '2-two',
 
-            content: Buffer.from('second'),
+            content: Bytes.fromString('second'),
             receivedAtDate: ReceivedTimestampMs.fromNumber(Date.now() + 2),
           },
           { zone }
@@ -1368,7 +1367,7 @@ describe('SignalProtocolStore', () => {
               ...unprocessedDefaults,
               id: '2-two',
 
-              content: Buffer.from('second'),
+              content: Bytes.fromString('second'),
               receivedAtDate: ReceivedTimestampMs.fromNumber(2),
             },
             { zone }
@@ -1507,7 +1506,7 @@ describe('SignalProtocolStore', () => {
           ...unprocessedDefaults,
           id: '0-dropped',
 
-          content: Buffer.from('old envelope'),
+          content: Bytes.fromString('old envelope'),
           receivedAtCounter: -1,
           receivedAtDate: ReceivedTimestampMs.fromNumber(
             NOW - 2 * durations.MONTH
@@ -1517,7 +1516,7 @@ describe('SignalProtocolStore', () => {
           ...unprocessedDefaults,
           id: '2-two',
 
-          content: Buffer.from('second'),
+          content: Bytes.fromString('second'),
           receivedAtCounter: 1,
           receivedAtDate: ReceivedTimestampMs.fromNumber(NOW + 2),
         }),
@@ -1525,7 +1524,7 @@ describe('SignalProtocolStore', () => {
           ...unprocessedDefaults,
           id: '3-three',
 
-          content: Buffer.from('third'),
+          content: Bytes.fromString('third'),
           receivedAtCounter: 2,
           receivedAtDate: ReceivedTimestampMs.fromNumber(NOW + 3),
         }),
@@ -1533,7 +1532,7 @@ describe('SignalProtocolStore', () => {
           ...unprocessedDefaults,
           id: '1-one',
 
-          content: Buffer.from('first'),
+          content: Bytes.fromString('first'),
           receivedAtCounter: 0,
           receivedAtDate: ReceivedTimestampMs.fromNumber(NOW + 1),
         }),
@@ -1604,7 +1603,7 @@ describe('SignalProtocolStore', () => {
         createdAt,
         data.keyPair.publicKey,
         data.keyPair.privateKey,
-        Buffer.from(data.signature)
+        data.signature
       );
 
       await store.removeOurOldPni(oldPni);

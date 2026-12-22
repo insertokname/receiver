@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReadonlyDeep } from 'type-fest';
-import type { MuteExpiration } from '@signalapp/types';
+import type { GroupId, MuteExpiration } from '@signalapp/types';
 
 import type { GroupV2ChangeType } from './types/groups.std.ts';
 import type { DraftBodyRanges, RawBodyRange } from './types/BodyRange.std.ts';
@@ -43,7 +43,7 @@ import MemberRoleEnum = Proto.Member.Role;
 import type { MessageRequestResponseEvent } from './types/MessageRequestResponseEvent.std.ts';
 import type { QuotedMessageForComposerType } from './state/ducks/composer.preload.ts';
 import type { SEALED_SENDER } from './types/SealedSender.std.ts';
-import type { Emoji } from './axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 export type LastMessageStatus =
   | 'paused'
@@ -102,6 +102,8 @@ export type QuotedMessageType = {
   // id can be null if the referenced message was not found and we imported this quote
   // from backup
   id: number | null;
+  groupId?: GroupId;
+  isPrivateReplyGroupUnknown?: boolean;
   isGiftBadge?: boolean;
   isPoll?: boolean;
   isViewOnce: boolean;
@@ -522,6 +524,7 @@ export type ConversationAttributesType = {
   };
   announcementsOnly?: boolean;
   terminated?: boolean;
+  deleteData?: boolean;
   avatar?: ContactAvatarType | null;
   avatars?: ReadonlyArray<Readonly<AvatarDataType>>;
   description?: string;

@@ -2,23 +2,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Bytes } from '@signalapp/types';
-import type { PublicKey } from '@signalapp/libsignal-client';
+import {
+  encryptProvisionMessage,
+  type ProvisioningPublicKey,
+} from '@signalapp/libsignal-client/dist/Provisioning.js';
 
 import { strictAssert } from './assert.std.ts';
 import { toAciObject, toPniObject } from './ServiceId.node.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import ProvisioningCipher from '../textsecure/ProvisioningCipher.node.ts';
 import { toUntaggedPni } from '../types/ServiceId.std.ts';
+import type { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys';
 
 export function assembleProvisioningEnvelope({
   ephemeralBackupKey,
   theirPublicKey,
   verificationCode: provisioningCode,
 }: {
-  ephemeralBackupKey: Uint8Array<ArrayBuffer> | undefined;
-  theirPublicKey: PublicKey;
+  ephemeralBackupKey: BackupKey | undefined;
+  theirPublicKey: ProvisioningPublicKey;
   verificationCode: string;
 }): Bytes {
   const aci = itemStorage.user.getCheckedAci();
@@ -59,7 +62,7 @@ export function assembleProvisioningEnvelope({
     readReceipts,
     provisioningVersion: 1,
     masterKey: null,
-    ephemeralBackupKey: ephemeralBackupKey ?? null,
+    ephemeralBackupKey: ephemeralBackupKey?.serialize() ?? null,
     accountEntropyPool,
     mediaRootBackupKey: mediaRootBackupKey ?? null,
     aciBinary: toAciObject(aci).getRawUuidBytes(),
@@ -67,14 +70,8 @@ export function assembleProvisioningEnvelope({
     authCredentialSalt,
     $unknown: [],
   };
-  const cipher = new ProvisioningCipher();
-  const ourPublicKey = cipher.getPublicKey().serialize();
-  const body = cipher.encrypt(message, theirPublicKey);
-
-  const envelope: Proto.ProvisionEnvelope = {
-    publicKey: ourPublicKey,
-    body,
-    $unknown: [],
-  };
-  return Proto.ProvisionEnvelope.encode(envelope);
+  return encryptProvisionMessage(
+    theirPublicKey,
+    Proto.ProvisionMessage.encode(message)
+  );
 }

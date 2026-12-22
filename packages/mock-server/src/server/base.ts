@@ -161,6 +161,13 @@ export type ProvisionDeviceOptions = Readonly<{
   capabilities: ReadonlySet<DeviceCapability>;
 }>;
 
+/** A v2 `GetProfile` request and how it was answered */
+export type ProfileFetch = Readonly<{
+  aci: AciString;
+  sentEtag: boolean;
+  result: 'profile' | 'legacyProfile';
+}>;
+
 export type RegisterDeviceOptions = Readonly<
   (
     | {
@@ -415,6 +422,10 @@ export abstract class Server {
     Map<string, VersionedProfile>
   >();
   private readonly currentProfileVersionByAci = new Map<AciString, string>();
+  private readonly profileDataByAci = new Map<
+    AciString,
+    Map<string, Buffer<ArrayBuffer>>
+  >();
   private readonly provisioningCodes = new Map<
     string,
     Map<ProvisioningCode, ProvisionIdString>
@@ -550,13 +561,18 @@ export abstract class Server {
   }
 
   public setProfile(aci: AciString, profile: VersionedProfile): void {
+    this.saveProfileVersion(aci, profile);
+    this.currentProfileVersionByAci.set(aci, profile.version);
+  }
+
+  /** Stores a profile version without making it the account's current one */
+  public saveProfileVersion(aci: AciString, profile: VersionedProfile): void {
     let profiles = this.profilesByAci.get(aci);
     if (!profiles) {
       profiles = new Map();
       this.profilesByAci.set(aci, profiles);
     }
     profiles.set(profile.version, profile);
-    this.currentProfileVersionByAci.set(aci, profile.version);
   }
 
   public getProfile(
@@ -568,6 +584,32 @@ export abstract class Server {
 
   public getCurrentProfileVersion(aci: AciString): string | undefined {
     return this.currentProfileVersionByAci.get(aci);
+  }
+
+  /** Stores the encrypted v2 profile data for a version */
+  public setProfileData(
+    aci: AciString,
+    version: string,
+    data: Buffer<ArrayBuffer>,
+  ): void {
+    let dataByVersion = this.profileDataByAci.get(aci);
+    if (!dataByVersion) {
+      dataByVersion = new Map();
+      this.profileDataByAci.set(aci, dataByVersion);
+    }
+    dataByVersion.set(version, data);
+  }
+
+  public getProfileData(
+    aci: AciString,
+    version: string,
+  ): Buffer<ArrayBuffer> | undefined {
+    return this.profileDataByAci.get(aci)?.get(version);
+  }
+
+  /** A v1 profile write makes every v2 profile of the account stale */
+  public deleteProfileData(aci: AciString): void {
+    this.profileDataByAci.delete(aci);
   }
 
   public hasAccountCapability(
@@ -687,6 +729,7 @@ export abstract class Server {
     this.primaryByServiceId.delete(aci);
     this.profilesByAci.delete(aci);
     this.currentProfileVersionByAci.delete(aci);
+    this.profileDataByAci.delete(aci);
     if (pni) {
       this.primaryByServiceId.delete(pni);
     }
@@ -783,19 +826,32 @@ export abstract class Server {
     return device;
   }
 
-  private setDeviceAuthPassword(device: Device, password: string) {
+  public setDeviceAuthPassword(device: Device, password: string): void {
     const username = getDeviceUsername(device);
 
-    // Add auth only after successfully registering the device
-    assert(
-      !this.devicesByAuth.has(username),
-      'Duplicate username in `provisionDevice`',
-    );
     const authEntry = {
       password,
       device,
     };
+    if (this.devicesByAuth.has(username)) {
+      const socket = this.webSockets.get(device);
+      this.webSockets.delete(device);
+      if (socket != null) {
+        debug(
+          'device id=%j aci=%j closing socket after password change',
+          device.deviceId,
+          device.aci,
+        );
+        socket.close(3000);
+      }
+    }
     this.devicesByAuth.set(username, authEntry);
+  }
+
+  public getDevicePassword(device: Device): string | undefined {
+    const username = getDeviceUsername(device);
+
+    return this.devicesByAuth.get(username)?.password;
   }
 
   public async updateDeviceKeys(
@@ -1328,6 +1384,8 @@ export abstract class Server {
     version: bigint,
   ): Promise<void>;
 
+  public abstract onProfileFetch(fetch: ProfileFetch): void;
+
   //
   // Calls
   //
@@ -1554,6 +1612,26 @@ export abstract class Server {
     lookupId: string,
   ): Promise<Buffer<ArrayBuffer> | undefined> {
     return this.usernameLinkById.get(lookupId);
+  }
+
+  public async getUsernameHash(
+    aci: AciString,
+  ): Promise<Uint8Array<ArrayBuffer> | null> {
+    const hash = this.usernameByAci.get(aci);
+    if (hash == null) {
+      return null;
+    }
+    return Buffer.from(hash, 'hex');
+  }
+
+  public async getUsernameLinkHandle(
+    aci: AciString,
+  ): Promise<Uint8Array<ArrayBuffer> | null> {
+    const linkId = this.usernameLinkIdByServiceId.get(aci);
+    if (linkId == null) {
+      return null;
+    }
+    return parseUuid(linkId) as Uint8Array<ArrayBuffer>;
   }
 
   // For easier testing

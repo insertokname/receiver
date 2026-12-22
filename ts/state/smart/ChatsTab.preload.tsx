@@ -13,9 +13,9 @@ import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { getIntl } from '../selectors/user.std.ts';
 import { TargetedMessageSource } from '../ducks/conversationsEnums.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
-import { useToastActions } from '../ducks/toast.preload.ts';
+import { useToastActions } from '../ducks/toast.dom.ts';
 import { isStagingServer } from '../../util/isStagingServer.dom.ts';
-import { ToastType } from '../../types/Toast.dom.tsx';
+import { ToastType } from '../../types/Toast.std.ts';
 import { getNavTabsCollapsed } from '../selectors/items.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
 import { getHasAnyFailedStorySends } from '../selectors/stories.preload.ts';
@@ -28,6 +28,7 @@ import {
 } from '../selectors/conversations.dom.ts';
 import { useChatFolderActions } from '../ducks/chatFolders.preload.ts';
 import { useComposerActions } from '../ducks/composer.preload.ts';
+import { onStickerPackInstallFailed } from '../ducks/stickers.preload.ts';
 
 function renderConversationView(props: SmartConversationViewProps) {
   return <SmartConversationView {...props} />;
@@ -102,29 +103,16 @@ export const SmartChatsTab = memo(function SmartChatsTab() {
   ]);
 
   useEffect(() => {
-    // Close current opened conversation to reload the group information once linked.
-    function unload() {
-      if (!lastOpenedConversationId.current) {
-        return;
-      }
-      void onConversationClosed(
-        lastOpenedConversationId.current,
-        'force unload requested'
-      );
-    }
-
     function packInstallFailed() {
       showToast({ toastType: ToastType.StickerPackInstallFailed });
     }
 
-    window.Whisper.events.on('pack-install-failed', packInstallFailed);
-    window.Whisper.events.on('setupAsNewDevice', unload);
+    const unsubscribe = onStickerPackInstallFailed(packInstallFailed);
 
     return () => {
-      window.Whisper.events.off('pack-install-failed', packInstallFailed);
-      window.Whisper.events.off('setupAsNewDevice', unload);
+      unsubscribe();
     };
-  }, [onConversationClosed, showToast]);
+  }, [showToast]);
 
   useEffect(() => {
     if (!selectedConversationId) {

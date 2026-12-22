@@ -13,8 +13,11 @@
 // called them before it moved to libsignal (getDevices, setDeviceName,
 // reserveUsername, replaceUsernameLink, deleteUsername, and since Desktop
 // 8.37 pre-keys, capabilities, profile key credentials, challenges,
-// usernames, donations, reports, sticker upload forms and account settings
-// in WebAPI's history).
+// usernames, donations, reports, sticker upload forms and account settings,
+// and since 8.39 the account's identity, identity key checks and the
+// donation configuration, in WebAPI's history). Version 2 profiles and
+// password rotation have no REST endpoint: Desktop's code for them is off in
+// the web build (isProfilesV2Enabled, passwordRotationService).
 
 import { Buffer } from 'node:buffer';
 
@@ -22,6 +25,7 @@ import {
   Aci,
   CiphertextMessageType,
   KEMPublicKey,
+  Pni,
   PreKeyBundle,
   PublicKey,
   ServiceId,
@@ -32,16 +36,20 @@ import type { SvrKey } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 import type { Client as KeyTransparencyClient } from '@signalapp/libsignal-client/dist/net/KeyTransparency.js';
 import { MultiRecipientMessageResponse } from '@signalapp/libsignal-client/dist/net.js';
 import type {
+  AccountIdentity,
+  Badge,
   BadgeVisibility,
   ChallengeAnswer,
   ChatRequest,
   DeviceCapability,
   GetStickerUploadFormsResponse,
   LinkedDevice,
+  PaymentMethod,
   PreKeyCounts,
   PublicEcPreKey,
   PublicKemPreKey,
   PublicSignedEcPreKey,
+  PurchaseProductConfiguration,
   ReportMessageRequest,
   RequestOptions,
   S3UploadForm,
@@ -49,6 +57,7 @@ import type {
   SendSealedMessageRequest,
   SendSyncMessageRequest,
   MultiRecipientMessageRequest,
+  TaggedBadges,
   UploadForm,
 } from '@signalapp/libsignal-client/dist/net.js';
 import {
@@ -66,6 +75,9 @@ import type {
   ServerPublicParams,
 } from '@signalapp/libsignal-client/zkgroup.js';
 
+import { sha256 } from '@noble/hashes/sha2.js';
+import type { BigUint64, DurationDays, DurationSecs, UnitBytes } from '@signalapp/types';
+
 import type { ChatResponse, ChatSocket, WebConnectionInfo } from './chat.ts';
 import { DEFAULT_CHAT_REQUEST_TIMEOUT_MILLIS } from './chat.ts';
 import {
@@ -80,6 +92,7 @@ import {
 } from './errors.ts';
 import { getProfileKeyRequest } from './profile-key-requests.ts';
 import { createLogger } from '../../ts/logging/log.std.ts';
+import { ZERO_DECIMAL_CURRENCIES } from '../../ts/util/currency.dom.ts';
 
 const log = createLogger('chat-api');
 
@@ -237,9 +250,11 @@ const REST_CAPABILITY_NAMES: Record<DeviceCapability, string> = {
   transfer: 'transfer',
   attachmentBackfill: 'attachmentBackfill',
   sparsePostQuantumRatchet: 'spqr',
-  profilesV2: 'profilesV2',
   usernameChangeSyncMessage: 'usernameChangeSyncMessage',
   optionalPhoneNumber: 'optionalPhoneNumber',
+  replyPrivately: 'replyPrivately',
+  contactDelete: 'contactDelete',
+  adminRemoveAndDelete: 'adminRemoveAndDelete',
 };
 
 type S3UploadFormJson = Partial<Record<keyof S3UploadForm | 'id', unknown>>;
@@ -311,6 +326,125 @@ function preKeyBundles(json: PreKeysJson, operation: string): { identityKey: Pub
   });
   return { identityKey, preKeyBundles: bundles };
 }
+
+/** GET /v2/keys/{service ID}/{device} */
+async function fetchPreKeys(
+  send: Send,
+  operation: string,
+  { target, device }: { target: ServiceId; device: 'all' | { deviceId: number } },
+  headers: Headers,
+  options?: RequestOptions
+): Promise<{ identityKey: PublicKey; preKeyBundles: Array<PreKeyBundle> }> {
+  const deviceSpecifier = device === 'all' ? '*' : String(device.deviceId);
+  const response = await send(
+    operation,
+    { verb: 'GET', path: `/v2/keys/${target.getServiceIdString()}/${deviceSpecifier}`, headers },
+    options
+  );
+  if (!isSuccess(response.status)) {
+    if (response.status === 401) {
+      warnIfBody(response, '/v2/keys/*');
+      throw libsignalError('RequestUnauthorized', 'the request was unauthorized', operation);
+    }
+    if (response.status === 404) {
+      warnIfBody(response, '/v2/keys/*');
+      throw libsignalError('ServiceIdNotFound', 'the service ID was not found', operation);
+    }
+    throw requestError(response, operation, false);
+  }
+  return preKeyBundles(parseJson<PreKeysJson>(response, operation), operation);
+}
+
+/** GET /v1/subscription/configuration (the server's SubscriptionController). */
+type SubscriptionConfigurationJson = {
+  currencies: Record<
+    string,
+    {
+      minimum: number;
+      oneTime?: Record<string, Array<number>>;
+      subscription?: Record<string, number>;
+      backupSubscription?: Record<string, number>;
+      supportedPaymentMethods: Array<string>;
+    }
+  >;
+  levels: Record<string, { badge: Badge & { duration?: number | null } }>;
+  backup?: {
+    levels?: Record<string, { storageAllowanceBytes: number; playProductId: string; mediaTtlDays: number }>;
+    freeTierMediaDays?: number;
+  };
+  login?: { level: number; playProductId: string; playOptionId: string; appStoreProductId: string };
+  sepaMaximumEuros?: number;
+};
+
+async function fetchSubscriptionConfiguration(
+  send: Send,
+  operation: string,
+  options?: RequestOptions
+): Promise<SubscriptionConfigurationJson> {
+  const response = await send(operation, { verb: 'GET', path: '/v1/subscription/configuration' }, options);
+  expectSuccess(response, operation);
+  const json = parseJson<SubscriptionConfigurationJson>(response, operation);
+  if (typeof json.currencies !== 'object' || typeof json.levels !== 'object') {
+    throw ioError('response had unexpected data', operation);
+  }
+  return json;
+}
+
+const PAYMENT_METHODS: Partial<Record<string, PaymentMethod>> = {
+  CARD: 'card',
+  SEPA_DEBIT: 'sepaDebit',
+  IDEAL: 'ideal',
+  PAYPAL: 'payPal',
+  GOOGLE_PLAY_BILLING: 'googlePlayBilling',
+  APPLE_APP_STORE: 'appleAppStore',
+};
+
+const levelMap = <In, Out>(levels: Record<string, In> | undefined, map: (value: In) => Out): Map<BigUint64, Out> =>
+  new Map(Object.entries(levels ?? {}).map(([level, value]) => [BigInt(level) as BigUint64, map(value)]));
+
+/** The REST amounts are in the currency's main unit; libsignal's are in its minor unit. */
+function purchaseProductConfiguration(json: SubscriptionConfigurationJson): PurchaseProductConfiguration {
+  return {
+    currencies: new Map(
+      Object.entries(json.currencies).map(([currency, config]) => {
+        const minorUnits = (amount: number) =>
+          ZERO_DECIMAL_CURRENCIES.has(currency.toLowerCase()) ? Math.trunc(amount) : Math.round(amount * 100);
+        return [
+          currency,
+          {
+            minimum: minorUnits(config.minimum),
+            oneTimeDonationAmounts: levelMap(config.oneTime, amounts => amounts.map(minorUnits)),
+            subscriptionAmounts: levelMap(config.subscription, minorUnits),
+            backupSubscriptionAmounts: levelMap(config.backupSubscription, minorUnits),
+            supportedPaymentMethods: config.supportedPaymentMethods.flatMap(method => PAYMENT_METHODS[method] ?? []),
+          },
+        ];
+      })
+    ),
+    badgeLevels: levelMap(json.levels, ({ badge }) => ({
+      badgeId: badge.id,
+      badgeDurationSeconds: (badge.duration ?? null) as DurationSecs | null,
+    })),
+    backup: {
+      levels: levelMap(json.backup?.levels, level => ({
+        storageAllowanceBytes: level.storageAllowanceBytes as UnitBytes,
+        playProductId: level.playProductId,
+        mediaTtlDays: level.mediaTtlDays as DurationDays,
+      })),
+      freeTierMediaDays: (json.backup?.freeTierMediaDays ?? 0) as DurationDays,
+    },
+    sepaMaximumEuros: Math.round((json.sepaMaximumEuros ?? 0) * 100),
+    login: {
+      level: BigInt(json.login?.level ?? 0) as BigUint64,
+      playProductId: json.login?.playProductId ?? '',
+      playOptionId: json.login?.playOptionId ?? '',
+      appStoreProductId: json.login?.appStoreProductId ?? '',
+    },
+  };
+}
+
+/** BatchIdentityCheckRequest's limit. */
+const MAX_IDENTITY_CHECKS = 1000;
 
 /** A signed pre-key as the REST key endpoints take it (ECSignedPreKey, KEMSignedPreKey). */
 function signedKeyJson({
@@ -564,29 +698,76 @@ export class WebUnauthenticatedChatConnection extends BaseChatConnection {
     },
     options?: RequestOptions
   ): Promise<{ identityKey: PublicKey; preKeyBundles: Array<PreKeyBundle> }> {
-    const operation = 'UnauthenticatedChatConnection_get_pre_keys';
-    const deviceSpecifier = device === 'all' ? '*' : String(device.deviceId);
-    const response = await this.send(
-      operation,
-      {
-        verb: 'GET',
-        path: `/v2/keys/${target.getServiceIdString()}/${deviceSpecifier}`,
-        headers: [userBasedAuthHeader(auth)],
-      },
+    return fetchPreKeys(
+      this.send,
+      'UnauthenticatedChatConnection_get_pre_keys',
+      { target, device },
+      [userBasedAuthHeader(auth)],
       options
     );
-    if (!isSuccess(response.status)) {
-      if (response.status === 401) {
-        warnIfBody(response, '/v2/keys/*');
-        throw libsignalError('RequestUnauthorized', 'the request was unauthorized', operation);
+  }
+
+  /**
+   * POST /v1/profile/identity_check/batch answers with the keys that differ.
+   * It leaves out unknown accounts (libsignal's call: 'notFound'), which
+   * therefore look unchanged here, as they did to Desktop before 8.39.
+   */
+  async *checkIdentityKeys({
+    entries,
+  }: {
+    entries: ReadonlyArray<{ target: ServiceId; identityKey: PublicKey }>;
+  }): AsyncGenerator<{ target: ServiceId; newKey: PublicKey | null }> {
+    const operation = 'UnauthenticatedChatConnection_check_identity_keys';
+    for (let start = 0; start < entries.length; start += MAX_IDENTITY_CHECKS) {
+      const chunk = entries.slice(start, start + MAX_IDENTITY_CHECKS);
+      const response = await this.send(operation, {
+        verb: 'POST',
+        path: '/v1/profile/identity_check/batch',
+        headers: [CONTENT_TYPE_JSON],
+        body: jsonBody({
+          elements: chunk.map(({ target, identityKey }) => ({
+            uuid: target.getServiceIdString(),
+            fingerprint: toBase64(sha256(identityKey.serialize()).slice(0, 4)),
+          })),
+        }),
+      });
+      expectSuccess(response, operation);
+      const { elements } = parseJson<{ elements?: Array<{ uuid?: unknown; identityKey?: unknown }> }>(response, operation);
+      if (!Array.isArray(elements)) throw ioError('response had unexpected data', operation);
+      const newKeys = new Map<unknown, PublicKey>();
+      for (const { uuid, identityKey } of elements) {
+        const bytes = base64Field(identityKey, operation);
+        try {
+          newKeys.set(uuid, PublicKey.deserialize(bytes));
+        } catch {
+          throw ioError('invalid identity key', operation);
+        }
       }
-      if (response.status === 404) {
-        warnIfBody(response, '/v2/keys/*');
-        throw libsignalError('ServiceIdNotFound', 'the service ID was not found', operation);
+      for (const { target } of chunk) {
+        yield { target, newKey: newKeys.get(target.getServiceIdString()) ?? null };
       }
-      throw requestError(response, operation, false);
     }
-    return preKeyBundles(parseJson<PreKeysJson>(response, operation), operation);
+  }
+
+  async getPurchaseProductConfiguration(
+    _request: Record<string, never>,
+    options?: RequestOptions
+  ): Promise<PurchaseProductConfiguration> {
+    const operation = 'UnauthenticatedChatConnection_get_purchase_product_configuration';
+    const json = await fetchSubscriptionConfiguration(this.send, operation, options);
+    try {
+      return purchaseProductConfiguration(json);
+    } catch {
+      throw ioError('response had unexpected data', operation);
+    }
+  }
+
+  // Version 2 profiles: see the top of this file.
+  getProfile(): Promise<never> {
+    return Promise.reject(notAvailable('version 2 profiles', 'UnauthenticatedChatConnection_get_profile'));
+  }
+  getCapabilities(): Promise<never> {
+    return Promise.reject(notAvailable('version 2 profiles', 'UnauthenticatedChatConnection_get_capabilities'));
   }
 
   async getProfileKeyCredential(
@@ -885,6 +1066,64 @@ export class WebAuthenticatedChatConnection extends BaseChatConnection {
 
   // The REST equivalents of libsignal's gRPC-only authenticated calls (see
   // the top of this file), with the errors its gRPC implementations report.
+
+  async getAccountIdentity(_request: Record<string, never>, options?: RequestOptions): Promise<AccountIdentity> {
+    const operation = 'AuthenticatedChatConnection_get_account_identity';
+    const response = await this.send(operation, { verb: 'GET', path: '/v1/accounts/whoami' }, options);
+    expectSuccess(response, operation);
+    const { uuid, pni, number, usernameHash, usernameLinkHandle } = parseJson<Record<string, unknown>>(response, operation);
+    const optionalString = (value: unknown): string | null => {
+      if (value == null) return null;
+      if (typeof value !== 'string') throw ioError('response had unexpected data', operation);
+      return value;
+    };
+    const pniString = optionalString(pni);
+    const hash = optionalString(usernameHash);
+    try {
+      return {
+        aci: Aci.parseFromServiceIdString(String(uuid)),
+        // The server's JSON has the PNI's UUID without a prefix.
+        pni: pniString != null ? Pni.parseFromServiceIdString(`PNI:${pniString.replace(/^PNI:/, '')}`) : null,
+        e164: optionalString(number),
+        usernameHash: hash != null ? fromBase64(hash) : null,
+        usernameLinkHandle: optionalString(usernameLinkHandle),
+      };
+    } catch (error) {
+      throw error instanceof LibSignalErrorBase && error.is(ErrorCode.IoError) ? error : ioError('could not parse UUID', operation);
+    }
+  }
+
+  getPreKeys(
+    request: { target: ServiceId; device: 'all' | { deviceId: number } },
+    options?: RequestOptions
+  ): Promise<{ identityKey: PublicKey; preKeyBundles: Array<PreKeyBundle> }> {
+    return fetchPreKeys(this.send, 'AuthenticatedChatConnection_get_pre_keys', request, [], options);
+  }
+
+  /**
+   * The badges one can get for a donation, which the REST donation
+   * configuration describes in full. Desktop asks for no others: contacts'
+   * badges come with their (version 1) profiles. The endpoint has no entity
+   * tag, so this always answers with the badges.
+   */
+  async getBadges(_request: { etag: Uint8Array | null }, options?: RequestOptions): Promise<TaggedBadges> {
+    const operation = 'AuthenticatedChatConnection_get_badges';
+    const { levels } = await fetchSubscriptionConfiguration(this.send, operation, options);
+    return {
+      badges: new Map(Object.values(levels).map(({ badge }) => [badge.id, badge])),
+      etag: new Uint8Array(0),
+    };
+  }
+
+  // Version 2 profiles and password rotation: see the top of this file.
+  #unavailable = (feature: string, operation: string) => () =>
+    Promise.reject(notAvailable(feature, `AuthenticatedChatConnection_${operation}`));
+  getProfile = this.#unavailable('version 2 profiles', 'get_profile');
+  setProfile = this.#unavailable('version 2 profiles', 'set_profile');
+  getAvatarUploadFormLegacy = this.#unavailable('version 2 profiles', 'get_avatar_upload_form_legacy');
+  getAccountEntitlements = this.#unavailable('version 2 profiles', 'get_entitlements');
+  getAccountCapabilities = this.#unavailable('version 2 profiles', 'get_capabilities');
+  changeDevicePassword = this.#unavailable('password rotation', 'change_device_password');
 
   async getPreKeyCount(options?: RequestOptions): Promise<PreKeyCounts> {
     const operation = 'AuthenticatedChatConnection_get_pre_key_count';

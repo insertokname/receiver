@@ -14,7 +14,7 @@ import { createLogger } from '../logging/log.std.ts';
 import * as durations from '../util/durations/index.std.ts';
 import { exponentialBackoffMaxAttempts } from '../util/exponentialBackoff.std.ts';
 import { InMemoryQueues } from './helpers/InMemoryQueues.std.ts';
-import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.preload.ts';
+import { jobQueueDatabaseStore } from './JobQueueDatabaseStore.dom.ts';
 import { JOB_STATUS, JobQueue } from './JobQueue.std.ts';
 
 import { sendNormalMessage } from './helpers/sendNormalMessage.preload.ts';
@@ -161,6 +161,16 @@ const groupUpdateJobDataSchema = z.object({
   type: z.literal(conversationQueueJobEnum.enum.GroupUpdate),
   conversationId: z.string(),
   groupChangeBase64: z.string().optional(),
+  p2pGroupChangeOptions: z
+    .object({
+      deleteData: z
+        .object({
+          memberAcis: z.array(aciSchema).readonly(),
+          terminate: z.boolean().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
   recipients: z.array(z.string()),
   revision: z.number(),
 });

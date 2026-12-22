@@ -6,11 +6,9 @@ import {
   LibSignalErrorBase,
   type Net,
 } from '@signalapp/libsignal-client';
-import URL from 'node:url';
 import type { RequestInit, Response } from 'node-fetch';
 import { Headers } from 'node-fetch';
-import EventListener from 'node:events';
-import { setTimeout as sleep } from 'node:timers/promises';
+import { sleep } from '../util/sleep.std.ts';
 
 import type {
   AuthenticatedChatConnection,
@@ -49,8 +47,12 @@ import { ConnectTimeoutError } from './Errors.std.ts';
 import type { IRequestHandler, WebAPICredentials } from './Types.d.ts';
 import type { ServerAlert } from '../types/ServerAlert.std.ts';
 import { getUserLanguages } from '../util/userLanguages.std.ts';
-import { getValue } from '../RemoteConfig.dom.ts';
+import { getValue } from '../RemoteConfig.std.ts';
 import { parseIntOrThrow } from '../util/parseIntOrThrow.std.ts';
+import {
+  UNAUTHENTICATED_CHANNEL_NAME,
+  AUTHENTICATED_CHANNEL_NAME,
+} from './constants.std.ts';
 
 const log = createLogger('SocketManager');
 
@@ -59,9 +61,6 @@ const FIVE_MINUTES = 5 * durations.MINUTE;
 const JITTER = 5 * durations.SECOND;
 
 const OFFLINE_KEEPALIVE_TIMEOUT_MS = 5 * durations.SECOND;
-export const UNAUTHENTICATED_CHANNEL_NAME = 'unauthenticated';
-
-const AUTHENTICATED_CHANNEL_NAME = 'authenticated';
 
 export const NORMAL_DISCONNECT_CODE = 3000;
 
@@ -79,6 +78,18 @@ export type SocketStatuses = Record<
 
 export type SocketExpirationReason = 'remote' | 'build';
 
+export type AuthSuccessListener = (credentials: WebAPICredentials) => void;
+export type AuthErrorListener = (credentials: WebAPICredentials) => void;
+export type StatusChangeListener = () => void;
+export type OnlineListener = () => void;
+export type OfflineListener = () => void;
+export type FirstEnvelopeListener = (
+  incoming: IncomingWebSocketRequest
+) => void;
+export type ServerAlertsListener = (alerts: Array<ServerAlert>) => void;
+export type RemoteBuildExpirationListener = () => void;
+export type Unsubscribe = () => void;
+
 // This class manages two websocket resources:
 //
 // - Authenticated IChatConnection which uses supplied WebAPICredentials and
@@ -93,7 +104,17 @@ export type SocketExpirationReason = 'remote' | 'build';
 //
 // Incoming requests on unauthenticated resource are not currently supported.
 // IChatConnection is responsible for their immediate termination.
-export class SocketManager extends EventListener {
+export class SocketManager {
+  readonly #authSuccessListeners = new Set<AuthSuccessListener>();
+  readonly #authErrorListeners = new Set<AuthErrorListener>();
+  readonly #statusChangeListeners = new Set<StatusChangeListener>();
+  readonly #onlineListeners = new Set<OnlineListener>();
+  readonly #offlineListeners = new Set<OfflineListener>();
+  readonly #firstEnvelopeListeners = new Set<FirstEnvelopeListener>();
+  readonly #serverAlertsListeners = new Set<ServerAlertsListener>();
+  readonly #remoteBuildExpirationListeners =
+    new Set<RemoteBuildExpirationListener>();
+
   readonly #libsignalNet: Net.Net;
   readonly #backOff = new BackOff(FIBONACCI_TIMEOUTS, {
     jitter: JITTER,
@@ -123,7 +144,6 @@ export class SocketManager extends EventListener {
   #envelopeCount = 0;
 
   constructor(libsignalNet: Net.Net) {
-    super();
     this.#libsignalNet = libsignalNet;
   }
 
@@ -160,7 +180,7 @@ export class SocketManager extends EventListener {
     }
 
     this.#privIsOnline = false;
-    this.emit('offline');
+    this.#emitOffline();
   }
 
   #markOnline() {
@@ -168,7 +188,7 @@ export class SocketManager extends EventListener {
       return;
     }
     this.#privIsOnline = true;
-    this.emit('online');
+    this.#emitOnline();
   }
 
   // Update WebAPICredentials and reconnect authenticated resource if
@@ -230,15 +250,16 @@ export class SocketManager extends EventListener {
       window.SignalContext.getResolvedMessagesLocale()
     );
 
+    const usedCredentials = this.#credentials;
     const process = connectAuthenticated({
       libsignalNet: this.#libsignalNet,
       name: AUTHENTICATED_CHANNEL_NAME,
-      credentials: this.#credentials,
+      credentials: usedCredentials,
       handler: (req: IncomingWebSocketRequest): void => {
         this.#queueOrHandleRequest(req);
       },
       onReceivedAlerts: (alerts: Array<ServerAlert>) => {
-        this.emit('serverAlerts', alerts);
+        this.#emitServerAlerts(alerts);
       },
       onServerTimestamp: timestamp => {
         this.#handleServerTimestamp(timestamp);
@@ -267,7 +288,7 @@ export class SocketManager extends EventListener {
       this.#reconnectController = reconnectController;
 
       try {
-        await sleep(timeout, undefined, { signal: reconnectController.signal });
+        await sleep(timeout, reconnectController.signal);
       } catch {
         log.info('reconnect canceled');
         return;
@@ -317,7 +338,7 @@ export class SocketManager extends EventListener {
         const { code } = error;
 
         if (code === 401 || code === 403) {
-          this.emit('authError');
+          this.#emitAuthError(usedCredentials);
           return;
         }
 
@@ -335,7 +356,7 @@ export class SocketManager extends EventListener {
         error instanceof LibSignalErrorBase &&
         error.code === ErrorCode.DeviceDelinked
       ) {
-        this.emit('authError');
+        this.#emitAuthError(usedCredentials);
         return;
       } else if (
         error instanceof LibSignalErrorBase &&
@@ -346,7 +367,7 @@ export class SocketManager extends EventListener {
         error instanceof LibSignalErrorBase &&
         error.code === ErrorCode.AppExpired
       ) {
-        window.Whisper.events.emit('httpResponse499');
+        this.#emitRemoteBuildExpiration();
         return;
       } else if (
         error instanceof LibSignalErrorBase &&
@@ -367,6 +388,7 @@ export class SocketManager extends EventListener {
     log.info(
       `connected authenticated socket (localPort: ${authenticated.localPort()})`
     );
+    this.#emitAuthSuccess(usedCredentials);
 
     window.logAuthenticatedConnect?.();
     this.#envelopeCount = 0;
@@ -463,8 +485,8 @@ export class SocketManager extends EventListener {
       await this.#startUnauthenticatedExpirationTimer(resource);
     }
 
-    const { path } = URL.parse(url);
-    strictAssert(path, "Fetch can't have empty path");
+    const parsedUrl = new URL(url);
+    const path = `${parsedUrl.pathname}${parsedUrl.search}`;
 
     const { method = 'GET', body, timeout, signal } = init;
 
@@ -628,7 +650,7 @@ export class SocketManager extends EventListener {
     }
 
     this.#authenticatedStatus.status = newStatus.status;
-    this.emit('statusChange');
+    this.#emitStatusChange();
 
     if (newStatus.status === SocketStatus.OPEN) {
       this.#authenticatedStatus.lastConnectionTimestamp = Date.now();
@@ -844,7 +866,7 @@ export class SocketManager extends EventListener {
     if (req.requestType === ServerRequestType.ApiMessage) {
       this.#envelopeCount += 1;
       if (this.#envelopeCount === 1) {
-        this.emit('firstEnvelope', req);
+        this.#emitFirstEnvelope(req);
       }
     }
     if (this.#requestHandlers.size === 0) {
@@ -975,44 +997,111 @@ export class SocketManager extends EventListener {
     }, SKEW_RECHECK_INTERVAL);
   }
 
-  // EventEmitter types
+  // Listeners
 
-  public override on(type: 'authError', callback: () => void): this;
-  public override on(type: 'statusChange', callback: () => void): this;
-  public override on(type: 'online', callback: () => void): this;
-  public override on(type: 'offline', callback: () => void): this;
-  public override on(
-    type: 'firstEnvelope',
-    callback: (incoming: IncomingWebSocketRequest) => void
-  ): this;
-  public override on(
-    type: 'serverAlerts',
-    callback: (alerts: Array<ServerAlert>) => void
-  ): this;
-
-  public override on(
-    type: string | symbol,
-    // oxlint-disable-next-line typescript/no-explicit-any
-    listener: (...args: Array<any>) => void
-  ): this {
-    return super.on(type, listener);
+  public onAuthSuccess(listener: AuthSuccessListener): Unsubscribe {
+    this.#authSuccessListeners.add(listener);
+    return () => {
+      this.#authSuccessListeners.delete(listener);
+    };
   }
 
-  public override emit(type: 'authError'): boolean;
-  public override emit(type: 'statusChange'): boolean;
-  public override emit(type: 'online'): boolean;
-  public override emit(type: 'offline'): boolean;
-  public override emit(
-    type: 'firstEnvelope',
-    incoming: IncomingWebSocketRequest
-  ): boolean;
-  public override emit(
-    type: 'serverAlerts',
-    alerts: Array<ServerAlert>
-  ): boolean;
+  public onAuthError(listener: AuthErrorListener): Unsubscribe {
+    this.#authErrorListeners.add(listener);
+    return () => {
+      this.#authErrorListeners.delete(listener);
+    };
+  }
 
-  // oxlint-disable-next-line typescript/no-explicit-any
-  public override emit(type: string | symbol, ...args: Array<any>): boolean {
-    return super.emit(type, ...args);
+  public onStatusChange(listener: StatusChangeListener): Unsubscribe {
+    this.#statusChangeListeners.add(listener);
+    return () => {
+      this.#statusChangeListeners.delete(listener);
+    };
+  }
+
+  public onOnline(listener: OnlineListener): Unsubscribe {
+    this.#onlineListeners.add(listener);
+    return () => {
+      this.#onlineListeners.delete(listener);
+    };
+  }
+
+  public onOffline(listener: OfflineListener): Unsubscribe {
+    this.#offlineListeners.add(listener);
+    return () => {
+      this.#offlineListeners.delete(listener);
+    };
+  }
+
+  public onFirstEnvelope(listener: FirstEnvelopeListener): Unsubscribe {
+    this.#firstEnvelopeListeners.add(listener);
+    return () => {
+      this.#firstEnvelopeListeners.delete(listener);
+    };
+  }
+
+  public onServerAlerts(listener: ServerAlertsListener): Unsubscribe {
+    this.#serverAlertsListeners.add(listener);
+    return () => {
+      this.#serverAlertsListeners.delete(listener);
+    };
+  }
+
+  public onRemoteBuildExpiration(
+    listener: RemoteBuildExpirationListener
+  ): Unsubscribe {
+    this.#remoteBuildExpirationListeners.add(listener);
+    return () => {
+      this.#remoteBuildExpirationListeners.delete(listener);
+    };
+  }
+
+  #emitAuthSuccess(credentials: WebAPICredentials): void {
+    for (const listener of this.#authSuccessListeners) {
+      listener(credentials);
+    }
+  }
+
+  #emitAuthError(credentials: WebAPICredentials): void {
+    for (const listener of this.#authErrorListeners) {
+      listener(credentials);
+    }
+  }
+
+  #emitStatusChange(): void {
+    for (const listener of this.#statusChangeListeners) {
+      listener();
+    }
+  }
+
+  #emitOnline(): void {
+    for (const listener of this.#onlineListeners) {
+      listener();
+    }
+  }
+
+  #emitOffline(): void {
+    for (const listener of this.#offlineListeners) {
+      listener();
+    }
+  }
+
+  #emitFirstEnvelope(incoming: IncomingWebSocketRequest): void {
+    for (const listener of this.#firstEnvelopeListeners) {
+      listener(incoming);
+    }
+  }
+
+  #emitServerAlerts(alerts: Array<ServerAlert>): void {
+    for (const listener of this.#serverAlertsListeners) {
+      listener(alerts);
+    }
+  }
+
+  #emitRemoteBuildExpiration(): void {
+    for (const listener of this.#remoteBuildExpirationListeners) {
+      listener();
+    }
   }
 }

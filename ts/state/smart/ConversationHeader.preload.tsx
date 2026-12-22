@@ -16,11 +16,14 @@ import { CallMode } from '../../types/CallDisposition.std.ts';
 import { PanelType } from '../../types/Panels.std.ts';
 import { StoryViewModeType } from '../../types/Stories.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import { getAddedByForGroup } from '../../util/getAddedByForGroup.preload.ts';
-import { getGroupMemberships } from '../../util/getGroupMemberships.dom.ts';
+import { getAddedByForGroup } from '../../util/getAddedByForGroup.dom.ts';
+import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { isConversationSMSOnly } from '../../util/isConversationSMSOnly.std.ts';
 import { isGroupOrAdhocCallState } from '../../util/isGroupOrAdhocCall.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import {
+  isSignalConversation,
+  isReservedConversation,
+} from '../../util/isReservedConversation.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { getConversationCallMode } from '../../util/getConversationCallMode.std.ts';
 import { useCallingActions } from '../ducks/calling.preload.ts';
@@ -29,7 +32,7 @@ import type { ConversationType } from '../ducks/conversations.preload.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useSearchActions } from '../ducks/search.preload.ts';
 import { useStoriesActions } from '../ducks/stories.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getActiveCallState,
   getCallSelector,
@@ -301,6 +304,7 @@ export const SmartConversationHeader = memo(function SmartConversationHeader({
       i18n={i18n}
       isMissingMandatoryProfileSharing={isMissingMandatoryProfileSharing}
       isSelectMode={isSelectMode}
+      isReservedConversation={isReservedConversation(conversation)}
       isSignalConversation={isSignalConversation(conversation)}
       isSmsOnlyOrUnregistered={
         isDirectConversation(conversation) &&

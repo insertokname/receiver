@@ -3,7 +3,6 @@
 
 import { assert } from 'chai';
 import * as sinon from 'sinon';
-import { EventEmitter } from 'node:events';
 import { v4 as uuid } from 'uuid';
 
 import { ReleaseNoteAndMegaphoneFetcher } from '../../services/releaseNoteAndMegaphoneFetcher.preload.ts';
@@ -11,8 +10,8 @@ import * as durations from '../../util/durations/index.std.ts';
 import { saveNewMessageBatcher } from '../../util/messageBatcher.preload.ts';
 import type { CIType } from '../../CI.preload.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { RemoteMegaphoneId } from '../../types/Megaphone.std.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
 
@@ -152,7 +151,6 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
       now = 1621500000000,
     } = options;
 
-    const events = new EventEmitter();
     const fakeNoteUuid = uuid();
     fakeMegaphoneUuid = uuid();
 
@@ -246,10 +244,6 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
     sandbox.stub(window.SignalContext, 'getI18nLocale').returns('en-US');
     sandbox.stub(window, 'getVersion').returns(currentVersion);
 
-    // Mock Whisper events
-    const fakeWhisperEvents = new EventEmitter();
-    sandbox.stub(window.Whisper, 'events').value(fakeWhisperEvents);
-
     // Mock saveNewMessageBatcher
     sandbox.stub(saveNewMessageBatcher, 'add').resolves();
 
@@ -260,11 +254,7 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
 
     // Helper to run fetcher and wait for completion
     const runFetcherAndWaitForCompletion = async () => {
-      await ReleaseNoteAndMegaphoneFetcher.init(
-        serverStubs,
-        events,
-        isNewVersion
-      );
+      await ReleaseNoteAndMegaphoneFetcher.init(serverStubs, isNewVersion);
 
       // Wait for SignalCI.handleEvent to be called
       const signalCI = window.SignalCI as unknown as {
@@ -315,7 +305,6 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
     return {
       // Core objects
       sandbox,
-      events,
       fakeConversation,
       serverStubs,
 
@@ -356,7 +345,7 @@ describe('ReleaseNoteAndMegaphoneFetcher', () => {
     window.SignalCI = originalSignalCI!;
 
     // Reset storage state
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
 
     // Reset conversation controller for next test
     window.ConversationController.reset();

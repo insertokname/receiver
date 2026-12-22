@@ -1,7 +1,8 @@
 // Copyright 2017 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ipcMain as ipc } from 'electron';
+import { join } from 'node:path';
+import { app, ipcMain as ipc } from 'electron';
 import type { IpcMainInvokeEvent } from 'electron';
 
 import {
@@ -10,8 +11,10 @@ import {
 } from '@indutny/simple-windows-notifications';
 
 import { createLogger } from '../ts/logging/log.std.ts';
+import { isPathInside } from '../ts/util/isPathInside.node.ts';
+import { getTempPath } from './attachments.node.ts';
 import { AUMID } from './startup_config.main.ts';
-import type { WindowsNotificationData } from '../ts/services/notifications.preload.ts';
+import type { WindowsNotificationData } from '../ts/services/notifications.dom.ts';
 import OS from '../ts/util/os/osMain.node.ts';
 import { renderWindowsToast } from './renderWindowsToast.std.tsx';
 
@@ -34,7 +37,16 @@ if (OS.isWindows()) {
         // First, clear all previous notifications - we want just one
         // notification at a time
         notifier.remove(NOTIFICATION_ID);
-        notifier.show(renderWindowsToast(data), NOTIFICATION_ID);
+        let avatarPath: string | undefined;
+        if (data.avatarPath != null) {
+          const tempDir = getTempPath(app.getPath('userData'));
+          const absolute = join(tempDir, data.avatarPath);
+          avatarPath = isPathInside(absolute, tempDir) ? absolute : undefined;
+        }
+        notifier.show(
+          renderWindowsToast({ ...data, avatarPath }),
+          NOTIFICATION_ID
+        );
       } catch (error) {
         log.error(
           `Windows Notifications: Failed to show notification: ${error.stack}`

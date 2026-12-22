@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Ní mór duit cead rochtana ar do cheamara a thabhairt do Dheasc Signal chun físghlaonna a chur."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Ceadaigh do Signal Desktop do cheamara a rochtain."
+  },
   "icu:allowAccess": {
     "messageformat": "Ceadaigh Rochtain"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Chaith {sender} vóta sa suirbhé \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Nasc tú gléas nua"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Féach ar an ngléas"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Gléas dínasctha"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Theip ar an seoladh"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Tá deireadh curtha leis an ngrúpa seo"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Ní tú i do bhall den ghrúpa seo a thuilleadh"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Féach ar an Uimhir Shábháilteachta"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Nuair a fhaigheann tú greamán ó dhuine, taispeánfar an beart greamán anseo."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Bearta greamán folaithe"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Taispeáin bearta greamán folaithe"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Folaigh bearta greamán folaithe"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Suiteáil"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Bainfear an beart greamán leis sin. Ní bheidh tú in ann é a chur leis arís gan nasc nó teachtaireacht ghreamáin."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Folófar an beart greamán ó do bhearta atá ar fáil leis sin."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Folaigh"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Folaigh"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Dífholaigh"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Tarraing chun an beart greamán a chur in ord nua"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Cuir Greamán leis"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Freagair"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Seol"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Cuir ar ceal"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Greamán"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cuir ar ceal"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Bacóir"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Formáidiú téacs"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Scrollaigh go barr an liosta"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Uile"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Freagairtí"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Leideanna sábháilteachta"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Ísligh Lámh"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Socruithe"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Socruithe Glao"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Cuir an glao i mód lánscáileáin"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Glao le {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Uasmhéadaigh an réamhamharc"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Níl aon ghléasanna ar fáil"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "An réamhshocrú"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Réamhshocrú: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "Bhain {adminName} {memberName} den ghrúpa."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "Bhain {adminName} {memberName} agus scrios teachtaireachtaí an ghrúpa ar an ngléas aige/aici."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "D'fhág {memberName} an grúpa."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Bhain tú {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Bhain tú {memberName} agus scrios tú teachtaireachtaí an ghrúpa ar a ngléas."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Bhain ball {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "Bhain {adminName} thú."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Bhain {adminName} thú agus scrios teachtaireachtaí an ghrúpa ó do ghléas."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "D'fhág tú an grúpa."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Chuir tusa deireadh leis an ngrúpa"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Chuir tú deireadh leis an ngrúpa agus scrios tú teachtaireachtaí an ghrúpa."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Chuir {memberName} deireadh leis an ngrúpa"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Chuir {memberName} deireadh leis an ngrúpa agus scrios teachtaireachtaí an ghrúpa."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Tá deireadh curtha leis an ngrúpa seo"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Tuilleadh Faisnéise"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Uasghrádaigh"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Céard iad Baiclí Nua?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Uasghrádú go Grúpa Nua"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "New Groups have features like @mentions and group admins, and will support more features in the future."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "All message history and media has been kept from before the upgrade."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "All message history and media will be kept from before the upgrade."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "You will need to accept an invite to join this group again, and will not receive group messages until you accept."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {Beidh ar {count,number} bhall glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh sé/sí grúptheachtaireachtaí go nglacfar leis.} two {Beidh ar {count,number} bhall glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.} few {Beidh ar {count,number} bhall glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.} many {Beidh ar {count,number} mball glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.} other {Beidh ar {count,number} ball glacadh leis an gcuireadh chuig an ngrúpa seo arís, agus ní bhfaighidh siad grúptheachtaireachtaí go nglacfar leis.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Níl na baill seo in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Níl an ball seo in ann páirt a ghlacadh i nGrúpaí Nua, agus bainfear den ghrúpa é:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {Níl {count,number} bhall in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa é/í.} two {Níl {count,number} bhall in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.} few {Níl {count,number} bhall in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.} many {Níl {count,number} mball in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.} other {Níl {count,number} ball in ann dul isteach i nGrúpaí Nua, agus bainfear den ghrúpa iad.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Ní raibh na baill seo in ann dul isteach i nGrúpaí Nua, agus baineadh den ghrúpa iad:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sioncronú curtha ar sos"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Sioncronú curtha ar sos le linn glao"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} as {totalSize} aischurtha"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Cliceáil \"{resumeButtonText}\" le leanúint leis an sioncronú"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Atosófar sioncronú tar éis do ghlao"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Atosaigh"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Ní féidir leat teachtaireachtaí a sheoladh toisc go bhfuil deireadh curtha leis an ngrúpa."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Ní féidir leat teachtaireachtaí a sheoladh toisc nach bhfuil tú i do bhall den ghrúpa seo a thuilleadh."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Amharc aonuaire"
@@ -5259,10 +5295,28 @@
     "messageformat": "Cuir deireadh le \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Ní bheidh na baill in ann teachtaireachtaí a sheoladh ná glaonna a thosú sa ghrúpa a thuilleadh. Cuirfear in iúl dóibh gur chuir tú deireadh leis an ngrúpa, agus beidh rochtain acu fós ar stair na dteachtaireachtaí."
+    "messageformat": "Ní bheidh na baill in ann teachtaireachtaí a sheoladh ná glaonna a thosú sa ghrúpa a thuilleadh. Cuirfear ar an eolas iad gur chuir tú deireadh leis an ngrúpa."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Cuir deireadh leis an ngrúpa"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Cuir deireadh le grúpa agus scrios teachtaireachtaí"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Cuir deireadh le “{groupName}” agus scrios teachtaireachtaí an ghrúpa i gcas gach duine?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Scriosfar teachtaireachtaí, logaí glaonna, scéalta agus liosta na mball den ghrúpa i gcás gach ball leis sin. Fanfaidh ainm an ghrúpa agus ainm an duine a chuir deireadh leis an ngrúpa."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Ní féidir teachtaireachtaí a scriosadh i gcás roinnt ball"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Níl Scrios teachtaireachtaí ar fáil i gcás baill áirithe den ghrúpa. Scrios teachtaireachtaí i gcás na ndaoine eile?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Scrios teachtaireachtaí ar aon nós"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Cuirfear deireadh leis an ngrúpa go buan leis seo. An bhfuil tú cinnte gur mian leat leanúint leis?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Athraíodh an t-ainm próifíle ó {oldName} go {newName} le déanaí"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Bain den ghrúpa"
+    "messageformat": "Bain de"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Bain agus scrios teachtaireachtaí"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Níl Scrios teachtaireachtaí ar fáil i gcás an úsáideora sin."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Bain \"{name}\" den ghrúpa?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Bain \"{name}\" den ghrúpa? Ní bheidh an duine sin in ann dul isteach arís tríd an nasc grúpa."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Bain “{name}” den ghrúpa?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Bain \"{name}\" agus scrios teachtaireachtaí an ghrúpa óna ngléas?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Cuirfear an duine ar an eolas gur bhain tú ón ghrúpa é/í."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Cuirfear an duine ar an eolas gur bhain tú ón ghrúpa é/í. Ní bheidh an duine sin in ann dul isteach arís tríd an nasc grúpa."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Scriosfar gach teachtaireacht, loga glaonna, scéal agus liosta ball ó \"{groupName}\" ar a ngléas. Fanfaidh ainm an ghrúpa agus ainm an duine a bhain é/í."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verify to Continue Messaging"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Cuir ainm an ghléis in eagar"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Níorbh fhéidir ainm an ghléis a athrú"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Ní féidir ainm an ghléis a athrú. Seiceáil do nasc agus triail arís."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Dínasc \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Dínasc"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Níorbh fhéidir an gléas a dhínascadh"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Ní féidir an gléas a dhínascadh. Seiceáil do nasc agus triail arís."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Scan an cód QR"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Atosaigh"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Córas"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Feidhmiú"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Cuir tú féin in iúl i ngach teachtaireacht."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Nasc do chuntas"
+    "messageformat": "Nasc do chuntas",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Tuilleadh roghanna"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "No longer available"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Roghchlár comhthéacs"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Ainm úsáideora"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Seoladh"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Grúpa anaithnid"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Níor aimsíodh an bhunteachtaireacht ná an grúpa"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Freagair go príobháideach"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Tá leagan de Signal ag an duine seo nach bhfuil tacaíocht do fhreagraí díreacha ar fáil ann"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Freagair go díreach"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Cad Atá Nua"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Mionathruithe, paistí fabhtanna agus feabhsuithe ar fheidhmíocht. Go raibh maith agat as Signal a úsáid!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Tacaíocht maidir le comhroinnt teagmhálaithe."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Láimhseáil agus feidhmíocht fheabhsaithe do ghléasanna fuaime ceangailte."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

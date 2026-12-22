@@ -9,13 +9,13 @@ import type {
   ConversationAttributesType,
   MessageAttributesType,
 } from '../model-types.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { deletePackReference } from '../types/Stickers.preload.ts';
 import { isStory } from '../messages/helpers.std.ts';
 import { isDirectConversation } from './whatTypeOfConversation.dom.ts';
@@ -25,7 +25,7 @@ import {
   GroupCallStatus,
   AdhocCallStatus,
 } from '../types/CallDisposition.std.ts';
-import { getMessageIdForLogging } from './idForLogging.preload.ts';
+import { getMessageIdForLogging } from './idForLogging.dom.ts';
 import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { MINUTE } from './durations/index.std.ts';
 import { drop } from './drop.std.ts';
@@ -41,7 +41,7 @@ import {
 } from './migrations.preload.ts';
 import { update as updateExpiringMessagesService } from '../services/expiringMessagesDeletion.preload.ts';
 import { tapToViewMessagesDeletionService } from '../services/tapToViewMessagesDeletionService.preload.ts';
-import { throttledUpdateBackupMediaDownloadProgress } from './updateBackupMediaDownloadProgress.preload.ts';
+import { throttledUpdateBackupMediaDownloadProgress } from './updateBackupMediaDownloadProgress.dom.ts';
 import {
   getMessageAttrsToPreserveAfterErase,
   type EraseMessageReasonType,
@@ -457,3 +457,71 @@ export const GROUP_CLEANUP_FIELDS: Partial<ConversationAttributesType> = {
 
   remoteAvatarUrl: undefined,
 };
+
+export const GROUP_SUPER_REMOVE_CLEANUP_FIELDS: Partial<ConversationAttributesType> =
+  {
+    draftChanged: undefined,
+    draftAttachments: undefined,
+    draftBodyRanges: undefined,
+    draftIsViewOnce: undefined,
+    draftTimestamp: undefined,
+
+    markedUnread: undefined,
+    messageCount: undefined,
+    messageCountBeforeMessageRequests: undefined,
+
+    quotedMessageId: undefined,
+
+    sentMessageCount: undefined,
+
+    unreadMentionsCount: undefined,
+
+    draft: undefined,
+    draftEditMessage: undefined,
+
+    addedBy: undefined,
+
+    color: undefined,
+    colorFromPrimary: undefined,
+    bubbleColorPreset: undefined,
+    customChatColorId: undefined,
+
+    wallpaperPhotoPointerBase64: undefined,
+    wallpaperPreset: undefined,
+    dimWallpaperInDarkMode: undefined,
+    autoBubbleColor: undefined,
+
+    hideStory: undefined,
+
+    pendingUniversalTimer: undefined,
+    pendingRemovedContactNotification: undefined,
+
+    storySendMode: undefined,
+    groupVerifiedNameHash: undefined,
+
+    members: undefined,
+
+    senderKeyInfo: undefined,
+
+    accessControl: undefined,
+    announcementsOnly: undefined,
+    avatar: undefined,
+    avatars: undefined,
+    description: undefined,
+    expireTimer: undefined,
+    expireTimerVersion: 1,
+    membersV2: undefined,
+    pendingMembersV2: undefined,
+    pendingAdminApprovalV2: undefined,
+    bannedMembersV2: undefined,
+    groupInviteLinkPassword: undefined,
+    previousGroupV1Id: undefined,
+    previousGroupV1Members: undefined,
+    acknowledgedGroupNameCollisions: undefined,
+
+    temporaryMemberCount: undefined,
+
+    unblurredAvatarPath: undefined,
+
+    remoteAvatarUrl: undefined,
+  };

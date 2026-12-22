@@ -21,7 +21,7 @@ export type StorageInfo = Readonly<{
 }>;
 
 export type WorkerRequest = Readonly<
-  | { type: 'init'; configDir: string; appVersion: string }
+  | { type: 'init'; configDir: string; appVersion: string; cdn0Url: string }
   | { type: 'close' }
   | { type: 'removeDB' }
   | { type: 'eraseKey' }

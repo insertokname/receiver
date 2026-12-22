@@ -12,8 +12,8 @@ import type {
   StoryViewType,
 } from '../types/Stories.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
-import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
+import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import type {
   AddStoryData,
   ViewUserStoriesActionCreatorType,
@@ -25,8 +25,8 @@ import { NavSidebar } from './NavSidebar.dom.tsx';
 import { StoriesAddStoryButton } from './StoriesAddStoryButton.dom.tsx';
 import { I18n } from './I18n.dom.tsx';
 import type { WidthBreakpoint } from './_util.std.ts';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 export type PropsType = {
   addStoryData: AddStoryData;

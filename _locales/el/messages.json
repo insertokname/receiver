@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Για βιντεοκλήσεις, θα πρέπει να δώσεις στο Signal Desktop πρόσβαση στην κάμερα."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Να επιτρέπεται στο Signal Desktop η πρόσβαση στην κάμερά σου."
+  },
   "icu:allowAccess": {
     "messageformat": "Να δοθεί πρόσβαση"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Ο χρήστης {sender} ψήφισε στη δημοσκόπηση \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Έχεις συνδέσει μια νέα συσκευή"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Προβολή συσκευής"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Η συσκευή αποσυνδέθηκε"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Αποτυχία αποστολής"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Αυτή η ομάδα έχει καταργηθεί"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Δεν είσαι πλέον μέλος αυτής της ομάδας"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Εμφάνιση αριθμού ασφαλείας"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Όταν λάβεις ένα αυτοκόλλητο από κάποιον, το πακέτο αυτοκόλλητων θα εμφανιστεί εδώ."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Κρυμμένα πακέτα αυτοκόλλητων"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Εμφάνιση κρυμμένων πακέτων αυτοκόλλητων"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Απόκρυψη κρυμμένων πακέτων αυτοκόλλητων"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Εγκατάσταση"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Αυτό θα καταργήσει το πακέτο αυτοκόλλητων. Δεν μπορείς να τα προσθέσεις ξανά χωρίς σύνδεσμο ή μήνυμα με αυτοκόλλητο."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Αυτό θα καταργήσει το πακέτο αυτοκόλλητων από τα διαθέσιμα πακέτα σου."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Απόκρυψη"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Απόκρυψη"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Κατάργηση απόκρυψης"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Σύρε για αναδιάταξη του πακέτου αυτοκόλλητων"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Προσθήκη αυτοκολλήτου"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Απάντηση"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Αποστολή"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Ακύρωση"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Αυτοκόλλητο"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Ακύρωση"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Θόλωμα"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Μορφοποίηση κειμένου"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Μετακίνηση στη κορυφή της λίστας"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Όλα"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Αντιδράσεις"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Συμβουλές ασφαλείας"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Κατέβασε το χέρι σου"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Ρυθμίσεις"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Ρυθμίσεις κλήσεων"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Κλήση σε πλήρη οθόνη"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Κλήση με {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Μεγιστοποίηση προεπισκόπησης"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Δεν υπάρχουν διαθέσιμες συσκευές"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Προκαθορισμένη"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Προεπιλογή: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "Ο/Η {adminName} αφαίρεσε τον/την {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "Ο/Η {adminName} αφαίρεσε τον/την {memberName} και διέγραψε τα μηνύματα της ομαδικής συνομιλίας στη συσκευή τους."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Ο/Η {memberName} αποχώρησε απ' την ομάδα."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Αφαίρεσες τον/την {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Αφαίρεσες τον/την {memberName} και διέγραψες τα μηνύματα της ομαδικής συνομιλίας στη συσκευή τους."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Ένα μέλος αφαίρεσε τον/την {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "Ο/Η {adminName} σε αφαίρεσε."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Ο χρήστης {adminName} σε αφαίρεσε και διέγραψε τα μηνύματα της ομάδας στη συσκευή σου."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Έφυγες απ' την ομάδα."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Διέγραψες την ομάδα"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Έκλεισες την ομάδα και διέγραψες τα μηνύματα της ομάδας."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Ο χρήστης {memberName} διέγραψε την ομάδα"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Ο χρήστης {memberName} έκλεισε την ομάδα και διέγραψε τα μηνύματα της ομαδικής συνομιλίας."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Αυτή η ομάδα έχει καταργηθεί"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Μάθε περισσότερα"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Αναβάθμιση"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Τι είναι οι Ομάδες νέου τύπου;"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Αναβάθμιση σε Ομάδα νέου τύπου"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Οι ομάδες νέου τύπου έχουν δυνατότητες όπως οι @αναφορές και οι διαχειριστές ομάδας, και θα αποκτήσουν παραπάνω δυνατότητες στο μέλλον."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Όλο το ιστορικό της συζήτησης και τα πολυμέσα διατηρήθηκαν ως είχαν πριν την αναβάθμιση."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Όλο το ιστορικό των μηνυμάτων και τα πολυμέσα θα διατηρηθούν ως έχουν πριν την αναβάθμιση."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Θα χρειαστεί να αποδεχτείς πάλι μια πρόσκληση για να μπεις στην ομάδα, και δεν θα λαμβάνεις μηνύματα της ομάδας μέχρι να αποδεχτείς."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} μέλος θα πρέπει να αποδεχτεί την πρόσκληση να ξαναμπεί στην ομάδα, και δεν θα λαμβάνει τα μηνύματα της ομάδας μέχρι να αποδεχτεί.} other {{count,number} μέλη θα πρέπει να αποδεχτούν την πρόσκληση να ξαναμπούν στην ομάδα, και δεν θα λαμβάνουν τα μηνύματα της ομάδας μέχρι να αποδεχτούν.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Αυτά τα μέλη δεν μπορούν να μπουν σε Νέες Ομάδες και θα αφαιρεθούν από την ομάδα:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Αυτό το μέλος δεν μπορεί να μπει σε Νέες Ομάδες και θα αφαιρεθεί από την ομάδα:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} μέλος δεν μπορεί να μπει σε Νέες Ομάδες και θα αφαιρεθεί από την ομάδα.} other {{count,number} μέλη δεν μπορούν να μπουν σε Νέες Ομάδες και θα αφαιρεθούν από την ομάδα.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Αυτά τα μέλη δεν μπορούν να μπουν σε Νέες Ομάδες και αφαιρέθηκαν από την ομάδα:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Ο συγχρονισμός τέθηκε σε παύση"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Ο συγχρονισμός τέθηκε σε παύση κατά την κλήση"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Έγινε επαναφορά {currentSize} από {totalSize}"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Κάνε κλικ στο στοιχείο “{resumeButtonText}” για να συνεχίσεις τον συγχρονισμό"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Ο συγχρονισμός θα συνεχιστεί μετά την κλήση"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Συνέχεια"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Δεν μπορείς να στείλεις μηνύματα, καθώς αυτή η ομάδα έχει καταργηθεί."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Δεν μπορείς να στείλεις μηνύματα γιατί δεν είσαι πια μέλος της ομάδας."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Προβολή μία φορά"
@@ -5259,10 +5295,28 @@
     "messageformat": "Διαγραφή \"{groupName}\";"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Τα μέλη δεν θα μπορούν πλέον να στέλνουν μηνύματα ή να ξεκινάνε κλήσεις στην ομάδα. Θα ενημερωθούν ότι διέγραψες την ομάδα, αλλά θα εξακολουθούν να έχουν πρόσβαση στο ιστορικό μηνυμάτων."
+    "messageformat": "Τα μέλη δεν θα μπορούν πλέον να στέλνουν μηνύματα ή να ξεκινάνε κλήσεις στην ομάδα. Θα ενημερωθούν ότι διέγραψες την ομάδα."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Διαγραφή ομάδας"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Κατάργηση ομάδας και διαγραφή μηνυμάτων"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Κατάργηση \"{groupName}\" και διαγραφή των μηνυμάτων ομαδικής συνομιλίας για όλους;"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Αυτό θα διαγράψει τα μηνύματα της ομάδας, τα αρχεία καταγραφής κλήσεων, τις ιστορίες και την λίστα ομάδας για όλα τα μέλη. Το όνομα ομαδικής συνομιλίας και το όνομα του ατόμου που τη διέγραψε θα παραμείνουν."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Κάποια μέλη δεν μπορούν να διαγράψουν μηνύματα"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Η διαγραφή μηνυμάτων δεν είναι διαθέσιμη για μερικά μέλη της ομάδας. Διαγραφή μηνυμάτων για όλους;"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Διαγραφή μηνυμάτων παρ' όλα αυτά"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Αυτό θα διαγράψει την ομάδα μόνιμα. Θέλεις σίγουρα να συνεχίσεις;"
@@ -5791,13 +5845,34 @@
     "messageformat": "Άλλαξε πρόσφατα το όνομα προφίλ του/της από {oldName} σε {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Αφαίρεση από την ομάδα"
+    "messageformat": "Αφαίρεση"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Αφαίρεση και διαγραφή μηνυμάτων"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Η διαγραφή μηνυμάτων δεν είναι διαθέσιμη για αυτόν τον χρήστη."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Αφαίρεση του/της \"{name}\" από την ομάδα;"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Αφαίρεση του/της \"{name}\" από την ομάδα; Δεν θα μπορεί να ξαναμπει στην ομάδα μέσω του συνδέσμου ομάδας."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Αφαίρεση του/της \"{name}\" από την ομάδα;"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Αφαίρεση \"{name}\" και διαγραφή των μηνυμάτων ομαδικής συνομιλίας από τη συσκευή τους;"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Θα ενημερωθεί ότι αφαιρέθηκε από εσένα από την ομάδα."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Θα ενημερωθεί ότι αφαιρέθηκε από εσένα από την ομάδα. Δεν θα μπορεί να ξαναζητήσει να μπει στην ομάδα μέσω του συνδέσμου ομάδας."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Αυτό θα διαγράψει όλα τα μηνύματα, τα αρχεία καταγραφής κλήσεων, τις ιστορίες και την λίστα ομάδας της ομάδας \"{groupName}\" στη συσκευή τους. Το όνομα ομαδικής συνομιλίας και το όνομα του ατόμου που τους διέγραψε θα παραμείνουν."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Επιβεβαίωσε για να συνεχίσεις να συνομιλείς"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Επεξεργασία ονόματος συσκευής"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Δεν ήταν δυνατή η αλλαγή του ονόματος της συσκευής"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Δεν είναι δυνατή η αλλαγή του ονόματος της συσκευής. Έλεγξε τη σύνδεσή σου και δοκίμασε πάλι."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Αποσύνδεση συσκευής \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Αποσύνδεση"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Δεν ήταν δυνατή η αποσύνδεση της συσκευής"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Δεν ήταν δυνατή η αποσύνδεση της συσκευής. Έλεγξε τη σύνδεσή σου και δοκίμασε πάλι."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Σκανάρισμα κωδικού QR"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Επανεκκίνηση"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Σύστημα"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Εφαρμογή"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Να είσαι ο εαυτός σου σε κάθε μήνυμα."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Σύνδεσε τον λογαριασμό σου"
+    "messageformat": "Σύνδεσε τον λογαριασμό σου",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Περισσότερες επιλογές"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Δεν είναι πλέον διαθέσιμη"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Μενού περιβάλλοντος"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Όνομα χρήστη"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Διεύθυνση"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Άγνωστη ομάδα"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Δεν βρέθηκε το αρχικό μήνυμα και η ομάδα"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Ιδιωτική απάντηση"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Αυτό το άτομο διαθέτει μία έκδοση του Signal που δεν υποστηρίζει άμεσες απαντήσεις"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Άμεση απάντηση"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Νέες δυνατότητες"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Μικρές τροποποιήσεις, επιδιορθώσεις σφαλμάτων και βελτιώσεις απόδοσης. Ευχαριστούμε που χρησιμοποιείς το Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Υποστήριξη κοινοποίησης επαφών."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Βελτιωμένη διαχείριση και απόδοση για τις συνδεδεμένες συσκευές ήχου."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

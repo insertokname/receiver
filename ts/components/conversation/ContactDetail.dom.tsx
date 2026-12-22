@@ -8,6 +8,7 @@ import type { ReadonlyDeep } from 'type-fest';
 import {
   AddressType,
   ContactFormType,
+  MAX_CONTACT_FIELD_ENTRIES,
   getDisplayName,
   getDisplayNickname,
   getFullName,
@@ -17,11 +18,11 @@ import { canMessageSharedContact } from '../../util/sharedContact.std.ts';
 import { format as formatPhoneNumber } from '../../types/PhoneNumber.std.ts';
 import { ContactAvatar } from './contactUtil.dom.tsx';
 import { InAnotherCallTooltip } from './InAnotherCallTooltip.dom.tsx';
-import { AxoStackedButton } from '../../axo/AxoStackedButton.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoStackedButton } from '@signalapp/axo/AxoStackedButton';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { tw } from '@signalapp/axo/tw';
 
 import type {
   EmbeddedContactForUIType,
@@ -159,6 +160,11 @@ export function ContactDetail({
       : i18n('icu:downloadAttachment');
   }
 
+  // Contacts saved before the limit can have more entries
+  const numbers = contact.number?.slice(0, MAX_CONTACT_FIELD_ENTRIES);
+  const emails = contact.email?.slice(0, MAX_CONTACT_FIELD_ENTRIES);
+  const addresses = contact.address?.slice(0, MAX_CONTACT_FIELD_ENTRIES);
+
   const hasSignalAccount = canMessageSharedContact(contact);
   const hasFields = Boolean(
     contact.number?.length ||
@@ -246,7 +252,7 @@ export function ContactDetail({
           <AxoList.Root>
             <AxoList.Body>
               <AxoItem.Group>
-                {contact.number?.map((phone: Phone) => (
+                {numbers?.map((phone: Phone) => (
                   <ContactDataItem
                     key={phone.value}
                     label={getLabelForPhone(phone, i18n)}
@@ -256,14 +262,14 @@ export function ContactDetail({
                   />
                 ))}
 
-                {contact.email?.map((email: Email) => (
+                {emails?.map((email: Email) => (
                   <ContactDataItem
                     key={email.value}
                     label={getLabelForEmail(email, i18n)}
                     value={email.value}
                   />
                 ))}
-                {contact.address?.map((address: PostalAddress, idx: number) => (
+                {addresses?.map((address: PostalAddress, idx: number) => (
                   <ContactDataItem
                     // oxlint-disable-next-line react/no-array-index-key
                     key={idx}

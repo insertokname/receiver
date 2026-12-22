@@ -21,14 +21,14 @@ import {
   getCallingNotificationText,
 } from '../../util/callingNotification.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
-import { Tooltip, TooltipPlacement } from '../Tooltip.dom.tsx';
 import { createLogger } from '../../logging/log.std.ts';
 import { MessageContextMenu } from './MessageContextMenu.dom.tsx';
 import type { DeleteMessagesPropsType } from '../../state/ducks/globalModals.preload.ts';
 import { MINUTE } from '../../util/durations/index.std.ts';
 import { isMoreRecentThan } from '../../util/timestamp.std.ts';
 import { InAnotherCallTooltip } from './InAnotherCallTooltip.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 
 const { noop } = lodash;
 
@@ -77,6 +77,7 @@ export const CallingNotification: FC<PropsType> = memo(
         onDownload={null}
         onEdit={null}
         onReplyToMessage={null}
+        onReplyPrivately={null}
         onReact={null}
         onEndPoll={null}
         onRetryMessageSend={null}
@@ -240,9 +241,7 @@ function renderCallingNotificationButton(
 
   if (disabledTooltipText) {
     return (
-      <Tooltip content={disabledTooltipText} direction={TooltipPlacement.Top}>
-        {button}
-      </Tooltip>
+      <AxoTooltip.Root label={disabledTooltipText}>{button}</AxoTooltip.Root>
     );
   }
 

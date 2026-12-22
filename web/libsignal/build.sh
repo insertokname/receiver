@@ -35,22 +35,26 @@ echo "== cargo build (wasm32-wasip1)"
   sysroot=$(rustc --print sysroot)
   export RUSTFLAGS="-C panic=unwind -C target-feature=+exception-handling --remap-path-prefix=$src=libsignal --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo --remap-path-prefix=$sysroot/lib/rustlib/src/rust=rust --remap-path-prefix=$CARGO_TARGET_DIR=target"
   cargo build --locked --release --target wasm32-wasip1 -Zbuild-std=std,panic_unwind \
-    -p libsignal-node --features log/release_max_level_info
+    -p libsignal-node -p libsignal-node-testing --features log/release_max_level_info
 )
 
 echo "== wasm-opt"
 rm -rf "$out"
 mkdir -p "$out/wasm"
 wasm-opt -O3 --enable-exception-handling "$CARGO_TARGET_DIR/wasm32-wasip1/release/signal_node.wasm" -o "$out/wasm/libsignal_node.wasm"
+# The same module plus libsignal's TESTING_ functions, for test/node.mjs only.
+mkdir -p "$out/testing"
+cp "$CARGO_TARGET_DIR/wasm32-wasip1/release/signal_node_testing.wasm" "$out/testing/"
 
 echo "== TypeScript"
 "$tsc" -p "$here/tsconfig.json"
 
-# The package loads its addon with node-gyp-build; point that at the loader.
-native=$out/dist/Native.js
-[[ $(grep -c "^import load from 'node-gyp-build';$" "$native") == 1 ]] ||
-  { echo "unexpected node-gyp-build import in $native" >&2; exit 1; }
-sed -i "s|^import load from 'node-gyp-build';$|import load from '../wasm/index.js';|" "$native"
+# The package picks its native addon in NativeLoad.js (a package per platform,
+# or node-gyp-build); the loader takes its place.
+native=$out/dist/NativeLoad.js
+grep -q '^export default loadAppropriateNativeModule();$' "$native" ||
+  { echo "unexpected $native" >&2; exit 1; }
+printf '%s\n' "import load from '../wasm/index.js';" 'export default load();' > "$native"
 
 integrity="sha384-$(openssl dgst -sha384 -binary "$out/wasm/libsignal_node.wasm" | base64 -w0)"
 sed "s|@WASM_INTEGRITY@|$integrity|" "$here/loader.js" > "$out/wasm/index.js"

@@ -8,7 +8,7 @@ import { isNotNil } from '../util/isNotNil.std.ts';
 import { SendMessageProtoError } from '../textsecure/Errors.std.ts';
 import { getOwn } from '../util/getOwn.std.ts';
 import { isGroup } from '../util/whatTypeOfConversation.dom.ts';
-import { handleMessageSend } from '../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../util/handleMessageSend.dom.ts';
 import { getSendOptions } from '../util/getSendOptions.preload.ts';
 import { createLogger } from '../logging/log.std.ts';
 import {
@@ -16,10 +16,12 @@ import {
   getChangesForPropAtTimestamp,
 } from '../util/editHelpers.std.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
+import { drop } from '../util/drop.std.ts';
+import { processEarlyReceipts } from '../messageModifiers/MessageReceipts.preload.ts';
 import {
   notifyStorySendFailed,
   saveErrorsOnMessage,
-} from '../test-node/util/messageFailures.preload.ts';
+} from '../test-node/util/messageFailures.dom.ts';
 import { isCustomError } from './helpers.std.ts';
 import {
   SendActionType,
@@ -30,7 +32,7 @@ import {
 import type { CustomError, MessageAttributesType } from '../model-types.std.ts';
 import type { CallbackResultType } from '../textsecure/Types.d.ts';
 import { messageSender } from '../textsecure/SendMessage.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import type { SendStateByConversationId } from './MessageSendState.std.ts';
 
@@ -258,6 +260,9 @@ export async function send(
 
   updateLeftPane();
 
+  // Receipts will only be applied once the send status is Sent
+  drop(processEarlyReceipts(targetTimestamp));
+
   if (sentToAtLeastOneRecipient && !message.doNotSendSyncMessage) {
     promises.push(sendSyncMessage(message, targetTimestamp));
   }
@@ -459,7 +464,7 @@ async function sendSyncMessage(
         : null;
 
       message.set({
-        synced: true,
+        ...(isSendingEdit ? {} : { synced: true }),
         dataMessage: null,
         ...attributesForUpdate,
       });

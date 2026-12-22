@@ -1,23 +1,26 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { createWriteStream, existsSync } from 'node:fs';
-import { extname } from 'node:path';
+import { createWriteStream } from 'node:fs';
+import { extname } from 'pathe';
 import { mkdir, rename } from 'node:fs/promises';
 import { exists } from 'fs-extra';
 import { clonefile } from '@signalapp/clonefile';
 
-import { getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath } from '../util/migrations.preload.ts';
 import {
-  decryptAttachmentV2ToSink,
-  safeUnlink,
-} from '../AttachmentCrypto.node.ts';
+  doesAttachmentExist,
+  getAbsoluteAttachmentPath as doGetAbsoluteAttachmentPath,
+} from '../util/migrations.preload.ts';
+import { safeUnlink } from '../AttachmentCrypto.node.ts';
 import {
   getLocalBackupDirectoryForMediaName,
   getLocalBackupPathForMediaName,
 } from '../services/backups/util/localBackup.node.ts';
 import { redactGenericText } from '../util/privacy.node.ts';
+import { readAttachment } from '../util/readAttachment.dom.ts';
+import { toWritableStream } from '../util/writableStream.std.ts';
 import { getRandomBytes } from '../Crypto.node.ts';
+import { isFileDangerous } from '../util/isFileDangerous.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 
 import type { CoreAttachmentLocalBackupJobType } from '../types/AttachmentBackup.std.ts';
@@ -26,7 +29,7 @@ export class AttachmentPermanentlyMissingError extends Error {}
 
 type RunAttachmentBackupJobDependenciesType = {
   getAbsoluteAttachmentPath: typeof doGetAbsoluteAttachmentPath;
-  decryptAttachmentV2ToSink: typeof decryptAttachmentV2ToSink;
+  readAttachment: typeof readAttachment;
 };
 
 export function getJobIdForLogging(
@@ -40,7 +43,7 @@ export async function runAttachmentBackupJob(
   backupsBaseDir: string,
   dependencies: RunAttachmentBackupJobDependenciesType = {
     getAbsoluteAttachmentPath: doGetAbsoluteAttachmentPath,
-    decryptAttachmentV2ToSink,
+    readAttachment,
   }
 ): Promise<void> {
   const { isPlaintextExport, mediaName } = job;
@@ -50,8 +53,8 @@ export async function runAttachmentBackupJob(
     throw new AttachmentPermanentlyMissingError('No path property');
   }
 
-  const absolutePath = dependencies.getAbsoluteAttachmentPath(path);
-  if (!existsSync(absolutePath)) {
+  const attachmentExists = await doesAttachmentExist(path);
+  if (!attachmentExists) {
     throw new AttachmentPermanentlyMissingError('No file at provided path');
   }
 
@@ -74,16 +77,12 @@ export async function runAttachmentBackupJob(
       ? `${destinationLocalBackupFilePath}.${extension}`
       : destinationLocalBackupFilePath;
     const outFileStream = createWriteStream(outPath);
-    await dependencies.decryptAttachmentV2ToSink(
-      {
-        ciphertextPath: sourceAttachmentPath,
-        idForLogging: 'AttachmentLocalBackupManager',
-        keysBase64: localKey,
-        size,
-        type: 'local',
-      },
-      outFileStream
-    );
+    await dependencies.readAttachment({
+      path,
+      localKey,
+      size,
+      sink: toWritableStream(outFileStream),
+    });
   } else {
     if (await exists(destinationLocalBackupFilePath)) {
       // File already backed up
@@ -156,7 +155,11 @@ export function getExtension(
 const VALID_EXTENSION_REGEXP = /^[A-Za-z\d](?:[\w+.-]{0,30}[A-Za-z\d])?$/;
 
 function isValidExtension(extension: string): boolean {
-  return VALID_EXTENSION_REGEXP.test(extension);
+  if (!VALID_EXTENSION_REGEXP.test(extension)) {
+    return false;
+  }
+  // Same check as saving an attachment
+  return !isFileDangerous(`.${extension}`);
 }
 
 function normalizeExtension(extension: string): string | undefined {

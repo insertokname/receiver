@@ -63,7 +63,7 @@ export async function startMain(): Promise<{ database: Promise<DatabaseResult> }
   onSync('locale-data', () => locale.messages);
   onSync('country-display-names', () => locale.countryDisplayNames);
 
-  const sqlSettled = installSql({ configDir: config.userDataPath, appVersion: config.version });
+  const sqlSettled = installSql({ configDir: config.userDataPath, appVersion: config.version, cdn0Url: config.cdnUrl0 });
   userDataPath = config.userDataPath;
   installSettings();
   installChannels({ config });

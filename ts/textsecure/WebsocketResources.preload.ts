@@ -16,7 +16,7 @@
  *    verb: 'PUT',
  *    path: '/v1/messages',
  *    headers: ['content-type:application/json'],
- *    body: Buffer.from('{ some: "json" }'),
+ *    body: Bytes.fromString('{ some: "json" }'),
  * });
  *
  * 1. https://github.com/signalapp/WebSocket-Resources
@@ -26,7 +26,6 @@
 import pTimeout from 'p-timeout';
 import { Response } from 'node-fetch';
 import type { BodyInit } from 'node-fetch';
-import { z } from 'zod';
 
 import type { LibSignalError, Net } from '@signalapp/libsignal-client';
 import { ErrorCode } from '@signalapp/libsignal-client';
@@ -42,69 +41,20 @@ import EventTarget from './EventTarget.std.ts';
 
 import * as durations from '../util/durations/index.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { isOlderThan } from '../util/timestamp.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import * as Timers from '../Timers.preload.ts';
 
 import { AbortableProcess } from '../util/AbortableProcess.std.ts';
 import type { WebAPICredentials } from './Types.d.ts';
 import { NORMAL_DISCONNECT_CODE } from './SocketManager.preload.ts';
-import { parseUnknown } from '../util/schemas.std.ts';
-import { parseServerAlertsFromHeader } from '../util/handleServerAlerts.preload.ts';
+import { parseServerAlertsFromHeader } from '../util/handleServerAlerts.dom.ts';
 import type { ServerAlert } from '../types/ServerAlert.std.ts';
 
 const log = createLogger('WebsocketResources');
 
-const AGGREGATED_STATS_KEY = 'websocketStats';
-
 enum IpVersion {
   IPv4 = 'ipv4',
   IPv6 = 'ipv6',
-}
-
-const AggregatedStatsSchema = z.object({
-  connectionFailures: z.number(),
-  requestsCompared: z.number(),
-  ipVersionMismatches: z.number(),
-  healthcheckFailures: z.number(),
-  healthcheckBadStatus: z.number(),
-  lastToastTimestamp: z.number(),
-});
-
-export type AggregatedStats = z.infer<typeof AggregatedStatsSchema>;
-
-export namespace AggregatedStats {
-  export function loadOrCreateEmpty(name: string): AggregatedStats {
-    const key = localStorageKey(name);
-    try {
-      const json = localStorage.getItem(key);
-      return json != null
-        ? parseUnknown(AggregatedStatsSchema, JSON.parse(json) as unknown)
-        : createEmpty();
-    } catch (error) {
-      log.warn(
-        `Could not load [${key}] from local storage. Possibly, attempting to load for the first time`,
-        Errors.toLogFormat(error)
-      );
-      return createEmpty();
-    }
-  }
-
-  function createEmpty(): AggregatedStats {
-    return {
-      requestsCompared: 0,
-      connectionFailures: 0,
-      ipVersionMismatches: 0,
-      healthcheckFailures: 0,
-      healthcheckBadStatus: 0,
-      lastToastTimestamp: 0,
-    };
-  }
-
-  function localStorageKey(name: string): string {
-    return `${AGGREGATED_STATS_KEY}.${name}`;
-  }
 }
 
 export enum ServerRequestType {
@@ -373,7 +323,7 @@ class WebSocketResource<Chat extends ChatKind>
   // - Server uses /v1/keepalive requests to do some consistency checks
   // - external events (like waking from sleep) can prompt us to do a shorter keepalive
   // So at least for now, we want to keep this mechanism around too.
-  readonly #keepalive: KeepAlive;
+  readonly #keepalive: KeepAliveSender;
 
   constructor(
     chatService: ChatConnection<Chat>,
@@ -388,9 +338,7 @@ class WebSocketResource<Chat extends ChatKind>
     this.#localPortNumber = localPortNumber;
     this.#logId = logId;
 
-    this.#keepalive = new KeepAlive(this, this.#logId, keepalive);
-    this.#keepalive.reset();
-    this.addEventListener('close', () => this.#keepalive?.stop());
+    this.#keepalive = new KeepAliveSender(this, this.#logId, keepalive);
   }
 
   public localPort(): number {
@@ -485,6 +433,8 @@ class WebSocketResource<Chat extends ChatKind>
     });
     let init: BodyInit | undefined;
     if (response.body != null) {
+      // node-fetch's BodyInit type only allows Buffer
+      // oxlint-disable-next-line no-restricted-globals
       init = Buffer.from(response.body);
     }
 
@@ -499,13 +449,6 @@ class WebSocketResource<Chat extends ChatKind>
 type KeepAliveOptionsType = {
   path?: string;
 };
-
-// 30 seconds + 5 seconds for closing the socket above.
-const KEEPALIVE_INTERVAL_MS = 30 * durations.SECOND;
-
-// If the machine was in suspended mode for more than 5 minutes - trigger
-// immediate disconnect.
-const STALE_THRESHOLD_MS = 5 * durations.MINUTE;
 
 // If we don't receive a response to keepalive request within 30 seconds -
 // close the socket.
@@ -579,71 +522,5 @@ class KeepAliveSender {
     }
 
     return true;
-  }
-}
-
-/**
- * Manages a timer that checks if a particular {@link IWebSocketResource} is
- * still alive.
- *
- * Some kinds of resource are expected to manage their own liveness checks. If you want to
- * manually send keepalive requests to such resources, use the base class
- * {@link KeepAliveSender}.
- */
-class KeepAlive extends KeepAliveSender {
-  #keepAliveTimer: Timers.Timeout | undefined;
-  #lastAliveAt: number = Date.now();
-
-  constructor(
-    websocketResource: IWebSocketResource,
-    name: string,
-    opts: KeepAliveOptionsType = {}
-  ) {
-    super(websocketResource, name, opts);
-  }
-
-  public stop(): void {
-    this.#clearTimers();
-  }
-
-  public override async send(timeout = KEEPALIVE_TIMEOUT_MS): Promise<boolean> {
-    this.#clearTimers();
-
-    const isStale = isOlderThan(this.#lastAliveAt, STALE_THRESHOLD_MS);
-    if (isStale) {
-      log.info(`${this.logId}.send: disconnecting due to stale state`);
-      this.wsr.close(
-        UNEXPECTED_DISCONNECT_CODE,
-        `Last keepalive request was too far in the past: ${this.#lastAliveAt}`
-      );
-      return false;
-    }
-
-    const isAlive = await super.send(timeout);
-    if (!isAlive) {
-      return false;
-    }
-
-    // Successful response on time
-    this.reset();
-    return true;
-  }
-
-  public reset(): void {
-    this.#lastAliveAt = Date.now();
-
-    this.#clearTimers();
-
-    this.#keepAliveTimer = Timers.setTimeout(
-      () => this.send(),
-      KEEPALIVE_INTERVAL_MS
-    );
-  }
-
-  #clearTimers(): void {
-    if (this.#keepAliveTimer) {
-      Timers.clearTimeout(this.#keepAliveTimer);
-      this.#keepAliveTimer = undefined;
-    }
   }
 }

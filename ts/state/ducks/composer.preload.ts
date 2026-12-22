@@ -1,7 +1,7 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import path from 'node:path';
+import { filename } from 'pathe/utils';
 import lodash from 'lodash';
 import { v7 as generateUuid } from 'uuid';
 
@@ -23,7 +23,7 @@ import { writeNewAttachmentData } from '../../util/migrations.preload.ts';
 import { getExistingAttachmentDataForReuse } from '../../util/attachments/deduplicateAttachment.preload.ts';
 import { migrateDataToFileSystem } from '../../util/attachments/migrateDataToFilesystem.std.ts';
 import { isViewOnceEligible } from '../../util/viewOnceEligibility.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { TranscodingTargetQuality } from '../../types/transcoding.std.ts';
 import type { DraftBodyRanges } from '../../types/BodyRange.std.ts';
@@ -33,7 +33,7 @@ import type {
   ReadonlyMessageAttributesType,
 } from '../../model-types.std.ts';
 import { noopAction, type NoopActionType } from './noop.std.ts';
-import type { ShowToastActionType } from './toast.preload.ts';
+import type { ShowToastActionType } from './toast.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import * as Errors from '../../types/errors.std.ts';
 import type { PollCreateType } from '../../types/Polls.dom.ts';
@@ -47,9 +47,9 @@ import {
 import { LinkPreviewSourceType } from '../../types/LinkPreview.std.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { completeRecording, getIsRecording } from './audioRecorder.preload.ts';
-import { SHOW_TOAST, showToast } from './toast.preload.ts';
-import type { AnyToast } from '../../types/Toast.dom.tsx';
-import { ToastType } from '../../types/Toast.dom.tsx';
+import { SHOW_TOAST, showToast } from './toast.dom.ts';
+import type { AnyToast } from '../../types/Toast.std.ts';
+import { ToastType } from '../../types/Toast.std.ts';
 import { SafetyNumberChangeSource } from '../../types/SafetyNumberChangeSource.std.ts';
 import { assignWithNoUnnecessaryAllocation } from '../../util/assignWithNoUnnecessaryAllocation.std.ts';
 import { blockSendUntilConversationsAreVerified } from '../../util/blockSendUntilConversationsAreVerified.dom.ts';
@@ -69,9 +69,9 @@ import {
   getRenderDetailsForLimit,
   isAttachmentTooLarge,
 } from '../../types/AttachmentSize.std.ts';
-import { getValue as getRemoteConfigValue } from '../../RemoteConfig.dom.ts';
+import { getValue as getRemoteConfigValue } from '../../RemoteConfig.std.ts';
 import { getRecipientsByConversation } from '../../util/getRecipientsByConversation.dom.ts';
-import { getMaxVideoDuration } from '../../util/getTranscodingOptions.preload.ts';
+import { getMaxVideoDuration } from '../../util/getTranscodingOptions.dom.ts';
 import { processAttachment } from '../../util/processAttachment.preload.ts';
 import { hasDraftAttachments } from '../../util/hasDraftAttachments.std.ts';
 import { isFileDangerous } from '../../util/isFileDangerous.std.ts';
@@ -79,12 +79,23 @@ import { stringToMIMEType } from '../../types/MIME.std.ts';
 import { isNotNil } from '../../util/isNotNil.std.ts';
 import { replaceIndex } from '../../util/replaceIndex.std.ts';
 import { promoteDraftAttachment } from '../../util/promoteDraftAttachment.preload.ts';
-import { resolveDraftAttachmentOnDisk } from '../../util/resolveDraftAttachmentOnDisk.preload.ts';
-import { shouldShowInvalidMessageToast } from '../../util/shouldShowInvalidMessageToast.preload.ts';
+import { resolveDraftAttachmentOnDisk } from '../../util/resolveDraftAttachmentOnDisk.std.ts';
+import { shouldShowInvalidMessageToast } from '../../util/shouldShowInvalidMessageToast.dom.ts';
 import { writeDraftAttachment } from '../../util/writeDraftAttachment.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
-import { canReply, isNormalBubble } from '../selectors/message.preload.ts';
-import { getAuthorId } from '../../messages/sources.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
+import {
+  canReply,
+  canReplyPrivately,
+  isNormalBubble,
+} from '../selectors/message.preload.ts';
+import { getAuthor, getAuthorId } from '../../messages/sources.dom.ts';
+import { isQuoteAMatch } from '../../messages/quotes.dom.ts';
+import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
+import { GroupId } from '@signalapp/types';
+import { isAciString } from '../../util/isAciString.std.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
+import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
+import { isPrivateReplySendEnabled } from '../../util/isPrivateReplySendEnabled.dom.ts';
 import { getConversationSelector } from '../selectors/conversations.dom.ts';
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
 import { enqueuePollTerminateForSend } from '../../polls/enqueuePollTerminateForSend.preload.ts';
@@ -92,6 +103,7 @@ import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import {
   CONVERSATION_UNLOADED,
   scrollToMessage,
+  showConversation,
 } from './conversations.preload.ts';
 import type {
   ConversationUnloadedActionType,
@@ -114,13 +126,13 @@ import type {
   StateDispatch,
   SyncStateThunk,
 } from '../types.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   getActivePanel,
   getSelectedConversationId,
 } from '../selectors/nav.std.ts';
 import { isPoll } from '../../messages/helpers.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { isFeaturedEnabledNoRedux } from '../../util/isFeatureEnabled.dom.ts';
 
 const { debounce, isEqual } = lodash;
@@ -298,6 +310,7 @@ export const actions = {
   sendStickerMessage,
   setComposerFocus,
   setMediaQualitySetting,
+  replyPrivately,
   setQuoteByMessageId,
   setQuotedMessage,
   setViewOnce,
@@ -384,12 +397,29 @@ function scrollToQuotedMessage({
   authorId,
   conversationId,
   sentAt,
+  isQuotedGroupMissing,
 }: Readonly<{
   authorId: string;
   conversationId: string;
   sentAt: number;
-}>): AsyncStateThunk<ShowToastActionType | ScrollToMessageActionType> {
+  isQuotedGroupMissing?: boolean;
+}>): AsyncStateThunk<
+  | ShowToastActionType
+  | ScrollToMessageActionType
+  | TargetedConversationChangedActionType
+> {
   return async (dispatch, getState) => {
+    if (isQuotedGroupMissing) {
+      dispatch({
+        type: SHOW_TOAST,
+        payload: {
+          toastType: ToastType.OriginalMessageAndGroupNotFound,
+        },
+      });
+      return;
+    }
+
+    const selectedConversationId = getSelectedConversationId(getState());
     const messages = await DataReader.getMessagesBySentAt(sentAt);
     const message = messages.find(item =>
       Boolean(
@@ -409,7 +439,14 @@ function scrollToQuotedMessage({
       return;
     }
 
-    if (getSelectedConversationId(getState()) !== conversationId) {
+    if (getSelectedConversationId(getState()) !== selectedConversationId) {
+      return;
+    }
+
+    if (conversationId !== selectedConversationId) {
+      drop(
+        dispatch(showConversation({ conversationId, messageId: message.id }))
+      );
       return;
     }
 
@@ -485,7 +522,7 @@ function scrollToPollMessage(
 }
 
 export function saveDraftRecordingIfNeeded(
-  conversationId: string
+  conversationId: string | undefined
 ): SyncStateThunk {
   return (dispatch, getState) => {
     const state = getState();
@@ -596,6 +633,7 @@ function sendEditedMessage(
     bodyRanges?: DraftBodyRanges;
     targetMessageId: string;
     quoteAuthorAci?: AciString;
+    quoteGroupId?: GroupId;
     quoteSentAt?: number;
   }
 ): AsyncStateThunk<
@@ -614,6 +652,7 @@ function sendEditedMessage(
       bodyRanges,
       quoteSentAt,
       quoteAuthorAci,
+      quoteGroupId,
       targetMessageId,
     } = options;
 
@@ -624,6 +663,7 @@ function sendEditedMessage(
           bodyRanges,
           preview: await getLinkPreviewsForSend(message),
           quoteAuthorAci,
+          quoteGroupId,
           quoteSentAt,
           targetMessageId,
         });
@@ -959,8 +999,12 @@ export function setQuoteByMessageId(
       throw new Error('setQuoteByMessageId: No conversation found');
     }
 
+    const message = messageId ? await getMessageById(messageId) : undefined;
+    const isPrivateReply =
+      message != null && message.get('conversationId') !== conversationId;
+
     const activePanel = getActivePanel(getState());
-    if (activePanel != null && messageId != null) {
+    if (activePanel != null && messageId != null && !isPrivateReply) {
       // Reset the conversation panels and scroll to the message
       // in case we're inside of a conversation panel like pinned messages
       void dispatch(scrollToMessage(conversationId, messageId));
@@ -982,16 +1026,21 @@ export function setQuoteByMessageId(
       return;
     }
 
-    const message = messageId ? await getMessageById(messageId) : undefined;
-    const state = getState();
+    const conversationSelector = getConversationSelector(getState());
+    const canQuote =
+      message != null &&
+      (isPrivateReply
+        ? canReplyPrivately(message.attributes, conversationSelector)
+        : canReply(
+            message.attributes,
+            window.ConversationController.getOurConversationIdOrThrow(),
+            conversationSelector
+          ));
     if (
       !message ||
       !isNormalBubble(message.attributes) ||
-      !canReply(
-        message.attributes,
-        window.ConversationController.getOurConversationIdOrThrow(),
-        getConversationSelector(state)
-      )
+      !canQuote ||
+      (isPrivateReply && !isValidPrivateReplyQuote(message, conversationId))
     ) {
       dispatch(setQuotedMessage(conversationId, undefined));
       conversation.set({
@@ -1022,7 +1071,11 @@ export function setQuoteByMessageId(
       await DataWriter.updateConversation(conversation.attributes);
     }
 
-    const quote = await makeQuote(message.attributes);
+    if (getSelectedConversationId(getState()) !== conversationId) {
+      return;
+    }
+
+    const quote = await makeQuote(message.attributes, conversationId);
 
     // In case the conversation changed while we were about to set the quote
     if (getSelectedConversationId(getState()) !== conversationId) {
@@ -1038,6 +1091,63 @@ export function setQuoteByMessageId(
     dispatch(disableViewOnceIfIneligible(conversationId));
 
     void dispatch(setComposerFocus(conversation.id));
+  };
+}
+
+function isValidPrivateReplyQuote(
+  message: MessageModel,
+  quotingConversationId: string
+): boolean {
+  const groupId = window.ConversationController.get(
+    message.get('conversationId')
+  )?.get('groupId');
+  const { sourceServiceId } = message.attributes;
+
+  return isQuoteAMatch({
+    candidateQuotedMessage: message.attributes,
+    quotingConversationId,
+    quotingMessageType: 'outgoing',
+    quote: {
+      id: getMessageSentTimestamp(message.attributes, { log }),
+      authorAci: isAciString(sourceServiceId) ? sourceServiceId : undefined,
+      groupId: groupId && GroupId.isValid(groupId) ? groupId : undefined,
+    },
+  });
+}
+
+function replyPrivately(
+  messageId: string
+): AsyncStateThunk<
+  | SetQuotedMessageActionType
+  | ShowToastActionType
+  | TargetedConversationChangedActionType
+> {
+  return async dispatch => {
+    if (!isPrivateReplySendEnabled()) {
+      log.warn('replyPrivately: not enabled');
+      return;
+    }
+
+    const message = await getMessageById(messageId);
+    if (!message) {
+      log.warn(`replyPrivately: message ${messageId} not found`);
+      return;
+    }
+
+    const author = getAuthor(message.attributes);
+    if (!author || !isDirectConversation(author.attributes)) {
+      log.warn(`replyPrivately: no author for ${messageId}`);
+      return;
+    }
+
+    if (author.get('capabilities')?.replyPrivately !== true) {
+      log.warn('replyPrivately: author does not support private replies');
+      dispatch(showToast({ toastType: ToastType.PrivateReplyNotSupported }));
+      return;
+    }
+
+    await dispatch(setQuoteByMessageId(author.id, messageId));
+    await dispatch(showConversation({ conversationId: author.id }));
   };
 }
 
@@ -1422,7 +1532,7 @@ function getPendingAttachment(file: File): AttachmentDraftType | undefined {
   }
 
   const fileType = stringToMIMEType(file.type);
-  const { name: fileName } = path.parse(file.name);
+  const fileName = filename(file.name);
 
   return {
     contentType: fileType,

@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "വീഡിയോ കോളിംഗിനായി, നിങ്ങളുടെ ക്യാമറ ആക്സസ് ചെയ്യുന്നതിന് Signal Desktop-നെ നിങ്ങൾ അനുവദിക്കണം."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "നിങ്ങളുടെ ക്യാമറ ആക്‌സസ് ചെയ്യാൻ Signal Desktop-നെ അനുവദിക്കുക."
+  },
   "icu:allowAccess": {
     "messageformat": "ആക്സസ് അനുവദിക്കുക"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "\"{pollQuestion}\" പോളിൽ {sender} വോട്ട് ചെയ്തു"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "നിങ്ങൾ ഒരു പുതിയ ഉപകരണം ലിങ്ക് ചെയ്‌തു"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "ഉപകരണം കാണുക"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "ഉപകരണം അൺലിങ്ക് ചെയ്‌തു"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "അയയ്‌ക്കുന്നത് പരാജയപ്പെട്ടു"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "ഈ ഗ്രൂപ്പ് അവസാനിപ്പിച്ചു"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "നിങ്ങൾ ഇപ്പോൾ ഈ ഗ്രൂപ്പിലെ അംഗമല്ല"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "സുരക്ഷാ നമ്പർ കാണുക"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "മറ്റാരെങ്കിലും നിങ്ങൾക്ക് ഒരു സ്റ്റിക്കർ അയച്ചു തരുമ്പോൾ, ആ സ്റ്റിക്കർ പായ്ക്ക് ഇവിടെ ദൃശ്യമാകും."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "മറച്ച സ്റ്റിക്കർ പായ്ക്കുകൾ"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "മറച്ച സ്റ്റിക്കർ പായ്ക്കുകൾ കാണിക്കുക"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "മറച്ച സ്റ്റിക്കർ പായ്ക്കുകൾ മറയ്ക്കുക"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ഇൻസ്റ്റാൾ"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "ഇത് സ്റ്റിക്കർ പായ്ക്ക് നീക്കംചെയ്യും. ഒരു ലിങ്കോ സ്റ്റിക്കർ സന്ദേശമോ ഇല്ലാതെ നിങ്ങൾക്കിത് വീണ്ടും ചേർക്കാൻ കഴിയില്ല."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "ഇത് ലഭ്യമായ പായ്ക്കുകളിൽ നിന്ന് സ്റ്റിക്കർ പായ്ക്ക് മറയ്ക്കും."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "മറയ്ക്കുക"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "മറയ്ക്കുക"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "മറച്ചത് റദ്ദാക്കുക"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "സ്റ്റിക്കർ പായ്ക്കിന്റെ ക്രമം മാറ്റാൻ ഡ്രാഗ് ചെയ്യുക"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "സ്റ്റിക്കർ ചേർക്കുക"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "മറുപടി"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "അയയ്‌ക്കുക"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "റദ്ദാക്കുക"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "സ്റ്റിക്കർ"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "റദ്ദാക്കുക"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "സ്പോയിലർ"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "ടെക്സ്റ്റ് ഫോർമാറ്റ് ചെയ്യൽ"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "പട്ടികയുടെ മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യുക"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "എല്ലാം"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "പ്രതികരണങ്ങൾ"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "സുരക്ഷാ നുറുങ്ങുകൾ"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "കൈ താഴ്ത്തുക"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "ക്രമീകരണങ്ങൾ"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "കോൾ ക്രമീകരണങ്ങൾ"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "ഫുൾസ്ക്രീൻ കോൾ"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "{conversationTitle} എന്നയാൾക്കൊപ്പമുള്ള കോൾ"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "പ്രിവ്യൂ വലുതാക്കുക"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "ഉപകരണങ്ങളൊന്നും ലഭ്യമല്ല"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "സ്ഥിരസ്ഥിതി"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ഡിഫോൾട്ട്: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} {memberName} എന്നയാളെ നീക്കം ചെയ്തു."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName}, {memberName} എന്നയാളെ നീക്കം ചെയ്യുകയും അവരുടെ ഉപകരണത്തിലെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുകയും ചെയ്തു."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ഗ്രൂപ്പ് വിട്ടു."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "നിങ്ങൾ {memberName} എന്നയാളെ നീക്കം ചെയ്തു."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "നിങ്ങൾ {memberName} എന്നയാളെ നീക്കം ചെയ്യുകയും അവരുടെ ഉപകരണത്തിലെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുകയും ചെയ്തു."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "ഒരു അംഗം {memberName} എന്നയാളെ നീക്കം ചെയ്‌തു."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} നിങ്ങളെ നീക്കം ചെയ്‌തു."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} നിങ്ങളെ നീക്കം ചെയ്യുകയും നിങ്ങളുടെ ഉപകരണത്തിലെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുകയും ചെയ്തു."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "നിങ്ങൾ ഗ്രൂപ്പ് വിട്ടു."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "നിങ്ങൾ ഗ്രൂപ്പ് അവസാനിപ്പിച്ചു"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "നിങ്ങൾ ഗ്രൂപ്പ് അവസാനിപ്പിക്കുകയും ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുകയും ചെയ്തു."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} ഗ്രൂപ്പ് അവസാനിപ്പിച്ചു"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} ഗ്രൂപ്പ് അവസാനിപ്പിക്കുകയും ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുകയും ചെയ്തു."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "ഈ ഗ്രൂപ്പ് അവസാനിപ്പിച്ചു"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "കൂടുതലറിയുക"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "അപ്‌ഗ്രേഡ് ചെയ്യുക"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "പുതിയ ഗ്രൂപ്പുകൾ എന്താണ്?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "പുതിയ ഗ്രൂപ്പിലേക്ക് അപ്‌ഗ്രേഡുചെയ്യുക"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "പുതിയ ഗ്രൂപ്പുകൾക്ക് @പരാമർശങ്ങൾ, ഗ്രൂപ്പ് അഡ്മിനുകൾ എന്നിവ പോലുള്ള സവിശേഷതകളുണ്ട്, മാത്രമല്ല ഭാവിയിൽ കൂടുതൽ സവിശേഷതകളെ പിന്തുണയ്ക്കുകയും ചെയ്യും."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "എല്ലാ സന്ദേശ ചരിത്രവും മീഡിയയും നവീകരിക്കുന്നതിന് മുമ്പായി സൂക്ഷിച്ചിരിക്കുന്നു."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "എല്ലാ സന്ദേശ ചരിത്രവും മീഡിയയും നവീകരിക്കുന്നതിന് മുമ്പായി സൂക്ഷിച്ച് വയ്ക്കും."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരുന്നതിനുള്ള ഒരു ക്ഷണം നിങ്ങൾ സ്വീകരിക്കേണ്ടതുണ്ട്, നിങ്ങൾ സ്വീകരിക്കുന്നതുവരെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ലഭിക്കില്ല."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} എന്ന അംഗത്തിന് ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരുന്നതിനുള്ള ക്ഷണം സ്വീകരിക്കേണ്ടതുണ്ട്, അവർ അംഗീകരിക്കുന്നതുവരെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ലഭിക്കില്ല.} other {{count,number} അംഗങ്ങൾക്ക് ഈ ഗ്രൂപ്പിൽ വീണ്ടും ചേരുന്നതിനുള്ള ക്ഷണം സ്വീകരിക്കേണ്ടതുണ്ട്, അവർ അംഗീകരിക്കുന്നതുവരെ ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ലഭിക്കില്ല.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "ഈ അംഗങ്ങൾക്ക് പുതിയ ഗ്രൂപ്പുകളിൽ‌ ചേരാൻ‌ കഴിയില്ല, മാത്രമല്ല ഈ ഗ്രൂപ്പിൽ‌ നിന്നും നീക്കം ചെയ്യുകയും ചെയ്യും:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "ഈ അംഗത്തിന് പുതിയ ഗ്രൂപ്പുകളിൽ‌ ചേരാൻ‌ കഴിയില്ല, മാത്രമല്ല ഗ്രൂപ്പിൽ‌ നിന്നും നീക്കം ചെയ്യുകയും ചെയ്യും:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} എന്ന അംഗത്തിന് പുതിയ ഗ്രൂപ്പുകളിൽ ചേരാൻ കഴിയില്ല, മാത്രമല്ല ഈ ഗ്രൂപ്പിൽ‌ നിന്നും നീക്കം ചെയ്യുകയും ചെയ്യും.} other {{count,number} അംഗങ്ങൾക്ക് പുതിയ ഗ്രൂപ്പുകളിൽ ചേരാൻ കഴിയില്ല, മാത്രമല്ല ഈ ഗ്രൂപ്പിൽ നിന്നും നീക്കംചെയ്യുകയും ചെയ്യും.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "ഈ അംഗങ്ങൾക്ക് പുതിയ ഗ്രൂപ്പുകളിൽ ചേരാൻ കഴിവില്ല, അവരെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്തു:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "സമന്വയം താൽക്കാലികമായി നിർത്തി"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "കോൾ സമയത്ത് സമന്വയിപ്പിക്കൽ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} -ൽ {currentSize} പുനഃസ്ഥാപിച്ചു"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "സമന്വയം തുടരാൻ “{resumeButtonText}” ക്ലിക്ക് ചെയ്യുക"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "നിങ്ങളുടെ കോളിന് ശേഷം സമന്വയിപ്പിക്കൽ പുനരാരംഭിക്കും"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "പുനരാരംഭിക്കുക"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "ഗ്രൂപ്പ് അവസാനിപ്പിച്ചതിനാൽ നിങ്ങൾക്ക് സന്ദേശങ്ങൾ അയയ്ക്കാൻ കഴിയില്ല."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "നിങ്ങൾ ഇപ്പോൾ ഈ ഗ്രൂപ്പിലെ അംഗമല്ലാത്തതിനാൽ നിങ്ങൾക്ക് സന്ദേശങ്ങൾ അയയ്‌ക്കാൻ കഴിയില്ല."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ഒരിക്കൽ മാത്രം കാണുക"
@@ -5256,13 +5292,31 @@
     "messageformat": "വിട്ട് പോകുക"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\" അവസാനിപ്പിക്കണോ?"
+    "messageformat": "“{groupName}” അവസാനിപ്പിക്കണോ?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "അംഗങ്ങൾക്ക് ഇനി ഗ്രൂപ്പിൽ സന്ദേശങ്ങൾ അയയ്ക്കാനോ കോളുകൾ തുടങ്ങാനോ കഴിയില്ല. നിങ്ങൾ ഗ്രൂപ്പ് അവസാനിപ്പിച്ചതായി അവരെ അറിയിക്കും, കൂടാതെ അവർക്ക് പഴയ സന്ദേശങ്ങൾ കാണാനും കഴിയും."
+    "messageformat": "അംഗങ്ങൾക്ക് ഇനി ഗ്രൂപ്പിൽ സന്ദേശങ്ങൾ അയയ്ക്കാനോ കോളുകൾ തുടങ്ങാനോ കഴിയില്ല. നിങ്ങൾ ഗ്രൂപ്പ് അവസാനിപ്പിച്ചതായി അവർക്ക് അറിയിപ്പ് ലഭിക്കും."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "ഗ്രൂപ്പ് അവസാനിപ്പിക്കുക"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "ഗ്രൂപ്പ് അവസാനിപ്പിച്ച് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുക"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "“{groupName}” അവസാനിപ്പിച്ച് എല്ലാവർക്കുമായി ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കണോ?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "ഇത് എല്ലാ അംഗങ്ങൾക്കുമായി ഗ്രൂപ്പിന്റെ സന്ദേശങ്ങൾ, കോൾ ലോഗുകൾ, സ്റ്റോറികൾ, അംഗങ്ങളുടെ പട്ടിക എന്നിവ ഇല്ലാതാക്കും. ഗ്രൂപ്പിന്റെ പേരും ആരാണ് ഗ്രൂപ്പ് അവസാനിപ്പിച്ചത് എന്നതും നിലനിൽക്കും."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "ചില അംഗങ്ങൾക്ക് സന്ദേശങ്ങൾ ഇല്ലാതാക്കാനാകില്ല"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "ചില ഗ്രൂപ്പ് അംഗങ്ങൾക്ക് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുന്നത് ലഭ്യമല്ല. മറ്റെല്ലാവർക്കുമായി സന്ദേശങ്ങൾ ഇല്ലാതാക്കണോ?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "എങ്ങനെയായാലും സന്ദേശങ്ങൾ ഇല്ലാതാക്കുക"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "ഇത് ഗ്രൂപ്പിനെ ശാശ്വതമായി അവസാനിപ്പിക്കും. നിങ്ങൾക്ക് തുടരണമെന്ന് ഉറപ്പാണോ?"
@@ -5791,13 +5845,34 @@
     "messageformat": "അടുത്തിടെ അവരുടെ പ്രൊഫൈൽ നാമം {oldName} എന്നതിൽ നിന്ന് {newName} എന്നാക്കി മാറ്റി"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്യൂ"
+    "messageformat": "നീക്കം ചെയ്യുക"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "നീക്കം ചെയ്ത്, സന്ദേശങ്ങൾ ഇല്ലാതാക്കുക"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "ഈ ഉപയോക്താവിന് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുന്നത് ലഭ്യമല്ല."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "ഗ്രൂപ്പിൽ നിന്ന് \"{name}\" എന്നയാളെ നീക്കം ചെയ്യണോ?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "\"{name}\" എന്നയാളെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്യണോ? അവർക്ക് ഗ്രൂപ്പ് ലിങ്ക് ഉപയോഗിച്ച് വീണ്ടും ചേരാൻ കഴിയില്ല."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "ഗ്രൂപ്പിൽ നിന്ന് “{name}” എന്നയാളെ നീക്കം ചെയ്യണോ?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "“{name}” എന്നയാളെ നീക്കം ചെയ്യുകയും അവരുടെ ഉപകരണത്തിൽ നിന്ന് ഗ്രൂപ്പ് സന്ദേശങ്ങൾ ഇല്ലാതാക്കുകയും ചെയ്യണോ?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "നിങ്ങൾ അവരെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്തതായി അവർക്ക് അറിയിപ്പ് ലഭിക്കും."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "നിങ്ങൾ അവരെ ഗ്രൂപ്പിൽ നിന്ന് നീക്കം ചെയ്തതായി അവർക്ക് അറിയിപ്പ് ലഭിക്കും. ഗ്രൂപ്പ് ലിങ്ക് വഴി അവർക്ക് വീണ്ടും ചേരാനാകില്ല."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "ഇത് അവരുടെ ഉപകരണത്തിലെ “{groupName}”-ൽ നിന്നുള്ള എല്ലാ സന്ദേശങ്ങളും കോൾ ലോഗുകളും സ്റ്റോറികളും അംഗങ്ങളുടെ പട്ടികയും ഇല്ലാതാക്കും. ഗ്രൂപ്പിന്റെ പേരും ആരാണ് അവരെ നീക്കം ചെയ്തത് എന്നതും നിലനിൽക്കും."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "സന്ദേശമയയ്ക്കൽ തുടരാൻ പരിശോധിക്കുക"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "ഉപകരണത്തിൻ്റെ പേര് എഡിറ്റ് ചെയ്യുക"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "ഉപകരണത്തിന്റെ പേര് മാറ്റാനായില്ല"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "ഉപകരണത്തിൻ്റെ പേര് മാറ്റാനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "\"{name}\" അൺലിങ്ക് ചെയ്യുക"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "അൺലിങ്ക് ചെയ്യുക"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "ഉപകരണം അൺലിങ്ക് ചെയ്യാനായില്ല"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "ഉപകരണം അൺലിങ്ക് ചെയ്യാൻ കഴിയുന്നില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR കോഡ് സ്‌കാൻ ചെയ്യുക"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "റീസ്റ്റാർട്ട് ചെയ്യുക"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "സിസ്റ്റം"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "ആപ്ലിക്കേഷൻ"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "ഓരോ സന്ദേശത്തിലും നിങ്ങളായിരിക്കുക."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "നിങ്ങളുടെ അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക"
+    "messageformat": "അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "കൂടുതൽ ഓപ്‌ഷനുകൾ"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "ഇനി ലഭ്യമല്ല"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "കോൺടെക്‌സ്റ്റ് മെനു"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "ഉപയോക്തൃനാമം"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "മേൽവിലാസം"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "അജ്ഞാത ഗ്രൂപ്പ്"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "യഥാർത്ഥ സന്ദേശവും ഗ്രൂപ്പും കണ്ടെത്തിയില്ല"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "സ്വകാര്യമായി മറുപടി നൽകുക"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "നേരിട്ടുള്ള മറുപടികളെ പിന്തുണയ്ക്കാത്ത Signal പതിപ്പാണ് ഈ വ്യക്തി ഉപയോഗിക്കുന്നത്"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "നേരിട്ട് മറുപടി നൽകുക"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "പുതിയതായി എന്തുണ്ട്"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "ചെറിയ മാറ്റങ്ങളും ബഗ് പരിഹരിക്കലുകളും പ്രകടന മെച്ചപ്പെടുത്തലുകളും. Signal ഉപയോഗിക്കുന്നതിന് നന്ദി!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal ഡെസ്ക്ടോപ്പ് ഇപ്പോൾ കോൺടാക്റ്റ് പങ്കിടലിനെയും പിന്തുണയ്ക്കുന്നു; അതിനാൽ സ്മാർട്ട്‌ഫോണിൽ നേരിട്ട് തൊടാതെ തന്നെ കമ്പ്യൂട്ടർ സ്ക്രീനിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കാം."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "കണക്റ്റ് ചെയ്ത ഓഡിയോ ഉപകരണങ്ങളുടെ മികച്ച പ്രവർത്തനവും പ്രകടനവും."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

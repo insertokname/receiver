@@ -11,7 +11,7 @@ import {
   shouldLinkifyMessage,
 } from '../../types/LinkPreview.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 export const linkify = new LinkifyIt()
   // This is all TLDs in place in 2010, according to [IANA's root zone database][0]
@@ -374,7 +374,7 @@ export function Linkify(props: Props): JSX.Element {
 
       const { url, text: originalText } = match;
       count += 1;
-      if (SUPPORTED_PROTOCOLS.test(url) && isLinkSneaky(url) !== 'yes') {
+      if (SUPPORTED_PROTOCOLS.test(url) && !isLinkSneaky(url)) {
         results.push(
           <a key={count} href={url}>
             {originalText}

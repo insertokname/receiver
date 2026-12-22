@@ -3,7 +3,7 @@
 // Emoji search keywords (main/emoji-index.ts) end to end in Node: the built
 // app's emoji-index/ files served over HTTP, the page's
 // 'OptionalResourceService:getData' handler (main/channels.ts), the
-// renderer's schema, Desktop's Emoji.setupLocale and Emoji.search (and its
+// renderer's schema, Desktop's Emoji.setupLocale and EmojiSearch (and its
 // ranking).
 // Checks English, a merged locale, a locale without its own file, and that
 // a file that doesn't match its digest leaves search on the built-in names.
@@ -33,10 +33,6 @@ registerHooks({
     }
     return next(specifier, context);
   },
-  // Desktop's emoji module imports a .tsx file without JSX.
-  load(url, context, next) {
-    return next(url, url.endsWith('.tsx') ? { ...context, format: 'module-typescript' } : context);
-  },
 });
 
 // The site: the built app's files, one of them tampered with on request.
@@ -65,7 +61,8 @@ console.warn = message => warnings.push(String(message));
 const { installChannels } = await import('../../main/channels.ts');
 const { ipcRenderer } = await import('../../main/ipc.ts');
 const { LocaleEmojiListSchema } = await import('../../../ts/types/emoji.std.ts');
-const { Emoji } = await import('../../../ts/axo/emoji.std.ts');
+const { Emoji } = await import('../../../packages/emoji/src/Emoji.std.ts');
+const { EmojiSearch } = await import('../../../packages/emoji/src/EmojiSearch.std.ts');
 installChannels({ config: { userDataPath: '/' } });
 
 let checks = 0;
@@ -74,22 +71,22 @@ const check = (ok, what) => {
   if (!ok) throw new Error(`FAIL: ${what}`);
 };
 
-// As the renderer does (ts/windows/context.preload.ts, localizedEmojiListLoader.dom.ts).
+// As the renderer does (ts/windows/context.sandbox.ts, localizedEmojiListLoader.dom.ts).
 async function setup(locale) {
   const bytes = await ipcRenderer.invoke('OptionalResourceService:getData', `emoji-index-${locale}.json`);
   const list = LocaleEmojiListSchema.parse(JSON.parse(Buffer.from(bytes).toString()));
   Emoji.setupLocale(list);
   return list;
 }
-const top = query => Emoji.search(query, 10);
+const top = query => EmojiSearch.search(query, 10);
 
 const english = await setup('en');
 check(english.length > 1800, `en: ${english.length} items`);
 check(top('grave')[0] === '🪦', `en: grave -> ${top('grave').join(' ')}`);
 check(top('rip').includes('🪦'), `en: rip -> ${top('rip').join(' ')}`);
-check(Emoji.search('dead').includes('💀'), 'en: dead finds 💀');
+check(EmojiSearch.search('dead').includes('💀'), 'en: dead finds 💀');
 check(top('lol').includes('😂'), `en: lol -> ${top('lol').join(' ')}`);
-// Ranking (ts/axo/emojiSearch.std.ts): best match and popularity first
+// Ranking (packages/emoji/src/EmojiRanking.std.ts): best match and popularity first
 for (const [query, emoji, within] of [
   ['grave', '🪦', 1],
   ['lol', '😂', 1],

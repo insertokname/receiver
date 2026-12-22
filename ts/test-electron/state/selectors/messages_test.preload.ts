@@ -29,10 +29,13 @@ import {
 import type {
   DeleteForEveryoneConversation,
   DeleteForEveryoneMessage,
-} from '../../../util/canDeleteForEveryone.preload.ts';
-import { canSendDeleteForEveryone } from '../../../util/canDeleteForEveryone.preload.ts';
+} from '../../../util/canDeleteForEveryone.dom.ts';
+import { canSendDeleteForEveryone } from '../../../util/canDeleteForEveryone.dom.ts';
 import type { AciString } from '../../../types/ServiceId.std.ts';
-import { SIGNAL_ACI } from '../../../types/SignalConversation.std.ts';
+import {
+  DELETED_ACI,
+  SIGNAL_ACI,
+} from '../../../types/ReservedConversations.std.ts';
 import { OUR_ACI, setupBasics } from '../../backup/helpers.preload.ts';
 
 describe('state/selectors/messages', () => {
@@ -113,7 +116,20 @@ describe('state/selectors/messages', () => {
       });
       assert.deepStrictEqual(result, {
         ok: false,
-        reason: 'signal conversation',
+        reason: 'reserved conversation',
+      });
+    });
+
+    it('rejects deleted conversation', () => {
+      const result = canSendDeleteForEveryone({
+        targetMessage: getDefaultMessage(),
+        targetConversation: { ...getDefaultConvo(), serviceId: DELETED_ACI },
+        ourAci: OUR_ACI,
+        isDeleterGroupAdmin: false,
+      });
+      assert.deepStrictEqual(result, {
+        ok: false,
+        reason: 'reserved conversation',
       });
     });
 
@@ -128,6 +144,32 @@ describe('state/selectors/messages', () => {
         ok: false,
         reason: 'note to self conversation',
       });
+    });
+
+    it('rejects notification messages', () => {
+      const result = canSendDeleteForEveryone({
+        targetMessage: {
+          ...getDefaultMessage(),
+          type: 'pinned-message-notification',
+        },
+        targetConversation: getDefaultConvo(),
+        ourAci: OUR_ACI,
+        isDeleterGroupAdmin: false,
+      });
+      assert.deepStrictEqual(result, {
+        ok: false,
+        reason: 'not a deletable message type',
+      });
+    });
+
+    it('allows stories', () => {
+      const result = canSendDeleteForEveryone({
+        targetMessage: { ...getDefaultMessage(), type: 'story' },
+        targetConversation: getDefaultConvo(),
+        ourAci: OUR_ACI,
+        isDeleterGroupAdmin: false,
+      });
+      assert.deepStrictEqual(result, { ok: true, needsAdminDelete: false });
     });
 
     it('rejects already deleted messages', () => {

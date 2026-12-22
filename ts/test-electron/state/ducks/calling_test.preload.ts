@@ -48,9 +48,10 @@ import {
 import { strictAssert } from '../../../util/assert.std.ts';
 import { callLinkRefreshJobQueue } from '../../../jobs/callLinkRefreshJobQueue.preload.ts';
 import { CALL_LINK_DEFAULT_STATE } from '../../../util/callLinks.std.ts';
-import { DataWriter } from '../../../sql/Client.preload.ts';
+import { DataWriter } from '../../../sql/Client.dom.ts';
 import { generateAci } from '../../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../../test-helpers/fakeEmoji.std.ts';
 
 const { cloneDeep, noop } = lodash;
 
@@ -962,6 +963,7 @@ describe('calling duck', () => {
               },
             ],
             raisedHands: [],
+            callIdAwaitingPeek: undefined,
           }
         );
       });
@@ -1025,6 +1027,7 @@ describe('calling duck', () => {
               },
             ],
             raisedHands: [],
+            callIdAwaitingPeek: undefined,
           }
         );
       });
@@ -1746,6 +1749,56 @@ describe('calling duck', () => {
       });
     });
 
+    describe('pending call state', () => {
+      const conversationId = 'fake-group-call-conversation-id';
+      const callId = 'fake-call-id';
+
+      it('creates a group call without peek info if none exists', () => {
+        const result = reducer(getEmptyState(), {
+          type: 'calling/GROUP_CALL_DISCOVERED',
+          payload: { conversationId, callId },
+        });
+
+        assert.deepEqual(result.callsByConversation[conversationId], {
+          callMode: CallMode.Group,
+          conversationId,
+          connectionState: GroupCallConnectionState.NotConnected,
+          joinState: GroupCallJoinState.NotJoined,
+          localDemuxId: undefined,
+          remoteParticipants: [],
+          callIdAwaitingPeek: callId,
+        });
+      });
+
+      it('sets the pending call on an existing group call', () => {
+        const result = reducer(stateWithGroupCall, {
+          type: 'calling/GROUP_CALL_DISCOVERED',
+          payload: { conversationId, callId },
+        });
+
+        assert.deepEqual(result.callsByConversation[conversationId], {
+          ...stateWithGroupCall.callsByConversation[conversationId],
+          callIdAwaitingPeek: callId,
+        });
+      });
+
+      it('clears the pending call when the peek settles', () => {
+        const pending = reducer(stateWithGroupCall, {
+          type: 'calling/GROUP_CALL_DISCOVERED',
+          payload: { conversationId, callId },
+        });
+        const result = reducer(pending, {
+          type: 'calling/GROUP_CALL_PEEKS_SETTLED',
+          payload: { conversationId },
+        });
+
+        assert.deepEqual(result.callsByConversation[conversationId], {
+          ...stateWithGroupCall.callsByConversation[conversationId],
+          callIdAwaitingPeek: undefined,
+        });
+      });
+    });
+
     describe('receiveIncomingGroupCall', () => {
       const { receiveIncomingGroupCall } = actions;
 
@@ -1799,12 +1852,6 @@ describe('calling duck', () => {
             connectionState: GroupCallConnectionState.NotConnected,
             joinState: GroupCallJoinState.NotJoined,
             localDemuxId: undefined,
-            peekInfo: {
-              acis: [],
-              pendingAcis: [],
-              maxDevices: Infinity,
-              deviceCount: 0,
-            },
             remoteParticipants: [],
             ringId: BigInt(456),
             ringerAci,
@@ -1873,7 +1920,7 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 123,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
         ]);
 
@@ -1886,7 +1933,7 @@ describe('calling duck', () => {
           reactions: [
             {
               demuxId: 456,
-              value: Emoji.TADA,
+              value: Emoji.assertVariant('🎉'),
             },
           ],
         });
@@ -1900,12 +1947,12 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 123,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
           {
             timestamp: secondDate.getTime(),
             demuxId: 456,
-            value: Emoji.TADA,
+            value: Emoji.assertVariant('🎉'),
           },
         ]);
       });
@@ -1917,11 +1964,11 @@ describe('calling duck', () => {
           reactions: [
             {
               demuxId: 123,
-              value: Emoji.HEART,
+              value: FakeEmoji.HEART,
             },
             {
               demuxId: 456,
-              value: Emoji.TADA,
+              value: Emoji.assertVariant('🎉'),
             },
           ],
         });
@@ -1935,12 +1982,12 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 123,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
           {
             timestamp: NOW.getTime(),
             demuxId: 456,
-            value: Emoji.TADA,
+            value: Emoji.assertVariant('🎉'),
           },
         ]);
       });
@@ -1979,7 +2026,7 @@ describe('calling duck', () => {
         const action = getAction({
           callMode: CallMode.Group,
           conversationId: 'fake-group-call-conversation-id',
-          value: Emoji.HEART,
+          value: FakeEmoji.HEART,
         });
         const result = reducer(getState().calling, action);
 
@@ -1991,7 +2038,7 @@ describe('calling duck', () => {
           {
             timestamp: NOW.getTime(),
             demuxId: 1,
-            value: Emoji.HEART,
+            value: FakeEmoji.HEART,
           },
         ]);
       });
@@ -2352,6 +2399,7 @@ describe('calling duck', () => {
                 videoAspectRatio: 4 / 3,
               },
             ],
+            callIdAwaitingPeek: undefined,
           });
           assert.deepEqual(
             result.activeCallState?.conversationId,

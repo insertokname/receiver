@@ -2,14 +2,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReactNode, JSX, RefObject, MouseEvent } from 'react';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import classNames from 'classnames';
 import lodash from 'lodash';
 import type { DraftBodyRanges } from '../types/BodyRange.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { InputApi } from './CompositionInput.dom.tsx';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { ReplyType, StorySendStateType } from '../types/Stories.std.ts';
 import { StoryViewTargetType } from '../types/Stories.std.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
@@ -35,12 +42,12 @@ import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
-import type { AxoMenuBuilder } from '../axo/menus/AxoMenuBuilder.dom.tsx';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import type { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
 import { drop } from '../util/drop.std.ts';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import type { Emoji } from '@signalapp/emoji';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { strictAssert } from '../util/assert.std.ts';
 
 const { noop, orderBy } = lodash;
@@ -222,6 +229,11 @@ export function StoryViewsNRepliesModal({
     }
   }, [currentTab, replies.length]);
 
+  // Only on open: switching tabs must leave focus on the tab
+  useEffect(() => {
+    inputApiRef.current?.focus();
+  }, []);
+
   const tryClose = useRef<(() => void) | null>(null);
   const [confirmDiscardModal, confirmDiscardIf] = useConfirmDiscard({
     i18n,
@@ -248,6 +260,7 @@ export function StoryViewsNRepliesModal({
     composerElement = (
       <>
         <ReactionPicker
+          autoFocus={false}
           i18n={i18n}
           onPick={emoji => {
             onReact(emoji);

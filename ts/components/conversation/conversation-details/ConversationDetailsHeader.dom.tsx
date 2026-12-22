@@ -15,10 +15,10 @@ import { BadgeDialog } from '../../BadgeDialog.dom.tsx';
 import type { BadgeType } from '../../../badges/types.std.ts';
 import { UserText } from '../../UserText.dom.tsx';
 import { isInSystemContacts } from '../../../util/isInSystemContacts.std.ts';
-import { InContactsIcon } from '../../InContactsIcon.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import type { ContactModalStateType } from '../../../types/globalModals.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
-import { AxoSymbol } from '../../../axo/AxoSymbol.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { OfficialChatInlineBadge } from '../OfficialChatInlineBadge.dom.tsx';
 
 export type Props = {
@@ -80,6 +80,8 @@ export function ConversationDetailsHeader({
       hasNestedButton = true;
     } else if (canEdit) {
       subtitle = i18n('icu:ConversationDetailsHeader--add-group-description');
+    } else if (conversation.deleteData) {
+      subtitle = null;
     } else {
       subtitle = i18n('icu:ConversationDetailsHeader--members', {
         number: membersCount ?? 0,
@@ -258,13 +260,10 @@ export function ConversationDetailsHeader({
         <div className="ConversationDetailsHeader__title">
           <UserText text={conversation.title} />
           {isInSystemContacts(conversation) && (
-            <span>
+            <>
               &nbsp;
-              <InContactsIcon
-                className="ConversationDetailsHeader__title-contact-icon"
-                i18n={i18n}
-              />
-            </span>
+              <AxoContactName.SystemContactEmblemStatic />
+            </>
           )}
           <span className="ConversationDetailsHeader__about-icon" />
         </div>
@@ -283,7 +282,7 @@ export function ConversationDetailsHeader({
       {conversation.terminated && (
         <div
           className={tw(
-            'mb-3 px-2 py-[5px]',
+            'mb-3 px-2 py-1.25',
             'curved-xl bg-primary text-primary',
             'text-start type-body-small'
           )}
@@ -291,6 +290,19 @@ export function ConversationDetailsHeader({
           <AxoSymbol.InlineGlyph symbol="group-x" label={null} />
           <span className={tw('ms-1')}>
             {i18n('icu:ConversationDetails__GroupTerminatedBanner')}
+          </span>
+        </div>
+      )}
+      {!conversation.terminated && conversation.left && (
+        <div
+          className={tw(
+            'mb-3 px-2 py-1.25',
+            'curved-xl bg-primary text-primary',
+            'text-start type-body-small'
+          )}
+        >
+          <span className={tw('ms-1')}>
+            {i18n('icu:ConversationDetails__NoLongerMemberBanner')}
           </span>
         </div>
       )}

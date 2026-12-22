@@ -7,8 +7,8 @@ import { ContentHint } from '@signalapp/libsignal-client';
 
 import * as Errors from '../../types/errors.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import {
   isGroup,
@@ -16,8 +16,8 @@ import {
   isMe,
 } from '../../util/whatTypeOfConversation.dom.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
-import { findAndFormatContact } from '../../util/findAndFormatContact.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
+import { findAndFormatContact } from '../../util/findAndFormatContact.dom.ts';
 import { uploadAttachment } from '../../util/uploadAttachment.preload.ts';
 import { transcodeAttachment } from '../../util/transcodeAttachment.preload.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
@@ -40,7 +40,7 @@ import type { EmbeddedContactWithUploadedAvatar } from '../../types/EmbeddedCont
 import type { StoryContextType } from '../../types/Util.std.ts';
 import type { PollCreateType } from '../../types/Polls.dom.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
-import { GROUP } from '../../types/Message2.preload.ts';
+import { GROUP } from '../../types/Message2.dom.ts';
 import type {
   ConversationQueueJobBundle,
   NormalMessageSendJobData,
@@ -59,7 +59,7 @@ import {
   getChangesForPropAtTimestamp,
 } from '../../util/editHelpers.std.ts';
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../../util/isReservedConversation.dom.ts';
 import {
   isBodyTooLong,
   MAX_PLAINTEXT_BODY_ATTACHMENT_BYTE_LENGTH,
@@ -68,12 +68,12 @@ import {
 import {
   markFailed,
   saveErrorsOnMessage,
-} from '../../test-node/util/messageFailures.preload.ts';
-import { getMessageIdForLogging } from '../../util/idForLogging.preload.ts';
+} from '../../test-node/util/messageFailures.dom.ts';
+import { getMessageIdForLogging } from '../../util/idForLogging.dom.ts';
 import { send, sendSyncMessageOnly } from '../../messages/send.preload.ts';
 import type { SignalService } from '../../protobuf/index.std.ts';
 import { eraseMessageContents } from '../../util/cleanup.preload.ts';
-import { shouldSendToDirectConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToDirectConversation } from './shouldSendToConversation.dom.ts';
 
 const { isNumber } = lodash;
 
@@ -109,9 +109,9 @@ export async function sendNormalMessage(
     return;
   }
 
-  if (isSignalConversation(messageConversation)) {
+  if (isReservedConversation(messageConversation)) {
     log.error(
-      `Message conversation '${messageConversation?.idForLogging()}' is the Signal serviceId, not sending`
+      `Message conversation '${messageConversation?.idForLogging()}' is a reserved serviceId, not sending`
     );
     return;
   }
@@ -304,6 +304,7 @@ export async function sendNormalMessage(
         groupV2: conversation.getGroupV2Info({
           members: recipientServiceIdsWithoutMe,
         }),
+        isViewOnce,
         preview,
         profileKey,
         quote,
@@ -928,6 +929,7 @@ async function uploadMessageQuote({
   return {
     isGiftBadge: quote.isGiftBadge,
     id: quote.id ?? undefined,
+    groupId: quote.groupId ?? null,
     authorAci: quote.authorAci
       ? normalizeAci(quote.authorAci, 'sendNormalMessage.quote.authorAci')
       : undefined,

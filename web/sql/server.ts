@@ -28,7 +28,7 @@ let storage: Storage | undefined;
 let db: WritableDB | undefined;
 let isRemoved = false;
 
-async function init(configDir: string, appVersion: string): Promise<StorageInfo> {
+async function init(configDir: string, appVersion: string, cdn0Url: string): Promise<StorageInfo> {
   if (db) {
     throw new Error('Already initialized');
   }
@@ -56,7 +56,7 @@ async function init(configDir: string, appVersion: string): Promise<StorageInfo>
     WalCheckpoints.setOnCheckpointNeeded(reason => {
       scope.postMessage({ type: 'walCheckpointNeeded', reason });
     });
-    db = initialize({ appVersion, configDir, key, isPrimary: true });
+    db = initialize({ appVersion, cdn0Url, configDir, key, isPrimary: true });
     timings.open = Math.round(performance.now() - t);
 
     const { capi } = storage.sqlite3;
@@ -125,7 +125,7 @@ export async function onMessage(
   try {
     switch (request.type) {
       case 'init':
-        respond(seq, await init(request.configDir, request.appVersion));
+        respond(seq, await init(request.configDir, request.appVersion, request.cdn0Url));
         return;
       case 'close':
         closeDatabase();

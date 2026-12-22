@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Për thirrje video, duhet të lejoni Signal-in për Desktop të përdorë kamerën tuaj."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Lejo Signal Desktop të ketë qasje te kamera."
+  },
   "icu:allowAccess": {
     "messageformat": "Lejoje Përdorimin"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} votoi në sondazh: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Ke lidhur pajisje të re"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Shiko pajisjen"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Pajisja u shkëput"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Dërgimi dështoi"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Ky grup është mbyllur"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Nuk je më anëtar i grupit"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Shih Numrin e Sigurisë"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Kur merr një ngjitëse nga dikush, paketa e ngjitëseve do të shfaqet këtu."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Paketa ngjitësesh të fshehura"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Shfaq paketat e ngjitëseve të fshehura"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Fshih paketat e ngjitëseve të fshehura"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instaloje"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Kjo do të heqë paketën e ngjitëseve. Nuk mund ta shtosh sërish pa një lidhje ose mesazh me ngjitëse."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Kjo do ta fshehë paketën e ngjitëseve nga paketat e disponueshme."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Fshihe"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Fshihe"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Zbulo"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Tërhiq për të riorganizuar paketën e ngjitëseve"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Shtoni një ngjitës"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Përgjigju"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Dërgo"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Anulo"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Ngjitës"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Anulo"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Fsheh"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Përpunimi i tekstit"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Rrëshqitni drejt kryes së listës"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Krejt"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reagime"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Këshilla sigurie"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Ul dorën"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Parametrat"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Parametrat e thirrjes"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Thirrje sa krejt ekrani"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Thirrje me {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimizo shfaqjen paraprake"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "S’ka pajisje"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Parazgjedhje"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Parazgjedhje: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} hoqi {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} ka hequr {memberName} dhe ka fshirë mesazhet e grupit nga pajisja e tyre."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} e braktisi grupin."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Hoqe {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Ke hequr {memberName} dhe ke fshirë mesazhet e grupit nga pajisja e tyre."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Një anëtar hoqi {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} të hoqi."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} të hoqi nga grupi dhe fshiu mesazhet e grupit nga pajisja jote."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "E braktisët grupin."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "E mbylle grupin"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "E mbylle grupin dhe fshive mesazhet e grupit."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} mbylli grupin"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} mbylli grupin dhe fshiu mesazhet e grupit."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Ky grup është mbyllur"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Mëso më tepër"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Përmirësojeni"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Ç’janë Grupet e Reja?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Përmirësoje si Grup të Ri"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Grupet e Reja kanë veçori të tilla si @përmendje dhe përgjegjës grupi, dhe në të ardhmen do të mbulojnë më tepër veçori."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Krejt historiku i mesazheve dhe mediat janë mbajtur prej kohës para përmirësimit."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Krejt historiku i mesazheve dhe mediat do të mbahen prej kohës para përmirësimit."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Do t’ju duhet të pranoni një ftesë, ta të ribëheni pjesë e këtij grupi, dhe s’do të merrni mesazhe grupi, pa e pranuar."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} anëtari do t'i duhet të pranojë ftesën për t'ju bashkuar sërish këtij grupi dhe nuk do të marrë mesazhe në grup derisa të pranojnë atë.} other {{count,number} anëtarëve do t'u duhet të pranojnë ftesën për t'ju bashkuar sërish këtij grupi dhe nuk do të marrë mesazhe në grup derisa të pranojnë atë.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Këta anëtarë s’mund të bëhen pjesë e Grupeve të reja dhe do të hiqen prej grupit:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Ky anëtar s’mund të bëhet pjesë e Grupeve të reja, dhe do të hiqet prej grupit:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} anëtar nuk është në gjendje t'u bashkohet Grupeve të Reja dhe do të hiqet nga grupi.} other {{count,number} anëtarë nuk janë në gjendje t'u bashkohen Grupeve të Reja dhe do të hiqen nga grupi.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Këta anëtarë s’mund të bëheshin pjesë e Grupeve të reja dhe u hoqën nga grupi:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sinkronizimi u ndërpre"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Sinkronizimi u ndërpre gjatë thirrjes"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} nga {totalSize} u rikthyen"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Kliko \"{resumeButtonText} \" për të vazhduar sinkronizimin"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Sinkronizimi do të rifillojë pas thirrjes"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Rifillo"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Nuk mund të dërgosh mesazhe pasi grupi është mbyllur."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Nuk mund të dërgosh mesazhe sepse nuk je më anëtar i këtij grupi."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Shiko vetëm një herë"
@@ -5256,13 +5292,31 @@
     "messageformat": "Braktise"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Të mbyllet \"{groupName}\"?"
+    "messageformat": "Dëshiron ta mbyllësh \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Anëtarët nuk do të mund të dërgojnë më mesazhe apo të kryejnë telefonata në grup. Ata do të njoftohen se ti e mbylle grupin, por do të kenë ende qasje në historikun e mesazheve."
+    "messageformat": "Anëtarët nuk do të mund të dërgojnë më mesazhe apo të kryejnë telefonata në grup. Ata do të njoftohen se e mbylle grupin."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Mbyll grupin"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Mbyll grupin dhe fshi mesazhet"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Dëshiron ta mbyllësh \"{groupName}\" dhe të fshish mesazhet e grupit për të gjithë?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Kjo do të fshijë mesazhet, regjistrat e thirrjeve, postimet e përkohshme dhe listën e anëtarëve të grupit për të gjithë anëtarët. Emri i grupit dhe emri i personit që mbylli grupin do të mbeten."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Disa anëtarë nuk mund t'i fshijnë mesazhet"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Fshirja e mesazheve nuk disponohet për disa anëtarë të grupit. Të fshihen mesazhet për të gjithë të tjerët?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Fshiji mesazhet gjithsesi"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Ky veprim do ta mbyllë grupin përgjithmonë. A je i sigurt që dëshiron të vazhdosh?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Ndryshoi së fundi emrin e vet të profilit nga {oldName} në {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Hiqe nga grup"
+    "messageformat": "Fshije"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Hiq dhe fshi mesazhet"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Fshirja e mesazheve nuk është e disponueshme për këtë përdorues."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Të hiqet {name} prej grupit?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Të hiqet “{name}” prej grupit? S’do të mund të rihyjë përmes lidhjes së grupit."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Të hiqet \"{name}\" nga grupi?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Të hiqet “{name}” dhe të fshihen mesazhet e grupit nga pajisja e tyre?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Ata do të njoftohen se i ke hequr nga grupi."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Ata do të njoftohen se i ke hequr nga grupi. Nuk do të mund të ribashkohen përmes lidhjes së grupit."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Kjo do të fshijë të gjitha mesazhet, regjistrat e thirrjeve, postimet e përkohshme dhe listën e anëtarëve nga “{groupName}” në pajisjen e tyre. Emri i grupit dhe informacioni se kush e mbylli grupin do të mbeten."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifikojeni, që të vazhdoni shkëmbim mesazhesh"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Përpuno emrin e pajisjes"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Emri i pajisjes nuk u ndryshua"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Emri i pajisjes nuk mund të ndryshohet. Kontrollo lidhjen e internetit dhe riprovo."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Shkëput \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Shkëpute"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Pajisja nuk u shkëput"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Pajisja nuk u shkëput. Kontrollo lidhjen e internetit dhe riprovo."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skanoni kodin QR"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Rihap"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Sistem"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplikacion"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Ji vetja në çdo mesazh."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Lidh llogarinë"
+    "messageformat": "Lidh llogarinë",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Opsione të tjera"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "S’mund të kihet më"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menyja e kontekstit"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Emri i përdoruesit"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adresë"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Grup i panjohur"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Mesazhi fillestar dhe grupi nuk u gjetën"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Përgjigju privatisht"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Ky person përdor atë version të Signal që nuk mbështet përgjigjet e drejtpërdrejta"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Përgjigju drejtpërdrejt"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Ç’ka të Re"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Rregullme të vogla, riparime të gabimeve dhe përmirësime të mbarëvajtjes.  Faleminderit që përdorni Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Mbështetje për ndarjen e kontakteve."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Përmirësim i funksionimit dhe performancës së pajisjeve të lidhura audio."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -1394,6 +1394,10 @@
     "messageformat": "For video calling, you must allow Signal Desktop to access your camera.",
     "description": "Shown if the user attempts access the camera for video calling without video permissions turned on"
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Allow Signal Desktop to access your camera.",
+    "description": "Shown if the user attempts to access the camera outside of calling without camera permissions turned on"
+  },
   "icu:allowAccess": {
     "messageformat": "Allow Access",
     "description": "Button shown in popup asking to enable microphone/video permissions to send audio messages"
@@ -1540,7 +1544,7 @@
   },
   "icu:AboutContactModal__TitleWithoutNickname__Tooltip": {
     "messageformat": "“{title}” is the profile name this person set for themselves in Signal.",
-    "description": "Tooltip for the non-nickname title of a conversation."
+    "description": "(Deleted 2026/12/03) Tooltip for the non-nickname title of a conversation."
   },
   "icu:AboutContactModal__verified": {
     "messageformat": "Verified",
@@ -3316,6 +3320,10 @@
     "messageformat": "This group has ended",
     "description": "Conversation Header banner in conversation details for terminated groups"
   },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "You’re no longer a member of this group",
+    "description": "Notice banner in the conversation details header when you were previously in a group but are no longer in the group"
+  },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "View Safety Number",
     "description": "In conversation, safety number change notification, label for button to view safety number, opens safety number modal"
@@ -3830,6 +3838,18 @@
     "messageformat": "When you receive a sticker from someone, the sticker pack will appear here.",
     "description": "Section description shown in the sticker pack manager above sticker packs which you have received in messages."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Hidden sticker packs",
+    "description": "Shown in the sticker pack manager for sticker packs which you have received in messages but hidden from the received list."
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Show hidden sticker packs",
+    "description": "Accesibility label in the sticker pack manager for the button controlling visibility to show of the hidden sticker packs list."
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Hide hidden sticker packs",
+    "description": "Accesibility label in the sticker pack manager for the button controlling visibility to hide of the hidden sticker packs list."
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Install",
     "description": "Shown in the sticker pack manager next to sticker packs which can be installed."
@@ -3872,6 +3892,10 @@
   },
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message.",
+    "description": "(Deleted 2026/12/10) Body text of confirmation dialog in the sticker pack manager when hiding a received sticker pack."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "This will hide the sticker pack from your available packs.",
     "description": "Body text of confirmation dialog in the sticker pack manager when hiding a received sticker pack."
   },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
@@ -3889,6 +3913,10 @@
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Hide",
     "description": "Context menu item to hide a sticker pack. Shown in the sticker pack manager when right clicking a received sticker pack."
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Unhide",
+    "description": "Context menu item to unhide a sticker pack. Shown in the sticker pack manager when right clicking a hidden sticker pack."
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Drag to reorder sticker pack",
@@ -3984,7 +4012,7 @@
   },
   "icu:stickers--Toast--StickerPackUnhidden": {
     "messageformat": "Sticker pack unhidden",
-    "description": "Toast text shown after undoing hiding a sticker pack."
+    "description": "(Deleted 2026/12/10) Toast text shown after undoing hiding a sticker pack."
   },
   "icu:stickers--ViewPack": {
     "messageformat": "View Pack",
@@ -4285,22 +4313,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Add a Sticker",
     "description": "Sticker Picker > Trigger Button > Accessibility label"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Reply",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the label for the preview view."
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Send",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the accessibility label for the Send button. Sticker Picker > Preview sticker > Send button > Accessibility label"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Cancel",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the accessibility label for the Cancel button. Sticker Picker > Preview sticker > Cancel button > Accessibility label"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Sticker",
-    "description": "(Deleted 2026/10/28) When replying to a message and previewing a sticker to send, this is the accessibility label for the sticker preview image."
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cancel",
@@ -4610,6 +4622,10 @@
     "messageformat": "Spoiler",
     "description": "Shown when you hover over the bold button in the popup formatting menu"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting",
+    "description": "Accessibility label for the toolbar of formatting buttons (bold, italic, etc.) that appears above selected text in the message composer"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Scroll to top of list",
     "description": "Shown in the shortcuts guide"
@@ -4717,6 +4733,10 @@
   "icu:ReactionsViewer--all": {
     "messageformat": "All",
     "description": "Shown in reaction viewer as the title for the 'all' category"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions",
+    "description": "Accessibility label for the popup that lists who reacted to a message, opened by clicking a message's reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Safety tips",
@@ -5298,10 +5318,6 @@
     "messageformat": "Lower Hand",
     "description": "Menu item to lower your previously raised hand during a call."
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Settings",
-    "description": "(Deleted 2026/10/28) Title for device selection settings"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Call Settings",
     "description": "Title for device selection settings"
@@ -5341,6 +5357,10 @@
   "icu:calling__pip--off": {
     "messageformat": "Fullscreen call",
     "description": "Title for picture-in-picture toggle"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Call with {conversationTitle}",
+    "description": "Accessibility label for the small floating call window (picture-in-picture) that stays visible while navigating the app. conversationTitle is the contact or group name."
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maximize preview",
@@ -5441,10 +5461,6 @@
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "No devices available",
     "description": "Message for when there are no available devices to select for input/output audio or video"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Default",
-    "description": "(Deleted 2026/10/28) Shown when the device is the default device"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Default: {deviceName}",
@@ -5934,6 +5950,10 @@
     "messageformat": "{adminName} removed {memberName}.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removed {memberName} and deleted the group messages on their device.",
+    "description": "Shown in timeline or conversation preview when v2 group changes"
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} left the group.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
@@ -5942,12 +5962,20 @@
     "messageformat": "You removed {memberName}.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "You removed {memberName} and deleted the group messages on their device.",
+    "description": "Shown in timeline or conversation preview when v2 group changes"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "A member removed {memberName}.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} removed you.",
+    "description": "Shown in timeline or conversation preview when v2 group changes"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} removed you and deleted the group messages on your device.",
     "description": "Shown in timeline or conversation preview when v2 group changes"
   },
   "icu:GroupV2--member-remove--you--you": {
@@ -6266,9 +6294,17 @@
     "messageformat": "You ended the group",
     "description": "Shown in timeline or conversation preview when group is terminated by you"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "You ended the group and deleted the group messages.",
+    "description": "Shown in timeline or conversation preview when group is terminated and messages deleted by you"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} ended the group",
     "description": "Shown in timeline or conversation preview when group is terminated by someone else"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} ended the group and deleted the group messages.",
+    "description": "Shown in timeline or conversation preview when group is terminated and messages deleted by someone else"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "This group has ended",
@@ -6286,17 +6322,9 @@
     "messageformat": "Learn More",
     "description": "Shown on a bubble below a 'group was migrated' timeline notification, or as button on Migrate dialog"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Upgrade",
-    "description": "(Deleted 2026/10/28) Shown on Migrate dialog to kick off the process"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "What are New Groups?",
     "description": "Shown on Learn More popup after GV1 migration"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Upgrade to New Group",
-    "description": "(Deleted 2026/10/28) Shown on Migration popup after choosing to migrate group"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "New Groups have features like @mentions and group admins, and will support more features in the future.",
@@ -6305,10 +6333,6 @@
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "All message history and media has been kept from before the upgrade.",
     "description": "Shown on Learn More popup after GV1 migration"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "All message history and media will be kept from before the upgrade.",
-    "description": "(Deleted 2026/10/28) Shown on Migration popup before GV1 migration"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "You will need to accept an invite to join this group again, and will not receive group messages until you accept.",
@@ -6325,18 +6349,6 @@
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {# member} other {# members}} will need to accept an invite to join this group again, and will not receive group messages until they accept.",
     "description": "Shown on Learn More popup after or Migration popup before GV1 migration"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "These members are not capable of joining New Groups, and will be removed from the group:",
-    "description": "(Deleted 2026/10/28) Shown on Learn More popup after or Migration popup before GV1 migration"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "This member is not capable of joining New Groups, and will be removed from the group:",
-    "description": "(Deleted 2026/10/28) Shown on Learn More popup after or Migration popup before GV1 migration"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {# member is} other {# members are}} not capable of joining New Groups, and will be removed from the group.",
-    "description": "(Deleted 2026/10/28) Shown on Learn More popup after or Migration popup before GV1 migration"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "These members were not capable of joining New Groups, and were removed from the group:",
@@ -6482,6 +6494,10 @@
     "messageformat": "Syncing paused",
     "description": "Label indicating media (attachment) download progress has been paused (due to user interaction)"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Syncing paused during call",
+    "description": "Label indicating media (attachment) download progress is paused because the user is in a call. It resumes automatically after the call."
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} of {totalSize} restored",
     "description": "Label indicating media (attachment) download progress"
@@ -6541,6 +6557,10 @@
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Click “{resumeButtonText}” to continue syncing",
     "description": "Shown below progress bar when the transfer has been paused. {resumeButtonText} will be 'icu:BackupMediaDownloadProgressSettings__button-resume'"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Syncing will resume after your call",
+    "description": "Shown below progress bar when the transfer is paused because the user is in a call. It resumes automatically after the call."
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Resume",
@@ -6713,6 +6733,10 @@
   "icu:CompositionArea--group-terminated": {
     "messageformat": "You can't send messages because the group has ended.",
     "description": "Shown instead of message composer when group is terminated"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "You can’t send messages because you’re no longer a member of this group.",
+    "description": "Shown instead of message composer when you are not a member of a group, but you were previously in the group"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "View once",
@@ -6983,16 +7007,40 @@
     "description": "This is the modal button to confirm leaving a group"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "End \"{groupName}\"?",
+    "messageformat": "End “{groupName}”?",
     "description": "This is the modal title for confirming terminating a group"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Members will no longer be able to send messages or start calls in the group. They will be notified that you ended the group, and will still have access to message history.",
+    "messageformat": "Members will no longer be able to send messages or start calls in the group. They will be notified that you ended the group.",
     "description": "This is the modal content for terminating a group. After this modal, a second confirmation modal will show."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "End group",
     "description": "This is the modal button to confirm terminating a group"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "End group and delete messages",
+    "description": "This is the modal button to confirm terminating a group and deleting all messages"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "End “{groupName}” and delete the group messages for everybody?",
+    "description": "This is the modal title for confirming terminating a group and deleting all messages"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "This will delete the group’s messages, call logs, stories, and member list for all members. The group name and who ended the group will remain.",
+    "description": "This is the modal content for confirming terminating a group"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Some members cannot delete messages",
+    "description": "This is the modal title for confirming terminating a group and deleting all messages when not all members support message deletion."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Delete messages is not available for some group members. Delete messages for everybody else?",
+    "description": "This is the modal body for confirming terminating a group and deleting all messages when not all members support message deletion."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Delete messages anyway",
+    "description": "Confirm button when confirming terminating a group and deleting all messages when not all members support message deletion."
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "This will end the group permanently. Are you sure you want to proceed?",
@@ -7696,16 +7744,44 @@
     "description": "In the group contact spoofing review dialog, this text is shown when someone has changed their name recently"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Remove from group",
+    "messageformat": "Remove",
     "description": "When confirming the removal of a group member, show this text in the button"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Remove and delete messages",
+    "description": "When confirming the removal of a group member, show this text in the button to remove and delete their group messages"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Delete messages is not available for this user.",
+    "description": "After confirming the removal of a group member who does not support message deletion, show this text"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Remove \"{name}\" from the group?",
-    "description": "When confirming the removal of a group member, show this text in the dialog"
+    "description": "(Deleted 2026/12/10) When confirming the removal of a group member, show this text in the dialog"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Remove \"{name}\" from the group? They will not be able to rejoin via the group link.",
+    "description": "(Deleted 2026/12/10) When confirming the removal of a group member, show this text in the dialog"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remove “{name}” from the group?",
+    "description": "When confirming the removal of a group member, title of the dialog"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remove “{name}” and delete group messages from their device?",
+    "description": "When confirming the removal of a group member and deletion of messages on their device, title of the dialog"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "They will be notified that you removed them from the group.",
     "description": "When confirming the removal of a group member, show this text in the dialog"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "They will be notified that you removed them from the group. They will not be able to rejoin via the group link.",
+    "description": "When confirming the removal of a group member, show this text in the dialog"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "This will delete all messages, call logs, stories, and the member list from “{groupName}” on their device. The group name and who removed them will remain.",
+    "description": "When confirming the removal of a group member and deletion of messages on their device, decription of the dialog"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verify to continue messaging",
@@ -8532,6 +8608,14 @@
     "messageformat": "Edit device name",
     "description": "Title of the dialog shown when the user chooses to rename one of their devices"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t change device name",
+    "description": "Title of the dialog shown when we failed to edit device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Unable to change device name. Check your connection and try again.",
+    "description": "Description of the dialog shown when we failed to edit device name"
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Unlink \"{name}\"",
     "description": "Title of the dialog shown when the user chooses to remove one of their devices"
@@ -8543,6 +8627,14 @@
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Unlink",
     "description": "Button to unlink device, shown on the dialog to confirm the unlink"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Couldn’t unlink device",
+    "description": "Title of the dialog shown when we failed to unlink device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Unable to unlink device. Check your connection and try again.",
+    "description": "Description of the dialog shown when we failed to unlink device"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Scan QR code",
@@ -8590,7 +8682,7 @@
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
     "messageformat": "{percentage, number, percent} complete",
-    "description": "Label shown beneath animated progress bar showing progress"
+    "description": "(Deleted 2026/12/03) Label shown beneath animated progress bar showing progress"
   },
   "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
     "messageformat": "Do not close Signal",
@@ -9946,6 +10038,7 @@
   },
   "icu:EntryPoint--link-button": {
     "messageformat": "Link your account",
+    "limit": 32,
     "description": "Button on the first screen shown in the app, which takes you to the 'link device' flow"
   },
   "icu:EntryPoint--more-options-button": {
@@ -11442,10 +11535,6 @@
     "messageformat": "No longer available",
     "description": "Label for when a story is not found"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Context menu",
-    "description": "(Deleted 2026/10/28) Default aria-label for the context menu buttons"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Username",
     "description": "Accessibility label for the nickname portion of the username editor"
@@ -12077,6 +12166,26 @@
   "icu:address-v2": {
     "messageformat": "Address",
     "description": "In the shared contact details view, generic label for a postal address with a custom type but no label"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group",
+    "description": "Shown after the author's name in a quote of a group message (a private reply) when the group is not found"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Original message and group not found",
+    "description": "Shown in a quote of a group message (a private reply) when neither the quoted message nor its group is found"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Reply privately",
+    "description": "(Deleted 2026/12/03) Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "This person is on a version of Signal that does not support direct replies",
+    "description": "Toast shown when you choose 'Reply directly' on a group message but the message's author is on a version of Signal that can't receive direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Reply directly",
+    "description": "Shown on the drop-down menu for a message in a group, opens a 1:1 chat with the message's author with a reply to the message"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "What's New",
@@ -12712,14 +12821,6 @@
     "messageformat": "Small tweaks, bug fixes, and performance enhancements. Thanks for using Signal!",
     "description": "Release notes for releases that only include bug fixes",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop now supports contact sharing too, so you can maintain eye contact with your computer screen without having to make physical contact with your smartphone.",
-    "description": "(Deleted 2026/11/05) Release notes for 8.34"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Improved handling and performance for connected audio devices.",
-    "description": "(Deleted 2026/11/05) Release notes for 8.34"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love.",

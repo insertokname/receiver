@@ -5,7 +5,7 @@ import { assert } from 'chai';
 import * as sinon from 'sinon';
 import lodash from 'lodash';
 
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { IMAGE_PNG } from '../../types/MIME.std.ts';
 import {
   downloadAttachment,
@@ -20,8 +20,8 @@ import {
   AttachmentUndownloadableFromTransitTierError,
   AttachmentVariant,
 } from '../../types/Attachment.std.ts';
-import { updateRemoteConfig } from '../../test-helpers/RemoteConfigStub.dom.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { updateRemoteConfig } from '../../test-helpers/RemoteConfigStub.std.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { DAY, HOUR } from '../../util/durations/constants.std.ts';
 import {
   testAttachmentDigest,
@@ -491,7 +491,7 @@ describe('getCdnNumberForBackupTier', () => {
   const baseAttachment = {
     size: 100,
     contentType: IMAGE_PNG,
-    plaintextHash: 'plaintextHash',
+    plaintextHash: testPlaintextHash(),
     key: 'key',
   };
   it('uses cdnNumber on attachment', async () => {

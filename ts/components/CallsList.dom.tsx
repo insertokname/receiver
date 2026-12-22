@@ -37,8 +37,7 @@ import { NavSidebarSearchHeader, NavSidebarEmpty } from './NavSidebar.dom.tsx';
 import { SizeObserver } from '../hooks/useSizeObserver.dom.tsx';
 import type { getCallIdFromEra } from '../util/callDisposition.preload.ts';
 import { CallsNewCallButton } from './CallsNewCallButton.dom.tsx';
-import { Tooltip, TooltipPlacement } from './Tooltip.dom.tsx';
-import { Theme } from '../util/theme.std.ts';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import type { CallingConversationType } from '../types/Calling.std.ts';
 import type { CallLinkType } from '../types/CallLink.std.ts';
 import {
@@ -64,8 +63,8 @@ import {
   getNotifyWhileMuted,
   type NotifyWhileMuted,
 } from '../util/notifyWhileMuted.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 import { isConversationMuted } from '../util/isConversationMuted.std.ts';
 
 const log = createLogger('CallsList');
@@ -554,6 +553,10 @@ export function CallsList({
         status: statusInput,
       };
 
+      const isUpdatingSameSearch =
+        prevOptionsRef.current != null &&
+        isSameOptions(options, prevOptionsRef.current);
+
       let timer = setTimeout(() => {
         if (controller.signal.aborted) {
           return;
@@ -565,12 +568,17 @@ export function CallsList({
           return prevSearchState;
         });
         timer = setTimeout(() => {
-          if (controller.signal.aborted) {
+          if (controller.signal.aborted || isUpdatingSameSearch) {
             return;
           }
 
           // Show loading indicator after a delay
-          setSearchState(defaultPendingState);
+          setSearchState(prevSearchState => {
+            if (prevSearchState.state === 'init') {
+              return defaultPendingState;
+            }
+            return { ...prevSearchState, state: 'pending' };
+          });
         }, 300);
       }, 50);
 
@@ -608,10 +616,6 @@ export function CallsList({
         options,
         results,
       });
-
-      const isUpdatingSameSearch =
-        prevOptionsRef.current != null &&
-        isSameOptions(options, prevOptionsRef.current);
 
       // Commit only at the end in case the search was aborted.
       prevOptionsRef.current = options;
@@ -1048,12 +1052,10 @@ export function CallsList({
           onClear={handleSearchInputClear}
           value={queryInput}
         />
-        <Tooltip
-          direction={TooltipPlacement.Bottom}
-          content={i18n('icu:CallsList__ToggleFilterByMissedLabel')}
-          theme={Theme.Dark}
-          delay={600}
-          wrapperClassName="CallsList__ToggleFilterByMissedWrapper"
+        <AxoTooltip.Root
+          label={i18n('icu:CallsList__ToggleFilterByMissedLabel')}
+          side="bottom"
+          tooltipRepeatsTriggerAccessibleName
         >
           <button
             className={classNames('CallsList__ToggleFilterByMissed', {
@@ -1070,7 +1072,7 @@ export function CallsList({
               {i18n('icu:CallsList__ToggleFilterByMissedLabel')}
             </span>
           </button>
-        </Tooltip>
+        </AxoTooltip.Root>
       </NavSidebarSearchHeader>
 
       <SizeObserver>

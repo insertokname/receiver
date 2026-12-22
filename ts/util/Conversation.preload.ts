@@ -1,12 +1,12 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import { maybeDeleteAttachmentFile } from './migrations.preload.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { sha256 } from '../Crypto.node.ts';
-import * as RemoteConfig from '../RemoteConfig.dom.ts';
+import * as RemoteConfig from '../RemoteConfig.std.ts';
 import { parseIntWithFallback } from './parseIntWithFallback.std.ts';
 
 async function deleteExternalFiles(

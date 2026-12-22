@@ -88,7 +88,7 @@ class WebSQL {
   #started = false;
   #failed: Error | undefined;
 
-  constructor(workerUrl: URL, integrity: string, init: { configDir: string; appVersion: string }) {
+  constructor(workerUrl: URL, integrity: string, init: { configDir: string; appVersion: string; cdn0Url: string }) {
     this.#worker = startVerifiedWorker(workerUrl, integrity).then(worker => {
       this.#listen(worker);
       this.#runningWorker = worker;
@@ -399,9 +399,11 @@ export function onDatabaseFailure(listener: (error: { name: string; message: str
 export function installSql({
   configDir,
   appVersion,
+  cdn0Url,
 }: {
   configDir: string;
   appVersion: string;
+  cdn0Url: string;
 }): Promise<DatabaseResult> {
   const status: StorageStatus = {};
   window.__webStorage = status;
@@ -409,6 +411,7 @@ export function installSql({
   const sql = new WebSQL(new URL(localAssets.sqlWorker.path, document.baseURI), localAssets.sqlWorker.integrity, {
     configDir,
     appVersion,
+    cdn0Url,
   });
   current = sql;
   const started = performance.now();

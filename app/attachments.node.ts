@@ -1,24 +1,16 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { PassThrough } from 'node:stream';
 import { stat } from 'node:fs/promises';
-import { join, relative, normalize } from 'node:path';
+import { join, normalize } from 'node:path';
 import pMap from 'p-map';
-import fastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 import fse from 'fs-extra';
 import lodash from 'lodash';
-import normalizePath from 'normalize-path';
 import { isPathInside } from '../ts/util/isPathInside.node.ts';
 import { DAY } from '../ts/util/durations/index.std.ts';
 import { isOlderThan } from '../ts/util/timestamp.std.ts';
 import { isNotNil } from '../ts/util/isNotNil.std.ts';
-import {
-  generateKeys,
-  decryptAttachmentV2ToSink,
-  encryptAttachmentV2ToDisk,
-} from '../ts/AttachmentCrypto.node.ts';
-import type { LocalAttachmentV2Type } from '../ts/types/Attachment.std.ts';
 import * as Errors from '../ts/types/errors.std.ts';
 import { createLogger } from '../ts/logging/log.std.ts';
 
@@ -95,17 +87,9 @@ export const createDeleter = (
   };
 };
 
-export function prepareGlobPattern(dir: string): string {
-  const prefix = normalizePath(dir).replace(/([$^*+?()[\]])/g, '\\$1');
-  // fast-glob uses `/` for all platforms
-  return `${prefix}/**/*`;
-}
-
 async function getAllFiles(dir: string): Promise<ReadonlyArray<string>> {
-  const pattern = prepareGlobPattern(dir);
-
-  const files = await fastGlob(pattern, { onlyFiles: true });
-  return map(files, file => relative(dir, file));
+  const files = await glob('**/*', { cwd: dir, onlyFiles: true });
+  return map(files, file => normalize(file));
 }
 
 export const getAllAttachments = (
@@ -284,60 +268,4 @@ export const deleteAllDraftAttachments = async ({
   await pMap(attachments, deleteFromDisk, { concurrency: FS_CONCURRENCY });
 
   log.info(`deleteAllDraftAttachments: deleted ${attachments.length} files`);
-};
-
-export const readAndDecryptDataFromDisk = async ({
-  absolutePath,
-  keysBase64,
-  size,
-}: {
-  absolutePath: string;
-  keysBase64: string;
-  size: number;
-}): Promise<Uint8Array<ArrayBuffer>> => {
-  const sink = new PassThrough();
-
-  const chunks = new Array<Buffer<ArrayBuffer>>();
-
-  sink.on('data', chunk => chunks.push(chunk));
-  sink.resume();
-
-  await decryptAttachmentV2ToSink(
-    {
-      ciphertextPath: absolutePath,
-      idForLogging: 'attachments/readAndDecryptDataFromDisk',
-      keysBase64,
-      size,
-      type: 'local',
-    },
-    sink
-  );
-
-  return Buffer.concat(chunks);
-};
-
-export const CURRENT_ATTACHMENT_VERSION = 2;
-export const writeNewAttachmentData = async ({
-  data,
-  getAbsoluteAttachmentPath,
-}: {
-  data: Uint8Array<ArrayBuffer>;
-  getAbsoluteAttachmentPath: (relativePath: string) => string;
-}): Promise<LocalAttachmentV2Type> => {
-  const keys = generateKeys();
-
-  const { plaintextHash, path } = await encryptAttachmentV2ToDisk({
-    getAbsoluteAttachmentPath,
-    needIncrementalMac: false,
-    plaintext: { data },
-    keys,
-  });
-
-  return {
-    version: CURRENT_ATTACHMENT_VERSION,
-    plaintextHash,
-    size: data.byteLength,
-    path,
-    localKey: Buffer.from(keys).toString('base64'),
-  };
 };

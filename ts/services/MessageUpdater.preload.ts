@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { MessageAttributesType } from '../model-types.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import {
   ReadStatus,
   maxReadStatus,
 } from '../messages/MessageReadStatus.std.ts';
-import { notificationService } from './notifications.preload.ts';
+import { notificationService } from './notifications.dom.ts';
 import { SeenStatus } from '../MessageSeenStatus.std.ts';
 import { queueUpdateMessage } from '../util/messageBatcher.preload.ts';
 import * as Errors from '../types/errors.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { isValidTapToView } from '../util/isValidTapToView.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
 import { eraseMessageContents } from '../util/cleanup.preload.ts';
-import { getSource, getSourceServiceId } from '../messages/sources.preload.ts';
+import { getSource, getSourceServiceId } from '../messages/sources.dom.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { viewOnceOpenJobQueue } from '../jobs/viewOnceOpenJobQueue.preload.ts';
 import { drop } from '../util/drop.std.ts';

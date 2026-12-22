@@ -8,11 +8,10 @@ import {
   writeFileSync,
   mkdtempSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { v4 as generateGuid } from 'uuid';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { Transform } from 'node:stream';
+import { Readable, Transform } from 'node:stream';
 import fse from 'fs-extra';
 
 import { createLogger } from '../logging/log.std.ts';
@@ -55,7 +54,7 @@ describe('ContactsParser', () => {
   let tempDir: string;
 
   beforeEach(async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'Signal'));
+    tempDir = mkdtempSync(join(window.SignalContext.config.tempPath, 'Signal'));
   });
   afterEach(async () => {
     await fse.remove(tempDir);
@@ -73,12 +72,12 @@ describe('ContactsParser', () => {
           keys,
           getAbsoluteAttachmentPath,
           needIncrementalMac: false,
-          plaintext: { data },
+          plaintext: { stream: Readable.from([data]) },
         }));
 
         const contacts = await parseContactsV2({
           version: 2,
-          localKey: Buffer.from(keys).toString('base64'),
+          localKey: Bytes.toBase64(keys),
           path,
           size: data.byteLength,
           contentType: APPLICATION_OCTET_STREAM,
@@ -209,7 +208,7 @@ class SmallChunksTransform extends Transform {
   }
 
   override _transform(
-    incomingChunk: Buffer<ArrayBuffer> | undefined,
+    incomingChunk: Uint8Array<ArrayBuffer> | undefined,
     _encoding: string,
     done: (error?: Error) => void
   ) {

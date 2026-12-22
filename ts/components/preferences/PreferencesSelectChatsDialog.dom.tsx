@@ -3,7 +3,7 @@
 import type { ChangeEvent, JSX } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import { filterAndSortConversations } from '../../util/filterAndSortConversations.std.ts';
@@ -22,8 +22,8 @@ import {
 } from '../ConversationList.dom.tsx';
 import type { GetConversationByIdType } from '../../state/selectors/conversations.dom.ts';
 import { SizeObserver } from '../../hooks/useSizeObserver.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 export type ChatFolderSelection = Readonly<{
   selectedRecipientIds: ReadonlyArray<string>;
@@ -229,7 +229,7 @@ export function PreferencesSelectChatsDialog(
                     key={conversationId}
                     avatarUrl={conversation.avatarUrl}
                     color={conversation.color}
-                    firstName={conversation.firstName}
+                    firstName={conversation.titleShortNoDefault}
                     hasAvatar={conversation.hasAvatar}
                     i18n={i18n}
                     id={conversation.id}

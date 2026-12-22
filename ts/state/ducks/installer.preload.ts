@@ -12,7 +12,7 @@ import * as Errors from '../../types/errors.std.ts';
 import { type Loadable, LoadingState } from '../../util/loadable.std.ts';
 import { isRecord } from '../../util/isRecord.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
-import * as Registration from '../../util/registration.preload.ts';
+import * as Registration from '../../util/registration.dom.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { HTTPError } from '../../types/HTTPError.std.ts';
 import {
@@ -26,9 +26,9 @@ import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.s
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { backupsService } from '../../services/backups/index.preload.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   isRelinkingToSameAccount,
   isCleanStart,
@@ -36,6 +36,9 @@ import {
 import { cancelRegistration } from './standaloneInstaller.preload.ts';
 import type { CancelWorkflowActionType } from './standaloneInstaller.preload.ts';
 import { enableStorageService } from '../../services/storage.preload.ts';
+import { onConversationClosed } from './conversations.preload.ts';
+import { getSelectedConversationId } from '../selectors/nav.std.ts';
+import { drop } from '../../util/drop.std.ts';
 import type { AsyncStateThunk, SyncStateThunk } from '../types.std.ts';
 
 const log = createLogger('installer');
@@ -185,6 +188,16 @@ function startInstaller(): AsyncStateThunk<
   return async (dispatch, getState) => {
     // WeakMap key
     const baton = {} as BatonType;
+
+    // Close the open conversation so group information reloads once linked
+    const selectedConversationId = getSelectedConversationId(getState());
+    if (selectedConversationId != null) {
+      drop(
+        dispatch(
+          onConversationClosed(selectedConversationId, 'force unload requested')
+        )
+      );
+    }
 
     window.IPC.addSetupMenuItems();
     dispatch(cancelRegistration());

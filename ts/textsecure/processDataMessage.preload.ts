@@ -12,6 +12,7 @@ import {
 } from '../util/ServiceId.node.ts';
 import { getTimestampFromLong } from '../util/timestampLongUtils.std.ts';
 import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
+import { isValidDuration } from '../util/isValidDuration.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { deriveGroupFields } from '../groups.preload.ts';
 import * as Bytes from '../Bytes.std.ts';
@@ -36,12 +37,12 @@ import type {
   ProcessedUnpinMessage,
 } from './Types.d.ts';
 import { GiftBadgeStates } from '../types/GiftBadgeStates.std.ts';
-import { AddressType, ContactFormType } from '../types/EmbeddedContact.std.ts';
-import type { RawBodyRange } from '../types/BodyRange.std.ts';
 import {
-  APPLICATION_OCTET_STREAM,
-  stringToMIMEType,
-} from '../types/MIME.std.ts';
+  AddressType,
+  ContactFormType,
+  limitContactFieldEntries,
+} from '../types/EmbeddedContact.std.ts';
+import type { RawBodyRange } from '../types/BodyRange.std.ts';
 import {
   SECOND,
   DurationInSeconds,
@@ -54,15 +55,18 @@ import { bytesToUuid } from '../util/uuidToBytes.std.ts';
 import { createName } from '../util/attachmentPath.node.ts';
 import {
   getMessageAttachmentClass,
+  getValidBlurHash,
   getValidMessageAttachments,
   partitionBodyAndNormalAttachments,
 } from '../util/Attachment.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { createLogger } from '../logging/log.std.ts';
+import { getContentTypeOrOctetStream } from '../util/getContentTypeOrOctetStream.std.ts';
 
 import { toNumber } from '../util/toNumber.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
-import { DurationSecs, SentTimestampMs } from '@signalapp/types';
+import { Emoji } from '@signalapp/emoji';
+import { isValidStickerPackIdAndKey } from '../types/Stickers.preload.ts';
+import { DurationSecs, GroupId, SentTimestampMs } from '@signalapp/types';
 
 const { isNumber } = lodash;
 
@@ -130,7 +134,7 @@ export function processAttachment(
     width: width ?? undefined,
     height: height ?? undefined,
     caption: caption ?? undefined,
-    blurHash: blurHash ?? undefined,
+    blurHash: getValidBlurHash(blurHash),
     uploadTimestamp,
     cdnId:
       attachmentIdentifier?.cdnId === 0n
@@ -139,9 +143,7 @@ export function processAttachment(
     clientUuid: Bytes.isNotEmpty(clientUuid)
       ? bytesToUuid(clientUuid)
       : undefined,
-    contentType: contentType
-      ? stringToMIMEType(contentType)
-      : APPLICATION_OCTET_STREAM,
+    contentType: getContentTypeOrOctetStream(contentType),
     digest: Bytes.isNotEmpty(digest) ? Bytes.toBase64(digest) : undefined,
     incrementalMac: Bytes.isNotEmpty(incrementalMac)
       ? Bytes.toBase64(incrementalMac)
@@ -151,7 +153,9 @@ export function processAttachment(
     audioWaveform: Bytes.isNotEmpty(audioWaveform)
       ? Array.from(audioWaveform.subarray(0, MAX_WAVEFORM_LENGTH))
       : undefined,
-    duration: audioDurationSeconds ?? undefined,
+    duration: isValidDuration(audioDurationSeconds)
+      ? audioDurationSeconds
+      : undefined,
   };
 }
 
@@ -170,6 +174,14 @@ export function processGroupV2Context(
     revision: groupV2.revision ?? 0,
     groupChange: groupV2.groupChange
       ? Bytes.toBase64(groupV2.groupChange)
+      : undefined,
+    deleteData: groupV2.deleteData
+      ? {
+          memberAcis: (groupV2.deleteData.memberAcis ?? []).map(aci =>
+            fromAciUuidBytes(aci)
+          ),
+          terminate: groupV2.deleteData.terminate ?? undefined,
+        }
       : undefined,
     id: Bytes.toBase64(data.id),
     secretParams: Bytes.toBase64(data.secretParams),
@@ -226,12 +238,13 @@ function processQuote(
   return {
     id: toNumber(quote.id) ?? 0,
     authorAci,
+    groupId: Bytes.isNotEmpty(quote.groupId)
+      ? GroupId.decode(quote.groupId as GroupId.Encoded)
+      : null,
     text: quote.text ?? '',
     attachments: (quote.attachments ?? []).slice(0, 1).map(attachment => {
       return {
-        contentType: attachment.contentType
-          ? stringToMIMEType(attachment.contentType)
-          : APPLICATION_OCTET_STREAM,
+        contentType: getContentTypeOrOctetStream(attachment.contentType),
         fileName: attachment.fileName ?? '',
         thumbnail: processAttachment(attachment.thumbnail),
       };
@@ -300,7 +313,7 @@ function processContact(
             nickname: dropNull(name.nickname),
           }
         : undefined,
-      number: number
+      number: limitContactFieldEntries(number, 'number')
         .map(({ value, type, label }) =>
           value
             ? {
@@ -311,7 +324,7 @@ function processContact(
             : undefined
         )
         .filter(isNotNil),
-      email: email
+      email: limitContactFieldEntries(email, 'email')
         .map(({ value, type, label }) =>
           value
             ? {
@@ -322,7 +335,7 @@ function processContact(
             : undefined
         )
         .filter(isNotNil),
-      address: address.map(addr => ({
+      address: limitContactFieldEntries(address, 'address').map(addr => ({
         type: processContactAddressType(addr.type),
         label: dropNull(addr.label),
         street: dropNull(addr.street),
@@ -436,6 +449,11 @@ function processSticker(
     if (sticker) {
       log.warn('Dropping sticker without packId and packKey');
     }
+    return undefined;
+  }
+
+  if (!isValidStickerPackIdAndKey(sticker.packId, sticker.packKey)) {
+    log.warn('Dropping sticker with invalid packId or packKey');
     return undefined;
   }
 

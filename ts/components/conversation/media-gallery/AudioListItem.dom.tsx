@@ -7,7 +7,7 @@ import type { Transition } from 'motion/react';
 import { motion } from 'motion/react';
 import type { ReadonlyDeep } from 'type-fest';
 
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { formatFileSize } from '../../../util/formatFileSize.std.ts';
 import { durationToPlaybackText } from '../../../util/durationToPlaybackText.std.ts';
 import type {
@@ -17,6 +17,7 @@ import type {
 import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
 import { type AttachmentStatusType } from '../../../hooks/useAttachmentStatus.std.ts';
 import { useComputePeaks } from '../../../hooks/useComputePeaks.dom.ts';
+import { isValidDuration } from '../../../util/isValidDuration.std.ts';
 import { ListItem } from './ListItem.dom.tsx';
 
 const { noop } = lodash;
@@ -85,7 +86,9 @@ export function AudioListItem({
     subtitle.push(i18n('icu:AudioListItem__subtitle--audio'));
   }
 
-  subtitle.push(durationToPlaybackText(duration));
+  if (isValidDuration(duration)) {
+    subtitle.push(durationToPlaybackText(duration));
+  }
 
   const thumbnail = (
     <div

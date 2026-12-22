@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "ۋىدېيولۇق چاقىرىق قىلىش ئۈچۈن، Signal ئۈستەليۈزى نەشرىنىڭ كامېرانى ئىشلىتىشىگە رۇخسەت قىلىشىڭىز كېرەك."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Signal ئۈستەليۈزى نۇسخىسىنىڭ كامېرانى ئىشلىتىشىگە رۇخسەت قىلىش."
+  },
   "icu:allowAccess": {
     "messageformat": "ئىشلىتىشكە رۇخسەت"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender}«{pollQuestion}»غا بېلەت تاشلىدى"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "سىز يېڭى ئۈسكۈنىنى ئۇلىدىڭىز"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "ئۈسكۈنىنى كۆرۈش"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "ئۇلىنىش ئۈزۈلدى"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "ئەۋەتەلمىدى"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "بۇ گۇرۇپپا تارقىلىپ كەتكەن"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "سىز ئەمدى بۇ گۇرۇپپىنىڭ بىر ئەزاسى ئەمەس"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "بىخەتەرلىك نومۇرىنى كۆرۈڭ"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "باشقىلار سىزگە بىر چىراي ئىپادە چاپلىقى ئەۋەتكەندە، چاپلاق بولىقى مۇشۇ يەردە كۆرۈنىدۇ."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "يوشۇرۇلغان چاپلاق بولاقلىرى"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "يوشۇرۇلغان چاپلاق بولاقلىرىنى كۆرسىتىش"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "يوشۇرۇلغان چاپلاق بولاقلىرىنى يوشۇرۇش"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ئورنات"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "بۇنى قىلسىڭىز بۇ چاپلاق بولىقى چىقىرىۋېتىلىدۇ. بۇنى، ئۇلىنىشسىز ياكى چاپلاققا مۇناسىۋەتلىك ئۇچۇرسىز قايتىدىن قاچىلىيالمايسىز."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "بۇنى قىلسىڭىز، سىزنىڭ قولايلىق توپلاملىرىڭىزدىن بۇ چاپلاق توپلىمى يوشۇرۇپ قويۇلىدۇ."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "يوشۇر"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "يوشۇر"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "يوشۇرۇشنى بىكار قىلىش"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "چاپلاق بولىقىنى تارتىپ قايتىدىن ئورۇنلاشتۇرۇڭ"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "چاپلاق قوش"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "جاۋاب"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "يوللاش"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "بىكار قىلىش"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "چىراي ئىپادە"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "بىكار قىلىش"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "غۇۋا ئۇسلۇب"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "تېكىستنى فورماتلاش"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "تىزىمنىڭ ئۈستىگە سۈرۈل"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "ھەممىسى"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "ئنكاسلار"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "بىخەتەرلىك ئەسكەرتىشلىرى"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "قول چۈشۈرۈش"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "تەڭشەكلەر"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "چاقىرىش تەڭشىكى"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "چاقىرىقنى پۈتۈن ئېكرانلاشتۇرۇش"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "{conversationTitle} بىلەن تېلېفونلىشىش"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ئالدىن كۆرەكنى چوڭايتىڭ"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "ئۈسكۈنە يوق"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "كۆڭۈلدىكى"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ئالدىن بەلگىلەپ قويۇلغان: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} {memberName} نى چىقىرىۋەتتى"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} {memberName}نى گۇرۇپپىدىن چىقىرىۋەتتى ۋە ئۈسكۈنىسىدىكى گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرۈۋەتتى."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} گۇرۇپپىدىن ئايرىلدى"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "{memberName} نى چىقىرىۋەتتىڭىز"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "سىز {memberName} نى گۇرۇپپىدىن چىقىرىۋەتتىڭىز ۋە ئۈسكۈنىسىدىكى گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرۈۋەتتىڭىز."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "بىر ئەزا «{memberName}» نى چىقىرىۋەتتى."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} سىزنى چىقىرىۋەتتى."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} سىزنى گۇرۇپپىدىن چىقىرىۋەتتى ۋە ئۈسكۈنىڭىزدىكى گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرۈۋەتتى."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "گۇرۇپپىدىن چىقىپ كەتتىڭىز."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "سىز گۇرۇپپىنى تارقىتىۋەتتىڭىز"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "گۇرۇپپىنى تارقىتىۋەتتىڭىز ۋە گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرۈۋەتتىڭىز."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} گۇرۇپپىنى تارقىتىۋەتتى"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} گۇرۇپپىنى تارقىتىۋەتتى ۋە گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرۈۋەتتى."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "بۇ گۇرۇپپا تارقىلىپ كەتكەن"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "تەپسىلات"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "يېڭىلاش"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "«يېڭى گۇرۇپپىلار» دېگەن نېمە؟"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "«يېڭى گۇرۇپپا»غا يېڭىلاڭ"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "يېڭى گۇرۇپپىلارنىڭ @ئەتىكەتلەش ۋە گۇرۇپپا باشقۇرغۇچىلىرىغا ئوخشاش ئىقتىدارلىرى بار، كەلگۈسىدە تېخىمۇ كۆپ ئىقتىدارلارنى قوللايدۇ."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "بارلىق ئۇچۇر تارىخى ۋە ۋاسىتىلەر يېڭىلاشتىن بۇرۇن ساقلىنىپ قالىدۇ."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "بارلىق ئۇچۇر تارىخى ۋە ۋاسىتە يېڭىلاشتىن بۇرۇن ساقلىنىدۇ."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "بۇ گۇرۇپپىغا قوشۇلۇش تەكلىپنامىسىنى قوبۇل قىلىشىڭىز كېرەك ۋە سىز ئۇنى قوبۇل قىلغۇچە گۇرۇپپا ئۇچۇرلىرىنى كۆرەلمەيسىز."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {{count,number} ئەزا بۇ گۇرۇپپىغا قايتا قوشۇلۇش ئۈچۈن تەكلىپنامىنى قوبۇل قىلىشى كېرەك، ئۇلار تەكلىپنامىنى قوبۇل قىلمىغۇچە گۇرۇپپا ئۇچۇرلىرىنى تاپشۇرۇۋالالمايدۇ.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "بۇ ئەزالار «يېڭى گۇرۇپپا»غا كىرەلمەيدۇ، ھەمدە بۇ گۇرۇپپىدىن چىقىرىۋېتىلىدۇ:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "بۇ ئەزا «يېڭى گۇرۇپپا»غا كىرەلمەيدۇ، ھەمدە بۇ گۇرۇپپىدىن چىقىرىۋېتىلىدۇ:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {{count,number} ئەزا «يېڭى گۇرۇپپا»غا كىرەلمەيدۇ، ھەمدە بۇ گۇرۇپپىدىن چىقىرىۋېتىلىدۇ.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "بۇ ئەزالار «يېڭى گۇرۇپپا» غا كىرەلمەيدۇ، ھەمدە بۇ گۇرۇپپىدىن چىقىرىۋېتىلىدۇ:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "ماسقەدەملەش ۋاقىتلىق توختىدى"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "تېلېفونلىشىش جەريانىدا ماسقەدەملەش ۋاقىتلىق توختىدى"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} نىڭ {currentSize} ئەسلىگە كەلتۈرۈلدى"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "ماس قەدەملاشنى داۋاملاشتۇرۇش ئۈچۈن « {resumeButtonText} » نى چېكىڭ"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "تېلېفونلىشىش ئاخىرلاشقاندا ماسقەدەملەش داۋاملىشىدۇ"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "ئەسلىگە كەلتۈرۈش"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "ئۇچۇرلارنى ئەۋەتەلمەيسىز، چۈنكى بۇ گۇرۇپپا تارقىلىپ كەتكەن."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "سىز ئەمدى بۇ گۇرۇپپىنىڭ ئەزاسى بولمىغاچقا ئۇچۇر يوللىيالمايسىز."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "بىر قېتىملا كۆرۈش"
@@ -5256,13 +5292,31 @@
     "messageformat": "ئايرىلىڭ"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "«{groupName}» نى تارقىتىۋېتەمسىز؟"
+    "messageformat": "«{groupName}» تارقىلىپ كەتتىمۇ؟"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "ئەزالار بۇ گۇرۇپپىدا بۇنىڭدىن كىيىن ئۇچۇر يوللىيالمايدۇ ياكى چاقىرىق قىلالمايدۇ. ئۇلار سىزنىڭ بۇ گۇرۇپپىنى تارقىتىۋەتكىنىڭىزدىن مەلۇمات ئالىدۇ ھەمدە ئۇچۇرلىشىش تارىخىنى يەنىلا كۆرەلەيدۇ."
+    "messageformat": "ئەزالار بۇ گۇرۇپپىدا بۇنىڭدىن كىيىن ئۇچۇر يوللىيالمايدۇ ياكى چاقىرىق قىلالمايدۇ. ئۇلار سىزنىڭ بۇ گۇرۇپپىنى تارقىتىۋەتكەنلىكىڭىز توغرىسىدا ئۇچۇر تاپشۇرۇۋالىدۇ."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "گۇرۇپپىنى تارقىتىۋېتىش"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "گۇرۇپپىنى تارقىتىۋېتىش ۋە ئۇچۇرلارنى ئۆچۈرۈش"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "«{groupName}»نى تارقىتىۋېتىپ، ھەممەيلەن ئۈچۈن گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرەمسىز؟"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "بۇ مەشغۇلات، گۇرۇپپىدىكى ئۇچۇرلار، تېلېفون خاتىرىلىرى، ھېكايىلەر ۋە ئەزالار تىزىملىكىنى بارلىق ئەزالارنىڭ ئۈسكۈنىلىرىدىن ئۆچۈرۈۋېتىدۇ. گۇرۇپپا نامى ۋە كىمنىڭ گۇرۇپپىنى تارقىتىۋەتكەنلىكى ساقلىنىپ قالىدۇ."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "بەزى ئەزالار ئۇچۇرلارنى ئۆچۈرەلمەيدۇ"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "بەزى گۇرۇپپا ئەزالىرى ئۈچۈن گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرگىلى بولمايدۇ. باشقا ھەممەيلەن ئۈچۈن ئۇچۇرلارنى ئۆچۈرەمسىز؟"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "يەنىلا ئۇچۇرلار ئۆچۈرۈۋېتىش"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "بۇنى جەزىملەشتۈرسىڭىز بۇ گۇرۇپپا مەڭگۈلۈك تارقىتىۋېتىلىدۇ. بۇنى داۋاملاشتۇرۇشنى جەزىملەشتۈرەمسىز؟"
@@ -5791,13 +5845,34 @@
     "messageformat": "يېقىندا ئارخىپ نامىنى {oldName} دىن {newName} گە ئۆزگەرتتى"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "گۇرۇپپىدىن چىقار"
+    "messageformat": "ئۆچۈرۈش"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "چىقىرىۋېتىش ۋە ئۇچۇرلارنى ئۆچۈرۈش"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "بۇ ئىشلەتكۈچى ئۈچۈن ئۇچۇرلارنى ئۆچۈرۈش ئىقتىدارى قوللىنىلمايدۇ."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "«{name}» نى گۇرۇپپىدىن چىقىرىۋېتەمسىز؟"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "«{name}» نى گۇرۇپپىدىن چىقىرىۋېتەمسىز؟ ئۇلار ئەمدى گۇرۇپپا ئۇلانمىسى بىلەن گۇرۇپپىغا قايتا قوشۇلالمايدۇ."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "بۇ گۇرۇپپىدىن «{name}» نى چىقىرىۋېتەمسىز؟"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "«{name}»نى چىقىرىۋتىپ، ئۇلارنىڭ ئۈسكۈنىسىدىكى گۇرۇپپا ئۇچۇرلىرىنى ئۆچۈرەمسىز؟"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "ئۇلار سىزنىڭ ئۇلارنى گۇرۇپپىدىن چىقىرىۋەتكەنلىكىڭىز توغرىسىدا ئۇچۇر تاپشۇرۇۋالىدۇ."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "ئۇلار سىزنىڭ ئۇلارنى گۇرۇپپىدىن چىقىرىۋەتكەنلىكىڭىز توغرىسىدا ئۇچۇر تاپشۇرۇۋالىدۇ. ئۇلار ئەمدى گۇرۇپپا ئۇلانمىسى بىلەن گۇرۇپپىغا قايتا قوشۇلالمايدۇ."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "بۇ مەشغۇلات، ھەممە ئۇچۇرلار، تېلېفون خاتىرىلىرى، ھېكايىلەر ۋە ئەزالار تىزىملىكىنى «{groupName}» نىڭ ئۈسكۈنىلىرىدىن ئۆچۈرۈۋېتىدۇ. گۇرۇپپا نامى ۋە كىمنىڭ گۇرۇپپىنى تارقىتىۋەتكەنلىكى ساقلىنىپ قالىدۇ."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "ئۇچۇرلىشىشنى داۋاملاشتۇرۇش ئۈچۈن دەلىللەش زۆرۈر"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "ئۈسكۈنە نامىنى تەھرىرلەش"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "ئۈسكۈنە نامىنى ئۆزگەرتكىلى بولمىدى"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "ئۈسكۈنە نامىنى ئۆزگەرتەلمىدى. تور ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "«{name}»نى ئۈزۈش"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "ئاجرىتىڭ"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "ئۈسكۈنە ئۇلىنىشىنى ئۈزگىلى بولمىدى"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "ئۈسكۈنە ئۇلىنىشىنى ئۈزۈش مەغلۇب بولدى. تور ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR كودىنى سىكانىرلاڭ"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "قايتا قوزغىتىش"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "سىستېما"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "ئەپ"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "ھەربىر ئۇچۇر ئالاقىسىدە ئۆزىڭىز بولۇڭ."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "ھېساباتىڭىزنى ئۇلاڭ"
+    "messageformat": "ھېساباتىڭىزنى ئۇلاڭ",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "تېخىمۇ كۆپ تاللاش"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "ئەمدى مەۋجۇت ئەمەس"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "كونتېكىست تىزىملىكى"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "ئىشلەتكۈچى ئىسمى"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "ئادرېس"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "نامەلۇم گۇرۇپپا"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "ئەسلى ئۇچۇر ۋە گۇرۇپپا تېپىلمىدى"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "شەخسىي جاۋاب قايتۇرۇش"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "بۇ كىشى ئىشلىتىۋاتقان Signal نەشرى بىۋاسىتە جاۋاب قايتۇرۇش ئىقتىدارىنى قوللىمايدۇ"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "بىۋاستە جاۋاب قايتۇرۇش"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "يېڭىلىقلار"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "كىچىك ئۆزگەرتىشلەر كىرگۈزۈلدى، كاشىلا ھەل قىلىندى ۋە ئىقتىدار ئەلالاشتۇرۇلدى. Signal نى ئىشلەتكەنلىكىڭىزگە رەھمەت!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "ئالاقىداشلارنى ھەمبەھىرلەشنى قوللاش ئىقتىدارى قوشۇلدى. 8.34 نەشرىنىڭ يېڭىلىقلىرى."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "ئۇلانغان ئاۋاز ئۈسكۈنىلىرىنىڭ بىر تەرەپ قىلىنىشى ۋە ئىقتىدارى ياخشىلاندى."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

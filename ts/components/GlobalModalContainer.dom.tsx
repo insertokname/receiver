@@ -37,9 +37,9 @@ import type { SmartDraftGifMessageSendModalProps } from '../state/smart/DraftGif
 import { CriticalIdlePrimaryDeviceModal } from './CriticalIdlePrimaryDeviceModal.dom.tsx';
 import { LowDiskSpaceBackupImportModal } from './LowDiskSpaceBackupImportModal.dom.tsx';
 import { KeyTransparencyOnboardingDialog } from './KeyTransparencyOnboardingDialog.dom.tsx';
-import { isUsernameValid } from '../util/Username.dom.ts';
+import { isUsernameValid } from '../util/Username.std.ts';
 import type { PinMessageDialogData } from '../state/smart/PinMessageDialog.preload.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import type { ErrorModalDataProps } from './ErrorModal.dom.tsx';
 
 // NOTE: All types should be required for this component so that the smart
@@ -180,7 +180,10 @@ export type PropsType = {
   shouldShowLocalBackupExportWorkflow: boolean;
   renderLocalBackupExportWorkflow: () => JSX.Element;
   // TerminateGroupFailedModal
-  terminateGroupFailedModal: { conversationId: string } | null;
+  terminateGroupFailedModal: {
+    conversationId: string;
+    options?: { deleteData: boolean };
+  } | null;
   renderTerminateGroupFailedModal: () => JSX.Element | null;
   // GroupV2JoinDialog
   groupV2JoinDialogOpen: boolean;

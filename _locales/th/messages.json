@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "สำหรับการโทรวิดีโอ คุณต้องอนุญาตให้ Signal Desktop เข้าถึงกล้องของคุณ"
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "อนุญาตสิทธิ์ให้ Signal เดสก์ท็อปเข้าถึงกล้องของคุณ"
+  },
   "icu:allowAccess": {
     "messageformat": "อนุญาตให้เข้าถึง"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} โหวตในโพล \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "เชื่อมโยงอุปกรณ์เครื่องใหม่แล้ว"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "ดูอุปกรณ์"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "เลิกเชื่อมโยงอุปกรณ์แล้ว"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "การส่งล้มเหลว"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "กลุ่มนี้ถูกปิดแล้ว"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "คุณไม่ได้เป็นสมาชิกในกลุ่มนี้แล้ว"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "ดูหมายเลขความปลอดภัย"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "เมื่อคุณได้รับสติกเกอร์จากผู้ติดต่อ ชุดสติกเกอร์นั้นจะปรากฏในรายการนี้"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "ชุดสติกเกอร์ที่ถูกซ่อน"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "แสดงชุดสติกเกอร์ที่ถูกซ่อน"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "ซ่อนชุดสติกเกอร์ที่ถูกซ่อน"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ติดตั้ง"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "ระบบจะลบชุดสติกเกอร์ที่เลือกและคุณจะไม่สามารถเพิ่มชุดสติกเกอร์ได้อีกหากไม่มีลิงก์หรือข้อความสติกเกอร์"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "ระบบจะซ่อนชุดสติกเกอร์นี้จากรายการสติกเกอร์ของคุณ"
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "ซ่อน"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "ซ่อน"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "ยกเลิกการซ่อน"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "ลากเพื่อจัดเรียงชุดสติกเกอร์"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "เพิ่มสติกเกอร์"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "ตอบกลับ"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "ส่ง"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "ยกเลิก"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "สติกเกอร์"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "ยกเลิก"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "โหมดสปอยเลอร์"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "การปรับแต่งตัวอักษรในข้อความ"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "เลื่อนไปต้นรายการ"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "ทั้งหมด"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "การแสดงความรู้สึก"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "คำแนะนำเพื่อความปลอดภัย"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "เอามือลง"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "การตั้งค่า"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "ตั้งค่าการโทร"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "โทรเต็มจอ"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "การโทรกับ {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "ขยายหน้าต่าง"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "ไม่มีอุปกรณ์ที่ใช้ได้"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "ค่าเริ่มต้น"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ค่าเริ่มต้น: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} ลบ {memberName} ออก"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} ลบ {memberName} ออกจากกลุ่มและลบข้อความในกลุ่มบนอุปกรณ์ของผู้ใช้"
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ได้ออกจากกลุ่ม"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "คุณลบ {memberName} ออก"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "คุณลบ {memberName} ออกจากกลุ่มและลบข้อความในกลุ่มบนอุปกรณ์ของผู้ใช้"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "สมาชิกลบ {memberName} ออก"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} ลบคุณออก"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} ลบคุณออกจากกลุ่มและลบข้อความในกลุ่มออกจากอุปกรณ์คุณ"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "คุณได้ออกจากกลุ่ม"
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "คุณปิดกลุ่มนี้"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "คุณปิดกลุ่มนี้และลบข้อความในกลุ่ม"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} ปิดกลุ่มนี้"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} ปิดกลุ่มนี้และลบข้อความในกลุ่ม"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "กลุ่มนี้ถูกปิดแล้ว"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "เรียนรู้เพิ่มเติม"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "ปรับรุ่น"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "อะไรคือกลุ่มแบบใหม่?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "ปรับรุ่นเป็นกลุ่มแบบใหม่"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "กลุ่มแบบใหม่มีความสามารถเช่นการ @กล่าวถึง และระบบผู้ดูแลกลุ่ม และจะมีความสามารถเพิ่มเติมในอนาคต:"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "ประวัติข้อความและสื่อทั้งหมดได้ถูกรักษาไว้ก่อนการปรับรุ่น"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "ประวัติข้อความและสื่อทั้งหมดจะถูกรักษาไว้ก่อนการปรับรุ่น"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "คุณต้องตอบรับคำเชิญเข้ากลุ่มนี้อีกครั้ง และคุณจะไม่ได้รับข้อความในกลุ่มจนกว่าคุณจะตอบรับ"
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {สมาชิก {count,number} คนจะต้องตอบรับคำเชิญเข้ากลุ่มนี้อีกครั้ง และจะไม่ได้รับข้อความในกลุ่มจนกว่าจะตอบรับ}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "สมาชิกเหล่านี้ไม่สามารถเข้าร่วมกลุ่มแบบใหม่ได้ และจะถูกลบออกจากกลุ่ม:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "สมาชิกรายนี้ไม่สามารถเข้าร่วมกลุ่มแบบใหม่ได้ และจะถูกลบออกจากกลุ่ม:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {สมาชิก {count,number} คนไม่สามารถเข้าร่วมกลุ่มแบบใหม่ได้ และจะถูกลบออกจากกลุ่ม}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "สมาชิกเหล่านี้ไม่สามารถเข้าร่วมกลุ่มแบบใหม่ได้ และถูกลบออกจากกลุ่มแล้ว:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "การซิงค์หยุดชั่วคราว"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "การซิงค์หยุดชั่วคราวในระหว่างการโทร"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "กู้คืน {currentSize} จาก {totalSize}"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "คลิก “{resumeButtonText}” เพื่อดำเนินการซิงค์ต่อ"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "การซิงค์จะดำเนินการต่อหลังการโทรเสร็จสิ้น"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "ดำเนินการต่อ"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "คุณไม่สามารถส่งข้อความได้เนื่องจากกลุ่มนี้ถูกปิดแล้ว"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "ไม่สามารถส่งข้อความได้เนื่องจากคุณไม่ได้เป็นสมาชิกในกลุ่มนี้แล้ว"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ดูได้ครั้งเดียว"
@@ -5256,13 +5292,31 @@
     "messageformat": "ออก"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "ปิด \"{groupName}\" ใช่หรือไม่"
+    "messageformat": "ปิด “{groupName}” ใช่หรือไม่"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "สมาชิกจะไม่สามารถส่งข้อความหรือเริ่มการโทรในกลุ่มนี้ได้อีกต่อไป โดยสมาชิกจะได้รับการแจ้งเตือนว่าคุณปิดกลุ่มและจะยังสามารถเข้าถึงประวัติการส่งข้อความได้อยู่"
+    "messageformat": "สมาชิกจะไม่สามารถส่งข้อความหรือเริ่มการโทรในกลุ่มนี้ได้อีกต่อไป โดยสมาชิกจะได้รับการแจ้งเตือนว่าคุณปิดกลุ่ม"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "ปิดกลุ่ม"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "ปิดกลุ่มและลบข้อความ"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "ปิด “{groupName}” และลบข้อความในกลุ่มของทุกคนใช่หรือไม่"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "ระบบจะลบข้อความในกลุ่ม รวมถึงบันทึกการโทร สตอรี่ และรายชื่อสมาชิกออกจากอุปกรณ์ของทุกคนในกลุ่ม โดยจะยังคงเหลือชื่อกลุ่มและข้อมูลของผู้ปิดกลุ่มเอาไว้"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "ไม่สามารถลบข้อความบนอุปกรณ์ของสมาชิกบางคน"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "ไม่สามารถลบข้อความออกจากอุปกรณ์ของสมาชิกกลุ่มบางคนได้ คุณต้องการลบข้อความออกจากอุปกรณ์ของสมาชิกคนอื่นๆ หรือไม่"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "ลบข้อความของคนอื่นๆ"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "กลุ่มนี้จะถูกปิดอย่างถาวร คุณแน่ใจใช่ไหมว่าต้องการดำเนินการต่อ"
@@ -5791,13 +5845,34 @@
     "messageformat": "เพิ่งเปลี่ยนชื่อโปรไฟล์จาก {oldName} เป็น {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "ลบจากกลุ่ม"
+    "messageformat": "ลบ"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "ลบออกจากกลุ่มและลบข้อความ"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "ไม่สามารถลบข้อความออกจากอุปกรณ์ของผู้ใช้คนนี้ได้"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "ลบ \"{name}\" ออกจากกลุ่มหรือไม่"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "ลบ \"{name}\" ออกจากกลุ่มหรือไม่ ผู้ใช้รายนี้จะไม่สามารถกลับเข้ากลุ่มอีกครั้งผ่านลิงก์กลุ่มนี้"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "ลบ “{name}” ออกจากกลุ่มใช่หรือไม่"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "ลบ “{name}” ออกจากกลุ่มและลบข้อความในกลุ่มออกจากอุปกรณ์ของผู้ใช้คนนี้ใช่หรือไม่"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "ผู้ใช้จะได้รับการแจ้งเตือนว่าถูกคุณลบออกจากกลุ่ม"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "ผู้ใช้จะได้รับการแจ้งเตือนว่าถูกคุณลบออกจากกลุ่ม และจะไม่สามารถกลับเข้ากลุ่มผ่านลิงก์กลุ่มนี้ได้อีก"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "ระบบจะลบข้อความทั้งหมด รวมถึงบันทึกการโทร สตอรี่ และรายชื่อสมาชิกใน “{groupName}” ออกจากอุปกรณ์ของผู้ใช้ โดยจะยังคงเหลือชื่อกลุ่มและข้อมูลของผู้ลบเอาไว้"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "ตรวจยืนยันเพื่อรับส่งข้อความต่อ"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "แก้ไขชื่ออุปกรณ์"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "ไม่สามารถเปลี่ยนชื่ออุปกรณ์ได้"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "ไม่สามารถเปลี่ยนชื่ออุปกรณ์ได้ โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง"
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "เลิกเชื่อมโยง \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "เลิกเชื่อมโยง"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "ไม่สามารถเลิกเชื่อมโยงอุปกรณ์ได้"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "ไม่สามารถเลิกเชื่อมโยงอุปกรณ์ได้ โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง"
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "สแกนคิวอาร์โค้ด"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "รีสตาร์ท"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "ระบบ"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "แอปพลิเคชัน"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "สื่อสารอย่างเสรีในทุกข้อความ"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "เชื่อมโยงบัญชีของคุณ"
+    "messageformat": "เชื่อมโยงบัญชีของคุณ",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "ตัวเลือกเพิ่มเติม"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "ไม่มีอีกต่อไปแล้ว"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "เมนูลัด"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "ชื่อผู้ใช้"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "ที่อยู่"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "กลุ่มที่ไม่รู้จัก"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "ไม่พบกลุ่มและข้อความต้นฉบับ"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "ตอบกลับเป็นการส่วนตัว"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "เวอร์ชัน Signal ของผู้ใช้คนนี้ไม่รองรับการตอบกลับเป็นการส่วนตัว"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "ตอบกลับเป็นการส่วนตัว"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "ฟีเจอร์และบริการใหม่ๆ"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "มีการปรับเปลี่ยนเล็กน้อย พร้อมแก้ไขบั๊ก และการพัฒนาประสิทธิภาพให้ดียิ่งขึ้น ขอขอบคุณที่เลือกใช้ Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "เพิ่มการรองรับให้สามารถแชร์ผู้ติดต่อผ่าน Signal เดสก์ท็อปได้แล้ว"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "พัฒนาประสิทธิภาพและการจัดการอุปกรณ์เสียงที่เชื่อมต่อกับแอป"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

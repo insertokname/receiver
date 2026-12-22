@@ -23,6 +23,9 @@ const PATHS = {
   homePath: '/home',
   installPath: '/app',
   crashDumpsPath: '/userData/crashDumps',
+  tempPath: '/userData/temp',
+  // Not a file: logs are kept in memory (rotatingPinoDest.web.ts).
+  rendererLogFilePath: '/userData/logs/app.log',
 };
 
 export function createConfig(locale: WebLocale): RendererConfigType {

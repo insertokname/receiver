@@ -5,15 +5,13 @@ import { assert } from 'chai';
 import fsExtra from 'fs-extra';
 import { v4 as generateUuid } from 'uuid';
 import { readdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import {
   getAbsoluteAttachmentPath,
   getAbsoluteDownloadsPath,
-  getAbsoluteDraftPath,
-  getAbsoluteMegaphoneImageFilePath,
 } from '../util/migrations.preload.ts';
 import {
   getDownloadsPath,
@@ -37,9 +35,12 @@ function getAbsolutePath(path: string, type: TestAttachmentTypes) {
     case 'download':
       return getAbsoluteDownloadsPath(path);
     case 'draft':
-      return getAbsoluteDraftPath(path);
+      return join(getDraftPath(window.SignalContext.config.userDataPath), path);
     case 'megaphone':
-      return getAbsoluteMegaphoneImageFilePath(path);
+      return join(
+        getMegaphonesPath(window.SignalContext.config.userDataPath),
+        path
+      );
     default:
       throw missingCaseError(type);
   }

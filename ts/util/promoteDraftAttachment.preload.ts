@@ -1,17 +1,13 @@
 // Copyright 2020 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { CURRENT_ATTACHMENT_VERSION } from '../../app/attachments.node.ts';
 import type {
   AttachmentDraftType,
   AttachmentType,
   ScreenshotType,
 } from '../types/Attachment.std.ts';
-import {
-  copyDraftIntoAttachmentDirectory,
-  getAbsoluteDraftPath,
-} from './migrations.preload.ts';
 import { getExistingAttachmentDataForReuse } from './attachments/deduplicateAttachment.preload.ts';
+import { CURRENT_ATTACHMENT_VERSION } from './Attachment.std.ts';
 
 async function reuseOrCopy({
   plaintextHash,
@@ -50,9 +46,11 @@ async function reuseOrCopy({
     }
   }
 
-  const { path: newPath } = await copyDraftIntoAttachmentDirectory(
-    getAbsoluteDraftPath(path)
-  );
+  const newPath = await window.IPC.copyAttachment({
+    path,
+    from: 'draft',
+    to: 'attachment',
+  });
 
   return {
     version: CURRENT_ATTACHMENT_VERSION,

@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReadonlyDeep } from 'type-fest';
-import { trigger } from '../../shims/events.dom.ts';
+import { requestManualConnect } from '../../textsecure/WebAPI.preload.ts';
 import type { LocaleMessagesType } from '../../types/I18N.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import type { MenuOptionsType } from '../../types/menu.std.ts';
 import { noopAction, type NoopActionType } from './noop.std.ts';
 import type { AciString, PniString } from '../../types/ServiceId.std.ts';
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { ThemeType } from '../../types/Util.std.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
@@ -17,7 +17,6 @@ import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 
 // oxlint-disable-next-line signal-desktop/enforce-type-alias-readonlydeep
 export type UserStateType = Readonly<{
-  attachmentsPath: string;
   i18n: LocalizerType;
   isMainWindowFullScreen: boolean;
   isMainWindowMaximized: boolean;
@@ -31,8 +30,6 @@ export type UserStateType = Readonly<{
   ourPni: PniString | undefined;
   platform: string;
   regionCode: string | undefined;
-  stickersPath: string;
-  tempPath: string;
   theme: ThemeType;
   version: string;
 }>;
@@ -101,7 +98,7 @@ function userChanged(attributes: {
 }
 
 function manualReconnect(): NoopActionType {
-  trigger('manualConnect');
+  requestManualConnect();
 
   return noopAction('manualReconnect');
 }
@@ -124,7 +121,6 @@ export function getEmptyState(): UserStateType {
   }
 
   return {
-    attachmentsPath: 'missing',
     i18n: Object.assign(intlNotSetup, {
       getLocale: intlNotSetup,
       getIntl: intlNotSetup,
@@ -153,8 +149,6 @@ export function getEmptyState(): UserStateType {
     ourPni: undefined,
     platform: 'missing',
     regionCode: 'missing',
-    stickersPath: 'missing',
-    tempPath: 'missing',
     theme: ThemeType.light,
     version: '0.0.0',
   };

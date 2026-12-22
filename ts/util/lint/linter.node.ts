@@ -3,9 +3,8 @@
 
 import * as fs from 'node:fs';
 import { join, relative } from 'node:path';
-import normalizePath from 'normalize-path';
 import pMap from 'p-map';
-import FastGlob from 'fast-glob';
+import { glob } from 'tinyglobby';
 
 import type { ExceptionType, RuleType } from './types.std.ts';
 import { REASONS } from './types.std.ts';
@@ -22,7 +21,7 @@ const rulesPath = join(__dirname, 'rules.json');
 const exceptionsPath = join(__dirname, 'exceptions.json');
 const basePath = join(__dirname, '../../..');
 
-const searchPattern = normalizePath(join(basePath, '**/*.{js,mjs,ts,tsx}'));
+const searchPattern = '**/*.{js,mjs,ts,tsx}';
 
 const THIRD_PARTY_PATHS = ['node_modules/', 'js/', 'components/'];
 
@@ -86,8 +85,8 @@ const excludedFilesRegexp = RegExp(
     // Github workflows
     '^.github/.+',
 
-    // Installable local dependencies
-    '^packages/.+',
+    // Installable local dependencies (axo source is checked like ts/)
+    '^packages/(?!(axo|emoji)/src/).+',
 
     // Modules we trust
     '^node_modules/@react-aria/.+',
@@ -102,7 +101,6 @@ const excludedFilesRegexp = RegExp(
     '^node_modules/react-dom/.+',
     '^node_modules/react-icon-base/.+',
     '^node_modules/react-input-autosize/.+',
-    '^node_modules/react-popper/.+',
     '^node_modules/react-redux/.+',
     '^node_modules/react-router/.+',
     '^node_modules/react-select/.+',
@@ -124,6 +122,8 @@ const excludedFilesRegexp = RegExp(
     '^node_modules/@humanwhocodes/config-array/.+',
     '^node_modules/@mixer/parallel-prettier/.+',
     '^node_modules/@eslint/.+',
+    '^node_modules/@signalapp/axo/.+',
+    '^node_modules/@signalapp/emoji/.+',
     '^node_modules/@signalapp/mock-server/.+',
     '^node_modules/@signalapp/mute-state-change/node_modules/prettier/.+',
     '^node_modules/@signalapp/clonefile/node_modules/prettier/.+',
@@ -186,7 +186,6 @@ const excludedFilesRegexp = RegExp(
     '^node_modules/@typescript-eslint.+',
     '^node_modules/esprima/.+',
     '^node_modules/express/.+',
-    '^node_modules/fast-glob/.+',
     '^node_modules/file-entry-cache/.+',
     '^node_modules/file-system-cache/.+', // Currently only used in storybook
     '^node_modules/finalhandler/.+',
@@ -383,10 +382,11 @@ async function main(argv: ReadonlyArray<string>): Promise<void> {
   let unusedExceptions = exceptions;
 
   const results: Array<ExceptionType> = [];
+  const resultLocations: Array<string> = [];
   let scannedCount = 0;
 
   await pMap(
-    await FastGlob(searchPattern, { onlyFiles: true }),
+    await glob(searchPattern, { cwd: basePath, absolute: true }),
     async (file: string) => {
       const relativePath = relative(basePath, file).replace(/\\/g, '/');
 
@@ -412,7 +412,7 @@ async function main(argv: ReadonlyArray<string>): Promise<void> {
           return;
         }
 
-        lines.forEach((line: string) => {
+        lines.forEach((line: string, index: number) => {
           if (!rule.regex.test(line)) {
             return;
           }
@@ -444,6 +444,9 @@ async function main(argv: ReadonlyArray<string>): Promise<void> {
               updated: now.toJSON(),
               reasonDetail: '<optional>',
             });
+            resultLocations.push(
+              `${relativePath}:${index + 1}  ${rule.name} needs an exception`
+            );
           }
         });
       });
@@ -479,9 +482,18 @@ async function main(argv: ReadonlyArray<string>): Promise<void> {
     process.exit();
   }
 
-  console.log();
-  console.log('Questionable lines:');
-  console.log(JSON.stringify(sortExceptions(results), null, '  '));
+  if (results.length) {
+    console.log();
+    console.log('Questionable lines:');
+    for (const location of resultLocations.toSorted()) {
+      console.log(`  ${location}`);
+    }
+    console.log();
+    console.log(
+      `If they are safe, add these to ${relative(basePath, exceptionsPath)}:`
+    );
+    console.log(JSON.stringify(sortExceptions(results), null, '  '));
+  }
 
   if (unusedExceptions.length) {
     console.log();

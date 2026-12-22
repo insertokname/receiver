@@ -10,15 +10,18 @@ import type {
   HydratedBodyRangesType,
 } from '../types/BodyRange.std.ts';
 import type { ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import * as grapheme from '../util/grapheme.std.ts';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 
 export type CompositionTextAreaProps = {
   bodyRanges: HydratedBodyRangesType | null;
+  conversationId?: string | null;
+  sortedGroupMembers?: ReadonlyArray<ConversationType> | null;
   i18n: LocalizerType;
   isActive: boolean;
   isFormattingEnabled: boolean;
@@ -59,6 +62,8 @@ export type CompositionTextAreaProps = {
  */
 export function CompositionTextArea({
   bodyRanges,
+  conversationId,
+  sortedGroupMembers,
   draftText,
   getPreferredBadge,
   i18n,
@@ -178,10 +183,10 @@ export function CompositionTextArea({
         sendCounter={0}
         theme={theme}
         emojiSkinToneDefault={emojiSkinToneDefault}
-        // These do not apply in the forward modal because there isn't
-        // strictly one conversation
-        conversationId={null}
-        sortedGroupMembers={null}
+        // Not provided in the forward modal because there isn't strictly one
+        // conversation
+        conversationId={conversationId ?? null}
+        sortedGroupMembers={sortedGroupMembers ?? null}
         // we don't edit in this context
         draftEditMessage={null}
         // rendered in the forward modal

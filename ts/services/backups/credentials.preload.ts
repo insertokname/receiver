@@ -38,7 +38,7 @@ import {
   setBackupSignatureKey,
   getBackupCDNCredentials,
   getBackupCredentials,
-  setBackupId,
+  setBackupId as webAPISetBackupId,
 } from '../../textsecure/WebAPI.preload.ts';
 import {
   getBackupKey,
@@ -50,9 +50,9 @@ import { isTestOrMockEnvironment } from '../../environment.std.ts';
 import {
   areRemoteBackupsTurnedOn,
   canAttemptRemoteBackupDownload,
-} from '../../util/isBackupEnabled.preload.ts';
-import { CheckScheduler } from '../../util/CheckScheduler.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+} from '../../util/isBackupEnabled.dom.ts';
+import { CheckScheduler } from '../../util/CheckScheduler.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 const { throttle } = lodashFp;
 
@@ -242,14 +242,7 @@ export class BackupCredentials {
         error.code === 404
       ) {
         // Backup id is missing
-        const messagesRequest = messagesCtx.getRequest();
-        const mediaRequest = mediaCtx.getRequest();
-
-        // Set it
-        await setBackupId({
-          messagesBackupAuthCredentialRequest: messagesRequest.serialize(),
-          mediaBackupAuthCredentialRequest: mediaRequest.serialize(),
-        });
+        await this.setBackupId();
 
         // And try again!
         response = await getBackupCredentials({
@@ -316,6 +309,7 @@ export class BackupCredentials {
       const credential = ctx.receive(
         credentialRes,
         redemptionTime,
+        type,
         serverPublicParams
       );
 
@@ -355,6 +349,15 @@ export class BackupCredentials {
     strictAssert(result.length === 14, 'Expected one week of credentials');
 
     return result;
+  }
+
+  public async setBackupId(): Promise<void> {
+    const messagesCtx = this.#getAuthContext(BackupCredentialType.Messages);
+    const mediaCtx = this.#getAuthContext(BackupCredentialType.Media);
+    await webAPISetBackupId({
+      messagesBackupAuthCredentialRequest: messagesCtx.getRequest().serialize(),
+      mediaBackupAuthCredentialRequest: mediaCtx.getRequest().serialize(),
+    });
   }
 
   #getAuthContext(

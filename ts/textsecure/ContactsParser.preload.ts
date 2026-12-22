@@ -11,24 +11,19 @@ import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { DurationInSeconds } from '../util/durations/index.std.ts';
 import { DelimitedStream } from '../util/DelimitedStream.node.ts';
 import {
-  getAbsoluteAttachmentPath,
   readAttachmentData,
   writeNewAttachmentData,
 } from '../util/migrations.preload.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { computeHash, getRandomBytes } from '../Crypto.node.ts';
+import { computeHash } from '../Crypto.node.ts';
 import {
   fromAciUuidBytesOrString,
   toAciObject,
 } from '../util/ServiceId.node.ts';
 import * as Bytes from '../Bytes.std.ts';
-import {
-  decryptAttachmentV2ToSink,
-  encryptAttachmentV2ToDisk,
-} from '../AttachmentCrypto.node.ts';
 import { drop } from '../util/drop.std.ts';
 import { encodeDelimited } from '../util/encodeDelimited.std.ts';
-import { CURRENT_ATTACHMENT_VERSION } from '../../app/attachments.node.ts';
+import { CURRENT_ATTACHMENT_VERSION } from '../util/Attachment.std.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
 import { isNumber } from 'lodash';
 import { toLogFormat } from '../types/errors.std.ts';
@@ -36,7 +31,10 @@ import {
   APPLICATION_OCTET_STREAM,
   stringToMIMEType,
 } from '../types/MIME.std.ts';
-import { KEY_SET_LENGTH } from '../types/Crypto.std.ts';
+import { isMe } from '../util/whatTypeOfConversation.dom.ts';
+import { toWritableStream } from '../util/writableStream.std.ts';
+import { writeAttachment } from '../util/writeAttachment.dom.ts';
+import { readAttachment } from '../util/readAttachment.dom.ts';
 
 import type { ContactAvatarType } from '../types/Avatar.std.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
@@ -84,17 +82,12 @@ export async function parseContactsV2(
   const contacts = new Array<ContactDetailsWithAvatar>();
   parseContactsTransform.on('data', contact => contacts.push(contact));
 
-  await decryptAttachmentV2ToSink(
-    {
-      idForLogging: 'parseContactsV2',
-
-      ciphertextPath: getAbsoluteAttachmentPath(attachment.path),
-      keysBase64: attachment.localKey,
-      size: attachment.size,
-      type: 'local',
-    },
-    parseContactsTransform
-  );
+  await readAttachment({
+    path: attachment.path,
+    localKey: attachment.localKey,
+    size: attachment.size,
+    sink: toWritableStream(parseContactsTransform),
+  });
 
   return contacts;
 }
@@ -146,19 +139,29 @@ class EncodeContactsStream extends Readable {
       return this._read();
     }
 
-    const aci = contact.getAci();
-    if (!aci) {
-      return this._read();
-    }
-
     drop(
       this.#queue.add(async () => {
-        const given = contact.get('systemGivenName');
-        const family = contact.get('systemFamilyName');
+        const aci = contact.getAci();
 
-        const fullName =
-          given && family ? `${given} ${family}` : given || family;
-        const avatar = contact.get('avatar');
+        let fullName: string | undefined;
+        if (isMe(contact.attributes) && !contact.get('systemGivenName')) {
+          const given = contact.get('profileName');
+          const family = contact.get('profileFamilyName');
+
+          fullName = given && family ? `${given} ${family}` : given || family;
+        } else {
+          const given = contact.get('systemGivenName');
+          const family = contact.get('systemFamilyName');
+
+          fullName = given && family ? `${given} ${family}` : given || family;
+        }
+
+        let avatar: ContactAvatarType | null | undefined;
+        if (isMe(contact.attributes) && !contact.get('avatar')) {
+          avatar = contact.get('profileAvatar');
+        } else {
+          avatar = contact.get('avatar');
+        }
 
         let avatarData: Uint8Array<ArrayBuffer> | undefined;
         let contentType = 'image/jpeg';
@@ -180,8 +183,8 @@ class EncodeContactsStream extends Readable {
 
         const details = Proto.ContactDetails.encode({
           number: contact.get('e164') ?? null,
-          aci,
-          aciBinary: toAciObject(aci).getRawUuidBytes(),
+          aci: aci ?? null,
+          aciBinary: aci ? toAciObject(aci).getRawUuidBytes() : null,
           name: fullName ?? null,
           avatar: Bytes.isNotEmpty(avatarData)
             ? {
@@ -219,15 +222,8 @@ export async function encodeContactsV2(
       plaintextSize = size;
     },
   });
-  const keys = getRandomBytes(KEY_SET_LENGTH);
-
-  const { plaintextHash, path } = await encryptAttachmentV2ToDisk({
-    plaintext: {
-      stream,
-    },
-    keys,
-    needIncrementalMac: false,
-    getAbsoluteAttachmentPath,
+  const { keys, plaintextHash, path } = await writeAttachment({
+    body: stream,
   });
 
   strictAssert(
@@ -247,14 +243,14 @@ export async function encodeContactsV2(
 
 // Note: exported only for testing
 export class ParseContactsTransform extends DelimitedStream {
-  protected override getTrailerSize(frame: Buffer<ArrayBuffer>): number {
+  protected override getTrailerSize(frame: Uint8Array<ArrayBuffer>): number {
     const contact = Proto.ContactDetails.decode(frame);
     return contact.avatar?.length ?? 0;
   }
 
   protected override async pushFrame(
-    frame: Buffer<ArrayBuffer>,
-    avatarData: Buffer<ArrayBuffer>
+    frame: Uint8Array<ArrayBuffer>,
+    avatarData: Uint8Array<ArrayBuffer>
   ): Promise<void> {
     const contact = Proto.ContactDetails.decode(frame);
 

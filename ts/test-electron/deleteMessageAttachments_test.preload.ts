@@ -5,7 +5,7 @@ import { assert } from 'chai';
 import fsExtra from 'fs-extra';
 import { v4 as generateUuid } from 'uuid';
 import { readdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { join, dirname } from 'node:path';
 
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import {
@@ -19,17 +19,22 @@ import type { AttachmentType } from '../types/Attachment.std.ts';
 import {
   getAbsoluteAttachmentPath,
   getAbsoluteDownloadsPath,
-  getAbsoluteDraftPath,
   maybeDeleteAttachmentFile,
 } from '../util/migrations.preload.ts';
+import { getDraftPath } from '../../app/attachments.node.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import {
   cleanupAllMessageAttachmentFiles,
   cleanupAttachmentFiles,
   cleanupMessages,
 } from '../util/cleanup.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { applyDeleteAttachmentFromMessage } from '../util/deleteForMe.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { MessageCache } from '../services/MessageCache.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
+  testAttachmentDigest,
   testAttachmentLocalKey,
   testPlaintextHash,
 } from '../test-helpers/attachments.node.ts';
@@ -47,7 +52,7 @@ function getAbsolutePath(
     case 'download':
       return getAbsoluteDownloadsPath(path);
     case 'draft':
-      return getAbsoluteDraftPath(path);
+      return join(getDraftPath(window.SignalContext.config.userDataPath), path);
     default:
       throw missingCaseError(type);
   }
@@ -634,6 +639,78 @@ describe('deleteMessageAttachments', () => {
       assert.sameDeepMembers(listFiles('attachment'), [
         'attachment0',
         'attachment4',
+      ]);
+    });
+  });
+
+  describe('applyDeleteAttachmentFromMessage', () => {
+    beforeEach(async () => {
+      await itemStorage.user.setAciAndDeviceId(generateAci(), 1);
+      MessageCache.install();
+      await writeFiles(4, 'attachment');
+    });
+
+    it('deletes the attachment from edit history', async () => {
+      const clientUuid = generateUuid();
+      const photo: AttachmentType = {
+        size: 1,
+        contentType: IMAGE_JPEG,
+        version: 2,
+        path: 'attachment0',
+        clientUuid,
+        digest: testAttachmentDigest(),
+        plaintextHash: testPlaintextHash(),
+        thumbnail: { size: 1, contentType: IMAGE_JPEG, path: 'attachment1' },
+      };
+      const otherPhoto: AttachmentType = {
+        size: 1,
+        contentType: IMAGE_JPEG,
+        version: 2,
+        path: 'attachment2',
+        clientUuid: generateUuid(),
+        digest: testAttachmentDigest(),
+        plaintextHash: testPlaintextHash(),
+        thumbnail: { size: 1, contentType: IMAGE_JPEG, path: 'attachment3' },
+      };
+      const attributes: MessageAttributesType = {
+        ...composeMessage(),
+        attachments: [photo, otherPhoto],
+        editHistory: [
+          {
+            timestamp: Date.now(),
+            received_at: Date.now(),
+            attachments: [photo, otherPhoto],
+          },
+          {
+            timestamp: Date.now() - 1,
+            received_at: Date.now() - 1,
+            attachments: [{ ...photo }],
+          },
+        ],
+      };
+      const message = window.MessageCache.register(
+        new MessageModel(attributes)
+      );
+
+      await applyDeleteAttachmentFromMessage(
+        message,
+        { clientUuid },
+        { logId: 'test', shouldSave: false }
+      );
+
+      assert.deepStrictEqual(
+        message.get('attachments')?.map(item => item.path),
+        ['attachment2']
+      );
+      assert.deepStrictEqual(
+        message.get('editHistory')?.map(edit => {
+          return edit.attachments?.map(item => item.path);
+        }),
+        [['attachment2'], []]
+      );
+      assert.sameDeepMembers(listFiles('attachment'), [
+        'attachment2',
+        'attachment3',
       ]);
     });
   });

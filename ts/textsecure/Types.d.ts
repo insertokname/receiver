@@ -17,10 +17,11 @@ import type { DurationInSeconds } from '../util/durations/index.std.ts';
 import type { AnyPaymentEvent } from '../types/Payment.std.ts';
 import type { RawBodyRange } from '../types/BodyRange.std.ts';
 import type { StoryMessageRecipientsType } from '../types/Stories.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type { EmbeddedContactType } from '../types/EmbeddedContact.std.ts';
 import type {
   DurationSecs,
+  GroupId,
   ReceivedTimestampMs,
   SentTimestampMs,
   ServerTimestampMs,
@@ -142,11 +143,17 @@ export type ProcessedGroupV2Context = {
   masterKey: string;
   revision?: number;
   groupChange?: string;
+  deleteData?: ProcessedGroupV2ContextDeleteData;
 
   // Computed fields
   id: string;
   secretParams: string;
   publicParams: string;
+};
+
+export type ProcessedGroupV2ContextDeleteData = {
+  memberAcis: ReadonlyArray<AciString>;
+  terminate?: boolean;
 };
 
 export type ProcessedQuoteAttachment = {
@@ -158,6 +165,7 @@ export type ProcessedQuoteAttachment = {
 export type ProcessedQuote = {
   id?: number;
   authorAci?: AciString;
+  groupId: GroupId | null;
   text?: string;
   attachments: ReadonlyArray<ProcessedQuoteAttachment>;
   bodyRanges?: ReadonlyArray<ProcessedBodyRange>;

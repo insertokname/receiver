@@ -8,7 +8,7 @@ import type { ConversationModel } from '../../models/conversations.preload.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { SignalService as Proto, Backups } from '../../protobuf/index.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { APPLICATION_OCTET_STREAM } from '../../types/MIME.std.ts';
 import { PaymentEventKind } from '../../types/Payment.std.ts';
 import { ContactFormType } from '../../types/EmbeddedContact.std.ts';
@@ -23,12 +23,13 @@ import {
   OUR_ACI,
 } from './helpers.preload.ts';
 import { loadAllAndReinitializeRedux } from '../../services/allLoaders.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import {
   generateAci,
   generatePni,
 } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const CONTACT_A = generateAci();
 const GROUP_ID = Bytes.toBase64(getRandomBytes(32));
@@ -419,7 +420,7 @@ describe('backup/non-bubble messages', () => {
         ],
         reactions: [
           {
-            emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+            emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
             fromId: contactA.id,
             targetTimestamp: 1,
             timestamp: 1,
@@ -503,7 +504,7 @@ describe('backup/non-bubble messages', () => {
         unidentifiedDeliveryReceived: true,
         // TODO (DESKTOP-6845): properly handle data FilePointer
         sticker: {
-          emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+          emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
           packId: Bytes.toHex(getRandomBytes(16)),
           stickerId: 1,
           packKey: Bytes.toBase64(getRandomBytes(32)),
@@ -515,7 +516,7 @@ describe('backup/non-bubble messages', () => {
         },
         reactions: [
           {
-            emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+            emoji: Emoji.getDefaultVariant(FakeEmoji.THUMBS_UP),
             fromId: contactA.id,
             targetTimestamp: 1,
             timestamp: 1,

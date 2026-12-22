@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Norėdami skambinti su vaizdu, privalote leisti Signal Desktop gauti prieigą prie jūsų kameros."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Suteikite „Signal Desktop“ prieigą prie jūsų kameros."
+  },
   "icu:allowAccess": {
     "messageformat": "Leisti prieigą"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} balsavo apklausoje „{pollQuestion}“"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Susiejote naują įrenginį"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Rodyti įrenginį"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Įrenginys atsietas"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Išsiuntimas nepavyko"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Ši grupė buvo uždaryta"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Jūs daugiau nebesate šios grupės narys"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Rodyti saugumo numerį"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Iš kieno nors gavus lipduką, lipdukų paketas bus rodomas čia."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Paslėpti lipdukų paketai"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Rodyti paslėptus lipdukų paketus"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Slėpti paslėptus lipdukų paketus"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Įdiegti"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Tai pašalins lipdukų paketą. Norint pridėti iš naujo, reikės nuorodos arba lipduko žinutės."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Tai paslėps lipdukų paketą jūsų prieinamuose lipdukų paketuose."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Slėpti"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Slėpti"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Nebeslėpti"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Vilkite norėdami pakeisti lipdukų paketų tvarką"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Pridėti lipduką"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Atsakyti"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Siųsti"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Atšaukti"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Lipdukas"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Atšaukti"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "„Spoiler“"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Teksto formatavimas"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Slinkti į sąrašo viršų"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Visi"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reakcijos"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Saugos patarimai"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Nuleisti ranką"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Nustatymai"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Skambučių nustatymai"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Skambutis visame ekrane"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Skambutis su {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Padidinti peržiūrą"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Nėra prieinamų įrenginių"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Numatytoji"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Numatytasis: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} pašalino naudotoją {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} pašalino {memberName} ir ištrynė grupės žinutes šio žmogaus įrenginyje."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} išėjo iš grupės."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Tu pašalinai naudotoją {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Jūs pašalinote {memberName} ir ištrynėte grupės žinutes šio žmogaus įrenginyje."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Narys pašalino naudotoją {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} pašalino tave."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} pašalino jus ir ištrynė grupės žinutes jūsų įrenginyje."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Jūs išėjote iš grupės."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Jūs uždarėte grupę"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Uždarėte grupę ir ištrynėte grupės žinutes."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} uždarė grupę"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} uždarė grupę ir ištrynė grupės žinutes."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Ši grupė buvo uždaryta"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Sužinoti daugiau"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Naujinti"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Kas yra naujosios grupės?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Naujinti į naująją grupę"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Naujosiose grupėse yra tokios ypatybės kaip @paminėjimai, grupių administratoriai, o ateityje ypatybių bus dar daugiau."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Visa prieš naujinimą buvusi žinučių istorija ir medija buvo išsaugota."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Visa prieš naujinimą buvusi žinučių istorija ir medija bus išsaugota."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Norėdami vėl prisijungti prie šios grupės, turėsite priimti pakvietimą ir negausite jokių grupės žinučių tol, kol jo nepriimsite."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} narys, norėdamas vėl prisijungti prie šios grupės, turės priimti pakvietimą ir negaus jokių grupės žinučių tol, kol jo nepriims.} few {{count,number} nariai, norėdami vėl prisijungti prie šios grupės, turės priimti pakvietimą ir negaus jokių grupės žinučių tol, kol jo nepriims.} many {{count,number} narių, norėdami vėl prisijungti prie šios grupės, turės priimti pakvietimą ir negaus jokių grupės žinučių tol, kol jo nepriims.} other {{count,number} narių, norėdami vėl prisijungti prie šios grupės, turės priimti pakvietimą ir negaus jokių grupės žinučių tol, kol jo nepriims.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Šie nariai negali prisijungti prie naujosios grupės ir todėl bus iš jos pašalinti:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Šis narys negali prisijungti prie naujosios grupės ir todėl bus iš jos pašalintas:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} narys negali prisijungti prie naujosios grupės ir todėl bus iš jos pašalintas.} few {{count,number} nariai negali prisijungti prie naujosios grupės ir todėl bus iš jos pašalinti.} many {{count,number} narių negali prisijungti prie naujosios grupės ir todėl bus iš jos pašalinti.} other {{count,number} narių negali prisijungti prie naujosios grupės ir todėl bus iš jos pašalinti.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Šie nariai negalėjo prisijungti prie naujosios grupės ir todėl buvo iš jos pašalinti:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sinchronizavimas pristabdytas"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Skambučio metu sinchronizavimas pristabdytas"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Atkurta: {currentSize} iš {totalSize}"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Norėdami tęsti sinchronizavimą, spustelėkite „{resumeButtonText}“."
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Sinchronizavimas tęsis užbaigus skambutį"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Tęsti"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Negalite siųsti žinučių, nes grupė buvo uždaryta."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Negalite siųsti žinučių, nes nebesate šios grupės narys."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Vienkartinė peržiūra"
@@ -5256,13 +5292,31 @@
     "messageformat": "Išeiti"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Uždaryti „{groupName}“?"
+    "messageformat": "Užbaigti „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Nariai nebegalės siųsti žinučių arba skambinti į grupę. Jiems bus pranešta, kad uždarėte šią grupę, ir jie vis dar turės prieigą prie žinučių istorijos."
+    "messageformat": "Nariai nebegalės siųsti žinučių arba skambinti į grupę. Jiems bus pranešta, kad jūs uždarėte grupę."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Uždaryti grupę"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Uždaryti grupę ir ištrinti žinutes"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Uždaryti „{groupName}“ ir visiems ištrinti grupės žinutes?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Tai ištrins grupės žinutes, skambučių žurnalus, istorijas ir narių sąrašą visiems nariams. Liks grupės pavadinimas ir grupę uždariusio asmens vardas."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Kai kurie nariai žinučių ištrinti negali"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Kai kuriems grupės nariams žinučių ištrinti neįmanoma. Ištrinti žinutes visiems kitiems?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Vis tiek ištrinti žinutes"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Tai visam laikui uždarys grupę. Ar tikrai norite tęsti?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Neseniai pasikeitė profilio vardą iš {oldName} į {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Šalinti iš grupės"
+    "messageformat": "Šalinti"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Ištrinti ir pašalinti žinutes"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Šiam naudotojui žinučių ištrinti neįmanoma."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Pašalinti „{name}“ iš grupės?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Pašalinti „{name}“ iš grupės? Šis žmogus nebegalės iš naujo prisijungti per grupės nuorodą."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Pašalinti {name} iš grupės?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Pašalinti „{name}“ ir ištrinti grupės žinutes iš šio žmogaus įrenginio?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Šiam žmogui bus pranešta, kad jūs pašalinote jį iš grupės."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Šiam žmogui bus pranešta, kad jūs pašalinote jį iš grupės. Šis žmogus nebegalės prisijungti per grupės nuorodą."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Tai ištrins visas žinutes, skambučių žurnalus, istorijas ir narių sąrašą iš „{groupName}“ šio žmogaus įrenginyje. Liks grupės pavadinimas ir šį žmogų pašalinusio asmens vardas."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Patvirtinkite, norėdami tęsti susirašinėjimą"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Redaguoti įrenginio pavadinimą"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Įrenginio pavadinimo pakeisti nepavyko"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Nepavyko pakeisti įrenginio pavadinimo. Patikrinkite interneto ryšį ir bandykite dar kartą."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Atsieti „{name}“"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Atsieti"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Įrenginio atsieti nepavyko"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Nepavyksta atsieti įrenginio. Patikrinkite interneto ryšį ir bandykite dar kartą."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skenuoti QR kodą"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Paleisti iš naujo"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Sisteminis"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Programa"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Būkite savimi kiekvienoje žinutėje."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Susieti savo paskyrą"
+    "messageformat": "Susieti savo paskyrą",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Daugiau parinkčių"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Daugiau nebeprieinama"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontekstinis meniu"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Naudotojo vardas"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adresas"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Nežinoma grupė"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Pradinė žinutė ir grupė nerastos"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Atsakyti asmeniškai"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Šis asmuo naudoja tiesioginių atsakymų nepalaikančią „Signal“ versiją"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Atsakyti tiesiogiai"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Kas naujo"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Smulkūs patobulinimai, klaidų pataisymai ir veikimo pagerinimas. Ačiū, kad naudoji „Signal“!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Adresatų bendrinimo palaikymas."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Patobulintas susietųjų garso įrenginių tvarkymas ir efektyvumas."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

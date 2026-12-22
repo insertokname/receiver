@@ -4,12 +4,12 @@ import { memo } from 'react';
 import { useSelector } from 'react-redux';
 import { PendingInvites } from '../../components/conversation/conversation-details/PendingInvites.dom.tsx';
 import { getIntl, getTheme } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getConversationByIdSelector,
   getConversationByServiceIdSelector,
 } from '../selectors/conversations.dom.ts';
-import { getGroupMemberships } from '../../util/getGroupMemberships.dom.ts';
+import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { assertDev } from '../../util/assert.std.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';

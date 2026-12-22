@@ -8,7 +8,7 @@ import { assert } from 'chai';
 
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import * as Bytes from '../../Bytes.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import type { AciString } from '../../types/ServiceId.std.ts';
 import { ReadStatus } from '../../messages/MessageReadStatus.std.ts';
 import { SeenStatus } from '../../MessageSeenStatus.std.ts';
@@ -41,9 +41,9 @@ import {
   getPlaintextHashForInMemoryAttachment,
 } from '../../AttachmentCrypto.node.ts';
 import { KIBIBYTE } from '../../types/AttachmentSize.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { omit } = lodash;
 
@@ -387,6 +387,52 @@ describe('backup/attachments', () => {
         ],
         { backupLevel: BackupLevel.Paid }
       );
+    });
+    it('sanitizes file names in edit history', async () => {
+      const fileName = 'invoice-\u202Efdp.html';
+      const expectedFileName = 'invoice-\uFFFDfdp.html';
+      const current = composeAttachment(1, { fileName });
+      const original = composeAttachment(2, { fileName });
+      const message = composeMessage(3, {
+        body: 'edited',
+        attachments: [current],
+        editMessageTimestamp: 5,
+        editMessageReceivedAtMs: 5,
+        editHistory: [
+          {
+            body: 'edited',
+            attachments: [current],
+            timestamp: 5,
+            received_at: 5,
+            received_at_ms: 5,
+            readStatus: ReadStatus.Read,
+            unidentifiedDeliveryReceived: true,
+          },
+          {
+            body: 'original',
+            attachments: [original],
+            timestamp: 3,
+            received_at: 3,
+            received_at_ms: 3,
+            readStatus: ReadStatus.Read,
+            unidentifiedDeliveryReceived: true,
+          },
+        ],
+      });
+
+      await asymmetricRoundtripHarness([message], [message], {
+        backupLevel: BackupLevel.Free,
+        comparator: (_expected, msgInDB) => {
+          assert.strictEqual(
+            msgInDB.attachments?.[0]?.fileName,
+            expectedFileName
+          );
+          assert.strictEqual(
+            msgInDB.editHistory?.[1]?.attachments?.[0]?.fileName,
+            expectedFileName
+          );
+        },
+      });
     });
     it('deduplicates attachments on export based on mediaName', async () => {
       const attachment1 = composeAttachment(1);
@@ -855,7 +901,7 @@ describe('backup/attachments', () => {
           [
             composeMessage(1, {
               sticker: {
-                emoji: Emoji.MONKEY,
+                emoji: Emoji.assertVariant('🐒'),
                 packId,
                 packKey,
                 stickerId: 0,
@@ -872,7 +918,7 @@ describe('backup/attachments', () => {
           [
             composeMessage(1, {
               sticker: {
-                emoji: Emoji.MONKEY,
+                emoji: Emoji.assertVariant('🐒'),
                 packId,
                 packKey,
                 stickerId: 0,
@@ -919,7 +965,7 @@ describe('backup/attachments', () => {
           [
             composeMessage(1, {
               sticker: {
-                emoji: Emoji.MONKEY,
+                emoji: Emoji.assertVariant('🐒'),
                 packId,
                 packKey,
                 stickerId: 0,
@@ -936,7 +982,7 @@ describe('backup/attachments', () => {
           [
             composeMessage(1, {
               sticker: {
-                emoji: Emoji.MONKEY,
+                emoji: Emoji.assertVariant('🐒'),
                 packId,
                 packKey,
                 stickerId: 0,
@@ -964,7 +1010,7 @@ describe('backup/attachments', () => {
           [
             composeMessage(1, {
               sticker: {
-                emoji: Emoji.MONKEY,
+                emoji: Emoji.assertVariant('🐒'),
                 packId,
                 packKey,
                 stickerId: 0,
@@ -975,7 +1021,7 @@ describe('backup/attachments', () => {
           [
             composeMessage(1, {
               sticker: {
-                emoji: Emoji.MONKEY,
+                emoji: Emoji.assertVariant('🐒'),
                 packId,
                 packKey,
                 stickerId: 0,

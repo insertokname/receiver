@@ -5,19 +5,19 @@ import { useState } from 'react';
 
 import type { JSX } from 'react';
 
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { TitlebarDragArea } from './TitlebarDragArea.dom.tsx';
 import { ThemeType } from '../types/Util.std.ts';
 
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import {
   InputContainer,
   Spacer,
 } from './standaloneRegistration/util/StepComponents.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { AxoContactList } from '../axo/items/AxoContactList.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export type Props = {
   i18n: LocalizerType;
@@ -92,7 +92,7 @@ export function EntryPoint({
                 {i18n('icu:EntryPoint--Title--Line2')}
               </div>
               <Spacer className={tw('h-12')} />
-              <InputContainer className={tw('w-43.75')}>
+              <InputContainer className={tw('min-w-43.75')}>
                 <AxoButton.Root
                   variant="strong-primary"
                   size="lg"

@@ -1,8 +1,8 @@
 // Copyright 2025 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { decode } from 'blurhash';
-import * as Bytes from '../Bytes.std.ts';
+import { decode, isBlurhashValid } from 'blurhash';
+import { toBase64 } from '../Bytes.std.ts';
 
 const BITMAP_HEADER = new Uint8Array([
   // Header
@@ -73,7 +73,11 @@ export function computeBlurHashUrl(
   // Square by default
   desiredWidth = 1,
   desiredHeight = 1
-): string {
+): string | undefined {
+  if (!isBlurhashValid(blurHash).result) {
+    return undefined;
+  }
+
   const rawInvAspect =
     (Math.abs(desiredHeight) + 1e-23) / (Math.abs(desiredWidth) + 1e-23);
 
@@ -134,5 +138,5 @@ export function computeBlurHashUrl(
     bitmap[j] = rgba[i + 2]!;
   }
 
-  return `data:image/bmp;base64,${Bytes.toBase64(bitmap)}`;
+  return `data:image/bmp;base64,${toBase64(bitmap)}`;
 }

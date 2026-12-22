@@ -20,23 +20,23 @@ import {
   getShowStickerPickerHint,
 } from '../selectors/items.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
-import { useGifsActions } from '../ducks/gifs.preload.ts';
+import { useGifsActions } from '../ducks/gifs.dom.ts';
 import {
   fetchGiphySearch,
   fetchGiphyTrending,
   fetchGiphyFile,
 } from './fun/giphy.preload.ts';
-import { usePreferredReactionsActions } from '../ducks/preferredReactions.preload.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { usePreferredReactionsActions } from '../ducks/preferredReactions.dom.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
 import type { FunStickerSelection } from '../../components/fun/panels/FunPanelStickers.dom.tsx';
 import type { FunEmojiSelection } from '../../components/fun/panels/FunPanelEmojis.dom.tsx';
 import { getRecentGifs } from '../selectors/gifs.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
 import { isFavoriteStickersEnabled as getIsFavoriteStickersEnabled } from '../../util/stickers.preload.ts';
 import { drop } from '../../util/drop.std.ts';
-import { useToastActions } from '../ducks/toast.preload.ts';
+import { useToastActions } from '../ducks/toast.dom.ts';
 
 export type SmartFunProviderProps = Readonly<{
   children: ReactNode;

@@ -1,7 +1,6 @@
 // Copyright 2023 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createReadStream } from 'node:fs';
-import { PassThrough } from 'node:stream';
 import { LibSignalErrorBase, ErrorCode } from '@signalapp/libsignal-client';
 import type {
   AttachmentType,
@@ -25,29 +24,29 @@ import {
   putEncryptedAttachment,
   getConfig,
 } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import {
   type EncryptedAttachmentV2,
-  decryptAttachmentV2ToSink,
-  encryptAttachmentV2ToDisk,
   safeUnlink,
-  type PlaintextSourceType,
 } from '../AttachmentCrypto.node.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
 import { uuidToBytes } from './uuidToBytes.std.ts';
+import { isValidDuration } from './isValidDuration.std.ts';
 import { DAY, HOUR } from './durations/index.std.ts';
 import { isImageAttachment, isVideoAttachment } from './Attachment.std.ts';
 import { getAbsoluteAttachmentPath } from './migrations.preload.ts';
 import { isMoreRecentThan } from './timestamp.std.ts';
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import {
   isValidAttachmentKey,
   isValidDigest,
   isValidPlaintextHash,
 } from '../types/Crypto.std.ts';
 import type { ExistingAttachmentUploadData } from '../sql/Interface.std.ts';
-import { maybeRefreshRemoteConfig } from '../RemoteConfig.dom.ts';
+import { maybeRefreshRemoteConfig } from '../RemoteConfig.std.ts';
 import { strictAssert, assertDev } from './assert.std.ts';
+import { readAttachment } from './readAttachment.dom.ts';
+import { writeAttachment } from './writeAttachment.dom.ts';
 
 const CDNS_SUPPORTING_TUS = new Set([3]);
 const MAX_DURATION_TO_REUSE_ATTACHMENT_CDN_POINTER = 3 * DAY;
@@ -79,7 +78,7 @@ export async function uploadAttachment(
   const keys = getRandomBytes(64);
   const uploadTimestamp = Date.now();
 
-  const passthrough = new PassThrough();
+  const transform = new TransformStream();
   const [
     {
       cdnKey,
@@ -90,19 +89,16 @@ export async function uploadAttachment(
     encryptAndUploadAttachment({
       keys,
       needIncrementalMac: supportsIncrementalMac(attachment.contentType),
-      plaintext: { stream: passthrough, size: attachment.size },
+      stream: transform.readable,
+      size: attachment.size,
       uploadType: 'standard',
     }),
-    decryptAttachmentV2ToSink(
-      {
-        idForLogging: `uploadAttachment(${attachment.clientUuid})`,
-        size: attachment.size,
-        ciphertextPath: getAbsoluteAttachmentPath(attachment.path),
-        type: 'local',
-        keysBase64: attachment.localKey,
-      },
-      passthrough
-    ),
+    readAttachment({
+      size: attachment.size,
+      path: attachment.path,
+      localKey: attachment.localKey,
+      sink: transform.writable,
+    }),
   ]);
 
   return getAttachmentPointer(
@@ -228,9 +224,10 @@ function getAttachmentPointer(
     caption: caption || null,
     blurHash: blurHash || null,
     audioWaveform: audioWaveform?.length ? new Uint8Array(audioWaveform) : null,
-    audioDurationSeconds: isAudio(attachment.contentType)
-      ? duration || null
-      : null,
+    audioDurationSeconds:
+      isAudio(attachment.contentType) && isValidDuration(duration)
+        ? duration
+        : null,
 
     thumbnail: null,
   };
@@ -239,12 +236,14 @@ function getAttachmentPointer(
 export async function encryptAndUploadAttachment({
   keys,
   needIncrementalMac,
-  plaintext,
+  stream,
+  size,
   uploadType,
 }: {
   keys: Uint8Array<ArrayBuffer>;
   needIncrementalMac: boolean;
-  plaintext: PlaintextSourceType;
+  stream: ReadableStream<Uint8Array<ArrayBuffer>> | Uint8Array<ArrayBuffer>;
+  size: number;
   uploadType: 'standard' | 'backup';
 }): Promise<{
   cdnKey: string;
@@ -255,13 +254,12 @@ export async function encryptAndUploadAttachment({
   let absoluteCiphertextPath: string | undefined;
 
   try {
-    const encrypted = await encryptAttachmentV2ToDisk({
-      getAbsoluteAttachmentPath,
-      keys,
+    const encrypted = await writeAttachment({
+      size,
       needIncrementalMac,
-      plaintext,
+      keys,
+      body: stream,
     });
-
     absoluteCiphertextPath = getAbsoluteAttachmentPath(encrypted.path);
 
     switch (uploadType) {
@@ -294,6 +292,8 @@ export async function encryptAndUploadAttachment({
       await maybeRefreshRemoteConfig({
         getConfig,
         storage: itemStorage,
+        ourVersion: window.getVersion(),
+        showToast: window.reduxActions.toast.showToast,
       });
     }
     throw error;
@@ -308,10 +308,12 @@ export async function uploadFile({
   absoluteCiphertextPath,
   ciphertextFileSize,
   uploadForm,
+  abortSignal,
 }: {
   absoluteCiphertextPath: string;
   ciphertextFileSize: number;
   uploadForm: AttachmentUploadFormType;
+  abortSignal?: AbortSignal;
 }): Promise<void> {
   if (CDNS_SUPPORTING_TUS.has(uploadForm.cdn)) {
     const fetchFn = createFetchForAttachmentUpload(uploadForm);
@@ -324,12 +326,14 @@ export async function uploadFile({
       fileSize: ciphertextFileSize,
       reader: defaultFileReader,
       fetchFn,
+      signal: abortSignal,
     });
   } else {
     await putEncryptedAttachment(
       (start, end) => createReadStream(absoluteCiphertextPath, { start, end }),
       ciphertextFileSize,
-      uploadForm
+      uploadForm,
+      abortSignal
     );
   }
 }

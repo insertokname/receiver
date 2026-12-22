@@ -9,17 +9,17 @@ import {
   eraseMessageContents,
   cleanupFilesAndReferencesToMessage,
 } from '../../util/cleanup.preload.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import type { PollMessageAttribute } from '../../types/Polls.dom.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
 import { IMAGE_JPEG } from '../../types/MIME.std.ts';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { getAbsoluteAttachmentPath } from '../../util/migrations.preload.ts';
 import { getAttachmentsPath } from '../../../app/attachments.node.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 
 async function writeAttachmentFile(path: string) {
   await ensureFile(getAbsoluteAttachmentPath(path));

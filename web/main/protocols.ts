@@ -18,6 +18,10 @@
 // cut at M, and Content-Range is completed to `bytes N-M/size`, which
 // browsers' media players require. This protocol is kept stable across
 // builds: the worker of a newer build may serve an older page.
+//
+// The page's own code also reads and writes its files with fetch() on these
+// URLs (GET, HEAD, PUT, DELETE); the page answers those itself, without the
+// service worker (installLocalFetch).
 
 const MESSAGE_TYPE = 'receiver:local-request';
 const PROTOCOL_VERSION = 1;
@@ -220,6 +224,30 @@ function serve(url: string, range: string | null, port: MessagePort): void {
 }
 
 /**
+ * Makes fetch() of a handled scheme (attachment://), or of a local URL this
+ * page made, call the handler directly. Browsers refuse such schemes, the
+ * service worker only takes GET, and Firefox and Safari cannot send streams.
+ */
+function installLocalFetch(): void {
+  const networkFetch = window.fetch.bind(window);
+  window.fetch = async (input, init) => {
+    const href = input instanceof Request ? input.url : String(input);
+    const url = unseal(href) ?? href;
+    const handler = handlers.get(/^([a-z]+):/.exec(url)?.[1] ?? '');
+    if (!handler) return networkFetch(input, init);
+
+    const { method, headers, body, signal } = { ...(input instanceof Request ? { method: input.method } : {}), ...init };
+    signal?.throwIfAborted();
+    return handler({
+      url,
+      method: method ?? 'GET',
+      headers: new Headers(headers),
+      body: body == null ? null : new Response(body).body,
+    } as unknown as Request);
+  };
+}
+
+/**
  * Answers the service worker's local requests from now on; `unsealUrl`
  * opens the URLs this page made (web/main/local-urls.ts).
  */
@@ -229,6 +257,7 @@ export function serveLocalRequests(
 ): void {
   unseal = unsealUrl;
   failed = onFailed;
+  installLocalFetch();
   if (!('serviceWorker' in navigator)) {
     warn('no service worker: attachments cannot be shown');
     return;

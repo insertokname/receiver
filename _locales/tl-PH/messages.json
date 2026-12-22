@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Para makapag-video call, i-allow ang Signal Desktop na magkaroon ng access sa iyong camera."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Payagan ang Signal Desktop na ma-access ang camera mo."
+  },
   "icu:allowAccess": {
     "messageformat": "Allow Access"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Si {sender} ay bumoto sa poll na: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Nag-link ka ng bagong device"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Tignan ang device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Naka-unlink ang device"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Failed ang pag-send"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Sinara na ang group na ito."
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Hindi ka na member ng group na ito."
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Tingnan ang Safety Number"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Kapag nakatanggap ka ng sticker mula sa isang tao, ipapakita rito ang sticker pack na 'yon."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Naka-hide na sticker packs"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Ipakita ang naka-hide na sticker packs"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "I-hide ang naka-hide na sticker packs"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "I-install"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Aalisin nito ang sticker pack. Hindi mo ito maaaring i-add ulit nang walang link o sticker message."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Itatago nito ang sticker pack mula sa available packs mo."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Itago"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Itago"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "I-unhide"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "I-drag para i-reorder ang sticker pack"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Mag-add ng sticker"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Tugon"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "I-send"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "I-cancel"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Sticker"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Kanselahin"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Text formatting"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Scroll to top of list"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Lahat"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Tips Para Sa Kaligtasan"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Ibaba ang Kamay"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Settings"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Settings ng tawag"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "I-fullscreen ang call"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Tawag kay/sa {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "I-maximize ang preview"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Walang devices na available"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Default"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Default: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "Tinanggal ni {adminName} si {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "Inalis mo si {adminName} at binura ang group messages sa kanilang device."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Umalis si {memberName} sa group."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Tinanggal mo si {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Inalis mo si {memberName} at binura ang group messages sa kanilang device."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Tinanggal ng isang member si {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "Tinanggal ka ni {adminName}."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Inalis ka ni {adminName} at binura ang group messages sa device mo."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Umalis ka sa group."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Sinara mo ang group"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Sinara mo ang group at binura ang group messages."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Sinara ni {memberName} ang group"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Sinara na ni {memberName} ang group at binura ang group messages."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Sinara na ang group na ito"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Matuto pa"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Upgrade"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Ano ang mga New Groups?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Mag-upgrade sa New Group"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Ang Bagong Groups ay may features tulad ng @mentions at group admins, at magdadagdagan pa ito ng ibang features sa hinaharap."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Lahat ng message history at media ay naingatan bago mangyari ang upgrade."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Lahat ng message history at media ay iingatan bago mangyari ang upgrade."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Kinakailangan mong mag-accept ng invite para maka-join ulit sa group na ito, at hindi ka makakatanggap ng group messages hanggang i-accept mo ito."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} member ang kailangang mag-accept ng invite para makasali ulit sa group na ito, at hindi makatatanggap ng group messages hanggang sa i-accept nila ito.} other {{count,number} members ang kailangang mag-accept ng invite para makasali ulit sa group na ito, at hindi makatatanggap ng group messages hanggang sa i-accept nila ito.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Ang members na ito'y hindi kayang mag-join sa New Groups, at matatanggal mula sa group:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Ang member na ito'y hindi kayang mag-join sa New Groups, at matatanggal mula sa group:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} member ang hindi makasali sa New Groups, at matatanggal siya sa group.} other {{count,number} members ang hindi makasali sa New Groups, at matatanggal siya sa group.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Ang members na ito'y hindi kayang mag-join sa New Groups, at matatanggal mula sa group:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Naka-pause ang pag-sync"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Naka-pause ang pag-sync habang nasa tawag"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} ng {totalSize} ang na-restore"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "I-click ang \"{resumeButtonText} para ipagpatuloy ang pag-sync"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Itutuloy ang pag-sync pagkatapos ng tawag mo"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Ipagpatuloy"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Hindi ka makakapag-send ng messages dahil sinara na ang group."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Hindi ka maaaring mag-send ng messages dahil hindi ka na member ng group na ito."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "View once"
@@ -5256,13 +5292,31 @@
     "messageformat": "Umalis"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Isara ang \"{groupName}\"?"
+    "messageformat": "Gusto mo bang isara ang \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Hindi na makakapag-send ng messages o makakapagsimula ng tawag ang members sa group na ito. Ino-notify silang sinara mo na ang group, at magkakaroon pa rin sila ng access sa message history."
+    "messageformat": "Hindi na makakapag-send ng messages o makakapagsimula ng tawag ang members sa group na ito. Mano-notify sila na sinara mo na ang group."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Isara ang group"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Isara na ang group at burahin ang messages"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Gusto mo bang isara ang \"{groupName}\" at burahin ang group messages para sa lahat?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Buburahin nito ang lahat ng messages, call logs, stories, at member list para sa lahat ng members. Mananatili ang group name at ang taong nag-alis ng mga ito."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Hindi pwedeng magbura ng messages ang ibang members"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Hindi available ang pagbura ng messages para sa ibang group members. Gusto mo bang burahin ang messages para sa lahat?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Burahin pa rin ang messages"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Permanenteng isasara ang group na ito. Sigurado ka bang gusto mong magpatuloy?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Recently changed their profile name from {oldName} to {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Tanggalin mula sa group"
+    "messageformat": "Tanggalin"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Tanggalin at burahin ang messages"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Hindi available ang pagbura ng messages para sa user na ito."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Gusto mo bang tanggalin si \"{name}\" mula sa group?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Gusto mo bang tanggalin si \"{name}\" mula sa group? Hindi na siya pwedeng mag-rejoin gamit ang group link."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Gusto mo bang alisin si {name} mula sa group?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Gusto mo bang alisin si \"{name}\" at burahin ang group messages sa kanilang device?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Mano-notify sila na inalis mo sila sa group."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Mano-notify sila na inalis mo sila sa group. Hindi sila maaaring sumali ulit gamit ang group link."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Buburahin nito ang lahat ng messages, call logs, stories, at member list mula sa \"{groupName}\" sa kanilang device. Mananatili ang group name at ang taong nag-alis ng mga ito."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "I-verify to continue messaging"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "I-edit ang pangalan ng device"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Hindi mapalitan ang device name"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Hindi napalitan ang pangalan ng device. I-check ang iyong connection at subukan ulit."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Gusto mo bang i-unlink ang \"{name}\"?"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "I-unlink"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Hindi ma-unlink ang device"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Hindi ma-unlink ang device. I-check ang connection mo at subukan ulit."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "I-scan ang QR Code"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "I-restart"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Sistema"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Application"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Magpakatotoo sa bawat message."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "I-link ang account mo"
+    "messageformat": "I-link ang account mo",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Karagdagang options"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Hindi na available"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Context menu"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Username"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Address"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Unknown group"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Hindi mahanap ang original message at ang group"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Pribadong mag-reply"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Ang taong ito ay nasa version ng Signal na hindi suportado ang direct replies"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Direktang mag-reply"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "what's new"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Dagdag na maliliit na pag-aayos, pag-alis ng bugs, at pagpapaganda ng takbo ng app. Maraming salamat sa paggamit ng Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Sinusuportahan na rin ngayon ng Signal Desktop ang pag-share ng contacts, kaya pwede ka nang manatiling nakabantay sa computer screen mo nang hindi hawak ang cellphone mo."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Mas pinabuti ang pag-handle at performance para sa konektadong audio devices."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -3,7 +3,7 @@
 
 import { ContentHint } from '@signalapp/libsignal-client';
 
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
 import {
   isDirectConversation,
@@ -20,14 +20,14 @@ import type {
   NullMessageJobData,
 } from '../conversationJobQueue.preload.ts';
 import type { SessionResetsType } from '../../textsecure/Types.d.ts';
-import { isConversationUnregistered } from '../../util/isConversationUnregistered.dom.ts';
+import { isConversationUnregistered } from '../../util/isConversationUnregistered.std.ts';
 import {
   OutgoingIdentityKeyError,
   UnregisteredUserError,
 } from '../../textsecure/Errors.std.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';
 import { sendToGroup } from '../../util/sendToGroup.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 
 async function clearResetsTracking(idForTracking: string | undefined) {

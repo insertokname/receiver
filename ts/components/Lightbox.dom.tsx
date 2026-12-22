@@ -46,7 +46,7 @@ import { SECOND } from '../util/durations/index.std.ts';
 import { Toast } from './Toast.dom.tsx';
 import { isAbortError } from '../util/isAbortError.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 
 const { noop } = lodash;
 
@@ -624,6 +624,7 @@ export function Lightbox({
                 alt={i18n('icu:lightboxImageAlt')}
                 className="Lightbox__object"
                 data-testid={attachment.cdnKey}
+                draggable={isViewOnce ? false : undefined}
                 onContextMenu={(ev: ReactMouseEvent<HTMLImageElement>) => {
                   // These are the only image types supported by Electron's NativeImage
                   if (

@@ -4,17 +4,17 @@
 import { createLogger } from '../logging/log.std.ts';
 
 import { isOutgoing } from './helpers.std.ts';
-import { getAuthor } from './sources.preload.ts';
+import { getAuthor } from './sources.dom.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { getActiveProfile } from '../state/selectors/notificationProfiles.dom.ts';
 import { shouldNotify as shouldNotifyDuringNotificationProfile } from '../types/NotificationProfile.std.ts';
 import { NotificationType } from '../types/notifications.std.ts';
 import { isMessageUnread } from '../util/isMessageUnread.std.ts';
-import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.preload.ts';
+import { getNotifyWhileMutedForConversation } from '../util/notifyWhileMuted.dom.ts';
 import { isDirectConversation } from '../util/whatTypeOfConversation.dom.ts';
-import { isExpiringMessage } from '../types/Message2.preload.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { isExpiringMessage } from '../types/Message2.dom.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { getNotificationTextForMessage } from '../util/getNotificationTextForMessage.preload.ts';
 import type { MessageAttributesType } from '../model-types.std.ts';
 import type { ReactionAttributesType } from '../messageModifiers/Reactions.preload.ts';
@@ -22,10 +22,11 @@ import {
   type PollVoteAttributesType,
   PollSource,
 } from '../messageModifiers/Polls.preload.ts';
-import { shouldStoryReplyNotifyUser } from '../util/shouldStoryReplyNotifyUser.preload.ts';
+import { shouldStoryReplyNotifyUser } from '../util/shouldStoryReplyNotifyUser.dom.ts';
 import { ReactionSource } from '../reactions/ReactionSource.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
+import { strictAssert } from '../util/assert.std.ts';
 
 const log = createLogger('maybeNotify');
 
@@ -58,12 +59,18 @@ type NormalMessageNotifyData = Readonly<{
   message: Readonly<MessageAttributesType>;
 }>;
 
+type GroupUpdateNotifyData = Readonly<{
+  kind: 'groupUpdate';
+  message: Readonly<MessageAttributesType>;
+}>;
+
 type NotifyData =
   | ReactionNotifyData
   | PollVoteNotifyData
   | PollTerminateNotifyData
   | DeliveryIssueNotifyData
-  | NormalMessageNotifyData;
+  | NormalMessageNotifyData
+  | GroupUpdateNotifyData;
 
 type MaybeNotifyArgs = {
   conversation: ConversationModel;
@@ -126,6 +133,10 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
       message: args.message,
       conversation,
     });
+  } else if (args.kind === 'groupUpdate') {
+    warrantsNotification = doesGroupUpdateWarrantNotification({
+      message: args.message,
+    });
   } else {
     throw missingCaseError(args);
   }
@@ -178,6 +189,9 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
   } else if (args.kind === 'normalMessage') {
     sender = getAuthor(args.message);
     messageForNotification = args.message;
+  } else if (args.kind === 'groupUpdate') {
+    sender = getAuthor(args.message);
+    messageForNotification = args.message;
   } else {
     throw missingCaseError(args);
   }
@@ -189,7 +203,7 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
         sender: senderName,
         group: conversation.getTitle(),
       });
-  const { url, absolutePath } = await conversation.getAvatarOrIdenticon();
+  const { url, tempPath } = await conversation.getAvatarOrIdenticon();
   const messageId = messageForNotification.id;
   notificationService.add({
     senderTitle,
@@ -198,7 +212,7 @@ export async function maybeNotify(args: MaybeNotifyArgs): Promise<void> {
       ? undefined
       : messageForNotification.storyId,
     iconUrl: url,
-    iconAbsolutePath: absolutePath ?? null,
+    iconTempPath: tempPath ?? null,
     isExpiringMessage: isExpiringMessage(messageForNotification),
     message: getNotificationTextForMessage(messageForNotification),
     messageId,
@@ -283,6 +297,43 @@ async function doesMessageWarrantNotification({
   }
 
   return true;
+}
+
+function doesGroupUpdateWarrantNotification({
+  message,
+}: {
+  message: MessageAttributesType;
+}): boolean {
+  if (message.type !== 'group-v2-change') {
+    return false;
+  }
+
+  const ourAci = itemStorage.user.getCheckedAci();
+  if (message.sourceServiceId === ourAci) {
+    return false;
+  }
+
+  const { groupV2Change } = message;
+  if (!groupV2Change) {
+    return false;
+  }
+
+  if (groupV2Change.details.length !== 1) {
+    return false;
+  }
+
+  const [first] = groupV2Change.details;
+  strictAssert(first, 'Missing first');
+
+  if (first.type === 'member-remove') {
+    return first.aci === ourAci;
+  }
+
+  if (first.type === 'terminated') {
+    return true;
+  }
+
+  return false;
 }
 
 function isAllowedByConversation(args: MaybeNotifyArgs): boolean {

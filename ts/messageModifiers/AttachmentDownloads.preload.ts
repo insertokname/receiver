@@ -14,8 +14,11 @@ import {
   readAttachmentData,
   maybeDeleteAttachmentFile,
 } from '../util/migrations.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { isStory } from '../messages/helpers.std.ts';
 import { trimMessageWhitespace } from '../types/BodyRange.std.ts';
+import type { LinkPreviewType } from '../types/message/LinkPreviews.std.ts';
+import { getValidLinkPreviews } from '../util/getValidLinkPreviews.node.ts';
 
 const { omit } = lodash;
 
@@ -78,6 +81,30 @@ export class AttachmentNotNeededForMessageError extends Error {
   }
 }
 
+// Receive-time validation only saw the truncated body
+function getValidLinkPreviewsForFullBody(
+  previews: ReadonlyArray<LinkPreviewType> | undefined,
+  body: string | undefined,
+  options: { isStory: boolean; logId: string }
+): ReadonlyArray<LinkPreviewType> | undefined {
+  if (previews == null) {
+    return undefined;
+  }
+
+  const validPreviews = getValidLinkPreviews(previews, body, {
+    isStory: options.isStory,
+  });
+
+  const eliminatedCount = previews.length - validPreviews.length;
+  if (eliminatedCount > 0) {
+    log.warn(
+      `${options.logId}: Eliminated ${eliminatedCount} previews with invalid urls`
+    );
+  }
+
+  return validPreviews;
+}
+
 export async function addAttachmentToMessage(
   messageId: string,
   attachment: AttachmentType,
@@ -105,8 +132,10 @@ export async function addAttachmentToMessage(
         let handledInEditHistory = false;
 
         const newEditHistory = editHistory.map(edit => {
-          // We've already downloaded a bodyAttachment for this edit
           if (!edit.bodyAttachment) {
+            return edit;
+          }
+          if (isDownloaded(edit.bodyAttachment)) {
             return edit;
           }
           // This attachment isn't destined for this edit
@@ -127,13 +156,21 @@ export async function addAttachmentToMessage(
             };
           }
 
+          const editBody = trimMessageWhitespace({
+            body: Bytes.toString(attachmentData),
+            bodyRanges: edit.bodyRanges,
+          });
+          const preview = getValidLinkPreviewsForFullBody(
+            edit.preview,
+            editBody.body,
+            { isStory: false, logId: logPrefix }
+          );
+
           return {
             ...edit,
-            ...trimMessageWhitespace({
-              body: Bytes.toString(attachmentData),
-              bodyRanges: edit.bodyRanges,
-            }),
+            ...editBody,
             bodyAttachment: attachment,
+            preview,
           };
         });
 
@@ -145,6 +182,9 @@ export async function addAttachmentToMessage(
       const existingBodyAttachment = message.get('bodyAttachment');
       // A bodyAttachment download might apply only to an edit, and not the top-level
       if (!existingBodyAttachment) {
+        return;
+      }
+      if (isDownloaded(existingBodyAttachment)) {
         return;
       }
       if (
@@ -163,12 +203,20 @@ export async function addAttachmentToMessage(
         return;
       }
 
+      const messageBody = trimMessageWhitespace({
+        body: Bytes.toString(attachmentData),
+        bodyRanges: message.get('bodyRanges'),
+      });
+      const preview = getValidLinkPreviewsForFullBody(
+        message.get('preview'),
+        messageBody.body,
+        { isStory: isStory(message.attributes), logId: logPrefix }
+      );
+
       message.set({
         bodyAttachment: attachment,
-        ...trimMessageWhitespace({
-          body: Bytes.toString(attachmentData),
-          bodyRanges: message.get('bodyRanges'),
-        }),
+        ...messageBody,
+        preview,
       });
     } finally {
       if (attachment.path) {

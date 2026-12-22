@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "ვიდეო ზარების განსახორციელებლად, Signal Desktop-ს შენს კამერაზე წვდომა უნდა მისცე."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "მიეცი Signal Desktop-ს წვდომა შენს კამერაზე."
+  },
   "icu:allowAccess": {
     "messageformat": "წვდომის მიცემა"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender}-მ(ა) გამოკითხვაში მონიშნა: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "ახალი მოწყობილობა მიაბი"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "მოწყობილობის ნახვა"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "მოწყობილობის მიბმა გაუქმდა"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "გაგზავნა ჩაიშალა"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "ეს ჯგუფი გაუქმდა"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "ამ ჯგუფის წევრი აღარ ხარ"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "უსაფრთხოების ნომრის ნახვა"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "როცა ვინმესგან სტიკერს მიიღებ, სტიკერების ნაკრები აქ გამოჩნდება."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "დამალული სტიკერების ნაკრებები"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "დამალული სტიკერების ნაკრებების ჩვენება"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "დამალული სტიკერების ნაკრებების დამალვა"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "გადმოწერა"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "ეს სტიკერების ნაკრებს წაშლის. მას ბმულის ან გამოგზავნილი სტიკერის გარეშე ვეღარ დაამატებ."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "სტიკერების ნაკრები დაიმალება შენი ხელმისაწვდომი ნაკრებებიდან."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "დამალვა"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "დამალვა"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "გამოჩენა"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "გადაიტანე სტიკერების ნაკრების დასაორგანიზებლად"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "სტიკერის დამატება"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "პასუხი"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "გაგზავნა"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "გაუქმება"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "სტიკერი"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "გაუქმება"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "სპოილერი"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "ტექსტის ფორმატირება"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "სიის დასაწყისში ასქროლვა"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "ყველა"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "რეაქციები"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "რჩევები უსაფრთხოებაზე"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "ხელის ჩაწევა"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Settings"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "ზარის პარამეტრები"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "ზარის ფანჯრის მთელს ეკრანზე გადიდება"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "ზარი {conversationTitle}-(ს)თან"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "წინასწარ ნახვის ხედის გადიდება"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "ხელმისაწვდომი მოწყობილობები არ არის"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "ძირითადი"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "ძირითადი: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} -მა {memberName} წაშალა."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName}-მ(ა) ჯგუფიდან {memberName} ამოშალა და მის მოწყობილობაზე ჯგუფის შეტყობინებები წაშალა."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} -მა ჯგუფი დატოვა."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "შენ {memberName} წაშალე."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "შენ ჯგუფიდან ამოშალე {memberName} და მის მოწყობილობაზე ჯგუფის შეტყობინებები წაშალე."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "ჯგუფის წევრმა {memberName} წაშალა."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} -მა წაგშალა."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName}-მ(ა) ჯგუფიდან ამოგშალა და შენს მოწყობილობაზე ჯგუფის შეტყობინებები წაშალა."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "შენ დატოვე ჯგუფი."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "შენ გააუქმე ეს ჯგუფი"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "შენ გააუქმე ჯგუფი და წაშალე ჯგუფის შეტყობინებები."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName}-მ(ა) ჯგუფი გააუქმა"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName}-მ(ა) გააუქმა ჯგუფი და წაშალა ჯგუფის შეტყობინებები."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "ეს ჯგუფი გაუქმდა"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "გაიგე მეტი"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Upgrade"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "რა არის ახალი ჯგუფები?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "გადადი ახალ ჯგუფზე"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "ახალ ჯგუფებს აქვს ისეთი ფუნქციები, როგორებიცაა @მონიშვნები და ჯგუფის ადმინები. ამასთან, მომავალში კიდევ უფრო მეტი ფუნქცია დაემატება."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "განახლებამდე არსებული შეტყობინებების მთელი ისტორია და მედია-ფაილები შენახულია."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "განახლებამდე არსებული შეტყობინებების მთელი ისტორია და მედია-ფაილები შეინახება."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "იმისათვის, რომ კვლავ შეუერთდე ამ ჯგუფს, მოწვევას უნდა დაეთანხმო. ჯგუფურ შეტყობინებებს ვერ მიიღებ, სანამ მოწვევას არ დაეთანხმები."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {იმისათვის, რომ {count,number} წევრი კვლავ შეუერთდეს ამ ჯგუფს, მოწვევას უნდა დაეთანხმოს. ჯგუფურ შეტყობინებს ვერ მიიღებს, სანამ მოწვევას არ დაეთანხმება.} other {იმისათვის, რომ {count,number} წევრი კვლავ შეუერთდეს ამ ჯგუფს, მოწვევას უნდა დაეთანხმონ. ჯგუფურ შეტყობინებს ვერ მიიღებენ, სანამ მოწვევას არ დაეთანხმებიან.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "ამ წევრებს არ შეუძლიათ შეუერთდნენ ახალ ჯგუფებს და ამ ჯგუფიდან წაიშლებიან:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "ამ წევრს არ შეუძლია ახალ ჯგუფებში გაწევრიანება და წაიშლება ჯგუფიდან:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} წევრს არ შეუძლია შეუერთდეს ახალ ჯგუფებს და ამ ჯგუფიდან წაიშლება.} other {{count,number} წევრს არ შეუძლია შეუერთდეს ახალ ჯგუფებს და ამ ჯგუფიდან წაიშლებიან.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "ამ წევრებს არ შეეძლოთ ახალ ჯგუფებში გაწევრიანება და ჯგუფიდან წაიშალნენ:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "სინქრონიზაცია შეჩერდა"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "ზარის დროს სინქრონიზაცია შეჩერდა"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize}-დან {currentSize} აღდგენილია"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "სინქრონიზაციის გასაგრძელებლად დააჭირე ღილაკს {resumeButtonText}"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "სინქრონიზაცია ზარის დასრულების შემდეგ განახლდება"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "გაგრძელება"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "წერილებს ვეღარ გააგზავნი, რადგან ეს ჯგუფი გაუქმებულია."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "წერილებს ვეღარ გაგზავნი, რადგან ამ ჯგუფის წევრი აღარ ხარ."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "ერთხელ ნახვა"
@@ -5256,13 +5292,31 @@
     "messageformat": "დატოვება"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "გსურს, \"{groupName}\" გააუქმო?"
+    "messageformat": "გსურს \"{groupName}\" გააუქმო?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "წევრები ამ ჯგუფში წერილების გაგზავნასა და ზარების წამოწყებას ვეღარ შეძლებენ. მათ შეტყობინება მიუვათ, რომ ჯგუფი გააუქმე და მიმოწერის ისტორიაზე წვდომა ისევ ექნებათ."
+    "messageformat": "წევრები ამ ჯგუფში წერილების გაგზავნასა და ზარების წამოწყებას ვეღარ შეძლებენ. შეტყობინებას მიიღებენ, რომ ჯგუფი შენ გააუქმე."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "ჯგუფის გაუქმება"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "ჯგუფის გაუქმება და შეტყობინებების წაშლა"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "გსურს \"{groupName}\" გააუქმო და ჯგუფის შეტყობინებები ყველასთვის წაშალო?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "ჯგუფის შეტყობინებები, ზარების ისტორია, სთორები და წევრების სია ყველა წევრისთვის წაიშლება. ჯგუფის სახელი და ინფორმაცია იმის შესახებ, თუ ვინ გააუქმა ჯგუფი, შენარჩუნდება."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "ზოგ წევრს შეტყობინებების წაშლა არ შეუძლია"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "ჯგუფის ზოგიერთი წევრის შემთხვევაში შეტყობინებების წაშლა შეუძლებელია. გსურს შეტყობინებები ყველასთვის წაშალო?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "მაინც წაშალე შეტყობინებები"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "ეს ჯგუფს სამუდამოდ გააუქმებს. დარწმუნებული ხარ, რომ გსურს განაგრძო?"
@@ -5791,13 +5845,34 @@
     "messageformat": "{oldName} -მა თავისი პროფილის სახელი ახლახანს {newName} -ზე შეცვალა"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "ჯგუფიდან წაშლა"
+    "messageformat": "გათიშვა"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "ამოშალე და წაშალე შეტყობინებები"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "ამ მომხმარებლის შემთხვევაში შეტყობინებების წაშლა შეუძლებელია."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "წავშალოთ \"{name}\" ჯგუფიდან?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "წავშალოთ \"{name}\" ჯგუფიდან? ჯგუფის ბმულით თავიდან გაწევრიანებას ვეღარ შეძლებს."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "გსურს \"{name}\" ჯგუფიდან ამოშალო?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "გსურს \"{name}\" ამოშალო და ჯგუფის შეტყობინებები მისი მოწყობილობიდან წაშალო?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "შეტყობინება მიუვა, რომ ჯგუფიდან შენ ამოშალე."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "შეტყობინებას მიიღებს, რომ ჯგუფიდან შენ ამოშალე. ჯგუფის ბმულით თავიდან გაწევრიანებას ვერ შეძლებს."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "მის მოწყობილობაზე „{groupName}“-(ი)ს ყველა შეტყობინება, ზარების ისტორია, სთორები და წევრების სია წაიშლება. ჯგუფის სახელი და ინფორმაცია იმის შესახებ, თუ ვინ ამოშალა ის ჯგუფიდან, შენარჩუნდება."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "მიმოწერის გასაგრძელებლად გაიარე ვერიფიკაცია"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "მოწყობილობის სახელის რედაქტირება"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "მოწყობილობის სახელის შეცვლა ვერ მოხერხდა"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "მოწყობილობის სახელის შეცვლა ვერ მოხერხდა. შეამოწმე შენი ინტერნეტ კავშირი და თავიდან სცადე."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "გათიშე \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "გაუქმება"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "მოწყობილობის კავშირის გაუქმება ვერ მოხერხდა"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "მოწყობილობის კავშირის გაუქმება ვერ მოხერხდა. შეამოწმე ინტერნეტთან კავშირი და თავიდან სცადე."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR კოდის დასკანირება"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "გადატვირთვა"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "სისტემა"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "აპლიკაცია"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "იყავი შენი თავი ყოველ შეტყობინებაში."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "მიაბი შენი ანგარიში"
+    "messageformat": "მიაბი შენი ანგარიში",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "მეტი ოფცია"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "აღარაა ხელმისაწვდომი"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "კონტექსტური მენიუ"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "მომხმარებლის სახელი"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "მისამართი"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "უცნობი ჯგუფი"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "თავდაპირველი წერილი და ჯგუფი ვერ მოიძებნა"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "უპასუხე პირადად"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "ეს ადამიანი Signal-ის ისეთ ვერსიას იყენებს, რომელსაც პირდაპირი პასუხების მხარდაჭერა არ აქვს"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "უპასუხე პირდაპირ"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "რა არის ახალი"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "მცირე შესწორებები, ბაგების გამოსწორება და წარმადობის გაუმჯობესება. მადლობას გიხდით სიგნალის გამოყენებისთვის!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop-ზე უკვე კონტაქტების გაზიარებაც შესაძლებელია."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "დაკავშირებული აუდიო მოწყობილობების მართვისა და პერფორმანსის გაუმჯობესება."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

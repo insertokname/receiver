@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Takes the place of `node-gyp-build` in the web build of
+// Takes the place of the native addon in the web build of
 // @signalapp/libsignal-client: libsignal's own Node-API module, compiled to
 // WebAssembly (wasm32-wasip1), runs on emnapi instead of Node.
 //
@@ -45,7 +45,7 @@ export function initLibsignal({ wasm } = {}) {
   return pending;
 }
 
-/** Called by the package's Native.js in place of node-gyp-build. */
+/** Called by the package's NativeLoad.js (written by build.sh). */
 export default function load() {
   if (!nativeModule) {
     throw new Error(

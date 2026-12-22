@@ -10,7 +10,7 @@ import { parseIntOrThrow } from './parseIntOrThrow.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
 import { drop } from './drop.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import {
   decryptDeviceCreatedAt,
@@ -20,6 +20,18 @@ import {
 import type { DeviceNameChangeSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
 
 const log = createLogger('onDeviceNameChangeSync');
+
+type Listener = () => void;
+type Unsubscribe = () => void;
+
+const deviceNameChangedListeners = new Set<Listener>();
+
+export function onDeviceNameChanged(listener: Listener): Unsubscribe {
+  deviceNameChangedListeners.add(listener);
+  return () => {
+    deviceNameChangedListeners.delete(listener);
+  };
+}
 
 const deviceNameFetchQueue = new PQueue({
   concurrency: 1,
@@ -99,7 +111,9 @@ async function fetchAndUpdateDeviceInfo() {
   }
 
   await itemStorage.user.setDeviceName(newName);
-  window.Whisper.events.emit('deviceNameChanged');
+  for (const listener of deviceNameChangedListeners) {
+    listener();
+  }
   log.info(
     'fetchAndUpdateDeviceInfo: successfully updated new device name locally'
   );

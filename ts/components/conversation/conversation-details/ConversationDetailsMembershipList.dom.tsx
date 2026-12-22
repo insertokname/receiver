@@ -5,19 +5,19 @@ import { useCallback, useState, type JSX } from 'react';
 import type { LocalizerType, ThemeType } from '../../../types/Util.std.ts';
 import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
 import type { ConversationType } from '../../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../../state/selectors/badges.std.ts';
 import { GroupMemberLabel } from '../ContactName.dom.tsx';
-import { AriaClickable } from '../../../axo/AriaClickable.dom.tsx';
+import { AriaClickable } from '@signalapp/axo/AriaClickable';
 import type { ContactModalStateType } from '../../../types/globalModals.std.ts';
 import type { ContactNameColorType } from '../../../types/ContactNameColor.std.ts';
-import type { Emoji } from '../../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { UserText } from '../../UserText.dom.tsx';
 import { isInSystemContacts } from '../../../util/isInSystemContacts.std.ts';
-import { InContactsIcon } from '../../InContactsIcon.dom.tsx';
-import { AxoIconButton } from '../../../axo/AxoIconButton.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 import { GroupMembersSearchDialog } from './GroupMembersSearchDialog.dom.tsx';
-import { AxoContactList } from '../../../axo/items/AxoContactList.dom.tsx';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { tw } from '@signalapp/axo/tw';
 
 export type GroupV2Membership = {
   isAdmin: boolean;
@@ -196,7 +196,7 @@ export function ConversationDetailsMembershipList({
                       &nbsp;
                       {isInSystemContacts(member) && !member.isMe ? (
                         <AriaClickable.SubWidget>
-                          <InContactsIcon i18n={i18n} />
+                          <AxoContactName.SystemContactEmblem />
                         </AriaClickable.SubWidget>
                       ) : null}
                     </div>

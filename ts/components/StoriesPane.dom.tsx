@@ -15,8 +15,8 @@ import type {
   MyStoryType,
 } from '../types/Stories.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
-import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
+import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import type { ViewUserStoriesActionCreatorType } from '../state/ducks/stories.preload.ts';
 import { MyStoryButton } from './MyStoryButton.dom.tsx';
 import { SearchInput } from './SearchInput.dom.tsx';

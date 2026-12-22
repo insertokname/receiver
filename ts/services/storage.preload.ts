@@ -4,7 +4,7 @@
 import lodash from 'lodash';
 import pMap from 'p-map';
 
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import * as Bytes from '../Bytes.std.ts';
 import {
   getRandomBytes,
@@ -49,11 +49,12 @@ import { drop } from '../util/drop.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import * as durations from '../util/durations/index.std.ts';
 import { BackOff } from '../util/BackOff.std.ts';
+import { TaskDeduplicator } from '../util/TaskDeduplicator.std.ts';
 import { storageJobQueue } from '../util/JobQueue.std.ts';
 import { sleep } from '../util/sleep.std.ts';
 import { isMoreRecentThan, isOlderThan } from '../util/timestamp.std.ts';
 import { map, filter } from '../util/iterables.std.ts';
-import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
+import { getMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
 import { ourProfileKeyService } from './ourProfileKey.std.ts';
 import {
   ConversationTypes,
@@ -84,7 +85,7 @@ import type {
 } from '../sql/Interface.std.ts';
 import { MY_STORY_ID } from '../types/Stories.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
-import { isSignalConversation } from '../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../util/isReservedConversation.dom.ts';
 import {
   redactExtendedStorageID,
   redactStorageID,
@@ -99,20 +100,21 @@ import {
   getRoomIdFromRootKeyString,
 } from '../util/callLinksRingrtc.node.ts';
 import { fromPniUuidBytesOrUntaggedString } from '../util/ServiceId.node.ts';
-import { isDone as isRegistrationDone } from '../util/registration.preload.ts';
+import { isDone as isRegistrationDone } from '../util/registration.dom.ts';
 import { callLinkRefreshJobQueue } from '../jobs/callLinkRefreshJobQueue.preload.ts';
 import { isMockEnvironment } from '../environment.std.ts';
 import { validateConversation } from '../util/validateConversation.dom.ts';
 import type { ChatFolder } from '../types/ChatFolder.std.ts';
 import { isCurrentAllChatFolder } from '../types/CurrentChatFolders.std.ts';
 import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { toNumber } from '../util/toNumber.std.ts';
 import type {
   FavoriteStickerType,
   HiddenStickerPackType,
 } from '../types/Stickers.preload.ts';
 import { redactPackId } from '../util/Stickers.std.ts';
+import { explodePromise } from '../util/explodePromise.std.ts';
 
 const { debounce, isNumber, chunk } = lodash;
 
@@ -344,7 +346,7 @@ async function generateManifest(
 
     // Metadata for the Signal (release notes) and self conversation is included in AccountRecord
     if (
-      isSignalConversation(conversation.attributes) ||
+      isReservedConversation(conversation.attributes) ||
       conversationType === ConversationTypes.Me
     ) {
       continue;
@@ -1349,10 +1351,20 @@ async function uploadManifest(
   }
 }
 
-async function stopStorageServiceSync(reason: Error) {
-  const logId = 'stopStorageServiceSync';
+// Several queued jobs can fail at once, but they only need one retry.
+// Retrying for each one would use up the whole backOff at once.
+const storageServiceStop = new TaskDeduplicator(
+  'stopStorageServiceSync',
+  runStopStorageServiceSync
+);
 
-  log.warn(logId, Errors.toLogFormat(reason));
+async function stopStorageServiceSync(reason: Error): Promise<void> {
+  log.warn('stopStorageServiceSync', Errors.toLogFormat(reason));
+  await storageServiceStop.run();
+}
+
+async function runStopStorageServiceSync(): Promise<void> {
+  const logId = 'stopStorageServiceSync';
 
   await sleep(backOff.getAndIncrement());
 
@@ -3277,6 +3289,12 @@ export const runStorageServiceUploadJob = debounce(
   isMockEnvironment() ? 0 : 500
 );
 
+let nextSyncComplete = explodePromise<void>();
+
+export function waitForStorageServiceSyncComplete(): Promise<void> {
+  return nextSyncComplete.promise;
+}
+
 export const runStorageServiceSyncJob = debounce(
   ({ reason }: { reason: string }) => {
     const logId = `runStorageServiceSyncJob(${reason})`;
@@ -3309,8 +3327,8 @@ export const runStorageServiceSyncJob = debounce(
             }
           }
 
-          // Notify listeners about sync completion
-          window.Whisper.events.emit('storageService:syncComplete');
+          nextSyncComplete.resolve();
+          nextSyncComplete = explodePromise<void>();
         },
         `${logId} v${itemStorage.get('manifestVersion')}`
       )

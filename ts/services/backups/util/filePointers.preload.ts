@@ -1,15 +1,12 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import {
-  APPLICATION_OCTET_STREAM,
-  stringToMIMEType,
-  isAudio,
-} from '../../../types/MIME.std.ts';
+import { isAudio } from '../../../types/MIME.std.ts';
 import type { AttachmentType } from '../../../types/Attachment.std.ts';
 import { doesAttachmentExist } from '../../../util/migrations.preload.ts';
 import { DurationInSeconds } from '../../../util/durations/index.std.ts';
 import {
+  getValidBlurHash,
   hasRequiredInformationForLocalBackup,
   hasRequiredInformationForRemoteBackup,
   isDownloadableFromTransitTier,
@@ -38,6 +35,7 @@ import {
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { bytesToUuid } from '../../../util/uuidToBytes.std.ts';
 import { createName } from '../../../util/attachmentPath.node.ts';
+import { replaceUnicodeV2 } from '../../../util/Attachment.std.ts';
 import { generateAttachmentKeys } from '../../../AttachmentCrypto.node.ts';
 import { getAttachmentLocalBackupPathFromSnapshotDir } from './localBackup.node.ts';
 import {
@@ -49,7 +47,9 @@ import type { BackupImportOptions } from '../types.std.ts';
 import type { BackupContentPolicy } from '../policy.std.ts';
 import { isTestOrMockEnvironment } from '../../../environment.std.ts';
 import { toNumber } from '../../../util/toNumber.std.ts';
+import { getContentTypeOrOctetStream } from '../../../util/getContentTypeOrOctetStream.std.ts';
 import { isKnownProtoEnumMember } from '../../../util/isKnownProtoEnumMember.std.ts';
+import { isValidDuration } from '../../../util/isValidDuration.std.ts';
 
 export function convertFilePointerToAttachment(
   filePointer: Backups.FilePointer,
@@ -71,27 +71,24 @@ export function convertFilePointerToAttachment(
   } = filePointer;
   const doCreateName = testDependencies?._createName ?? createName;
 
-  const commonProps: AttachmentType = {
+  const commonProps: AttachmentType = replaceUnicodeV2({
     size: 0,
-    contentType: contentType
-      ? stringToMIMEType(contentType)
-      : APPLICATION_OCTET_STREAM,
+    contentType: getContentTypeOrOctetStream(contentType),
     width: width ?? undefined,
     height: height ?? undefined,
     fileName: fileName ?? undefined,
     caption: caption ?? undefined,
-    blurHash: blurHash ?? undefined,
+    blurHash: getValidBlurHash(blurHash),
     incrementalMac: undefined,
     chunkSize: undefined,
     audioWaveform: Bytes.isNotEmpty(audioWaveform)
       ? Array.from(audioWaveform)
       : undefined,
-    duration:
-      audioDurationSeconds == null
-        ? undefined
-        : DurationInSeconds.fromSeconds(audioDurationSeconds),
+    duration: isValidDuration(audioDurationSeconds)
+      ? DurationInSeconds.fromSeconds(audioDurationSeconds)
+      : undefined,
     downloadPath: doCreateName(),
-  };
+  });
 
   if (Bytes.isNotEmpty(incrementalMac) && incrementalMacChunkSize) {
     commonProps.incrementalMac = Bytes.toBase64(incrementalMac);
@@ -246,9 +243,10 @@ export async function getFilePointerForAttachment({
     audioWaveform: attachment.audioWaveform?.length
       ? new Uint8Array(attachment.audioWaveform)
       : null,
-    audioDurationSeconds: isAudio(attachment.contentType)
-      ? (attachment.duration ?? null)
-      : null,
+    audioDurationSeconds:
+      isAudio(attachment.contentType) && isValidDuration(attachment.duration)
+        ? attachment.duration
+        : null,
     locatorInfo: null,
   };
 

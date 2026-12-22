@@ -4,7 +4,7 @@
 import { memo } from 'react';
 import { useSelector } from 'react-redux';
 
-import OS from '../../util/os/osMain.node.ts';
+import OS from '../../util/os/osPreload.dom.ts';
 import { getDefaultAvatars } from '../../types/Avatar.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useStandaloneInstallerActions } from '../ducks/standaloneInstaller.preload.ts';
@@ -23,7 +23,7 @@ import { StandaloneRegistration } from '../../components/standaloneRegistration/
 import { getCountryDataForLocale } from '../../util/getCountryData.dom.ts';
 import { RegistrationStage } from '../../types/StandaloneRegistration.std.ts';
 import { getUpdatesState } from '../selectors/updates.std.ts';
-import { useUpdatesActions } from '../ducks/updates.preload.ts';
+import { useUpdatesActions } from '../ducks/updates.dom.ts';
 import { useAppActions } from '../ducks/app.preload.ts';
 
 export const SmartStandaloneRegistration = memo(

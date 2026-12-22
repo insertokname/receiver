@@ -4,8 +4,8 @@
 import { memo, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { StoryViewer } from '../../components/StoryViewer.dom.tsx';
-import { ToastType } from '../../types/Toast.dom.tsx';
-import { useToastActions } from '../ducks/toast.preload.ts';
+import { ToastType } from '../../types/Toast.std.ts';
+import { useToastActions } from '../ducks/toast.dom.ts';
 import { getConversationSelector } from '../selectors/conversations.dom.ts';
 import {
   getEmojiSkinToneDefault,
@@ -19,17 +19,17 @@ import {
   getPlatform,
   getUserConversationId,
 } from '../selectors/user.std.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import {
   getSelectedStoryData,
   getStoryReplies,
   getStoryByIdSelector,
   getHasAllStoriesUnmuted,
 } from '../selectors/stories.preload.ts';
-import { isSignalConversation as getIsSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation as getIsSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { asyncShouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
-import { useEmojisActions } from '../ducks/emojis.preload.ts';
+import { useEmojisActions } from '../ducks/emojis.dom.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useAudioPlayerActions } from '../ducks/audioPlayer.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
@@ -37,7 +37,7 @@ import { useStoriesActions } from '../ducks/stories.preload.ts';
 import { useIsWindowActive } from '../../hooks/useIsWindowActive.dom.ts';
 import type { DraftBodyRanges } from '../../types/BodyRange.std.ts';
 import type { StoryViewType } from '../../types/Stories.std.ts';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { getIsInFullScreenCall } from '../selectors/isInFullScreenCall.std.ts';
 
 export const SmartStoryViewer = memo(function SmartStoryViewer() {

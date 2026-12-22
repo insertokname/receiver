@@ -4,15 +4,13 @@
 import { type JSX, type ReactNode } from 'react';
 
 import type { LocalizerType } from '../types/Util.std.ts';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import { I18n } from './I18n.dom.tsx';
-import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-
-const LEARN_MORE_LINK =
-  'https://support.signal.org/hc/articles/360007320551-Linked-Devices';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { LINKED_DEVICES_URL } from '../types/support.std.ts';
 
 export function MaybeTransferModal({
   i18n,
@@ -60,7 +58,7 @@ export function MaybeTransferModal({
               {i18n('icu:MaybeTransferModal__description')}{' '}
               <a
                 className={tw('text-nowrap')}
-                href={LEARN_MORE_LINK}
+                href={LINKED_DEVICES_URL}
                 rel="noreferrer"
                 target="_blank"
               >

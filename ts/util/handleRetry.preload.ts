@@ -10,18 +10,18 @@ import type PQueue from 'p-queue';
 
 import * as Bytes from '../Bytes.std.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { isProduction } from './version.std.ts';
 import { strictAssert } from './assert.std.ts';
 import { lightSessionResetQueue } from './lightSessionResetQueue.std.ts';
 import { isGroupV2 } from './whatTypeOfConversation.dom.ts';
 import { isOlderThan } from './timestamp.std.ts';
 import { parseIntOrThrow } from './parseIntOrThrow.std.ts';
-import * as RemoteConfig from '../RemoteConfig.dom.ts';
+import * as RemoteConfig from '../RemoteConfig.std.ts';
 import { Address } from '../types/Address.std.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
 import type { AciString, ServiceIdString } from '../types/ServiceId.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import * as Errors from '../types/errors.std.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
@@ -43,10 +43,10 @@ import {
 import type { StoryDistributionListDataType } from '../state/ducks/storyDistributionLists.preload.ts';
 import { drop } from './drop.std.ts';
 import { conversationJobQueue } from '../jobs/conversationJobQueue.preload.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { SECOND } from './durations/index.std.ts';
 import { sleep } from './sleep.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { isNumber, random } = lodash;
 

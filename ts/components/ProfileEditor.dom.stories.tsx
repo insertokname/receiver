@@ -3,7 +3,7 @@
 
 import type { Meta, StoryFn } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
-import { useState, type JSX } from 'react';
+import { useCallback, useState, type JSX } from 'react';
 import casual from 'casual';
 import { v4 as generateUuid } from 'uuid';
 
@@ -19,7 +19,7 @@ import {
 } from '../state/ducks/usernameEnums.std.ts';
 import { getRandomColor } from '../test-helpers/getRandomColor.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
@@ -105,11 +105,25 @@ function renderUsernameEditor(props: { onClose: () => void }): JSX.Element {
 
 const Template: StoryFn<PropsType> = args => {
   const [editState, setEditState] = useState(args.editState);
+  const [
+    hasCompletedUsernameLinkOnboarding,
+    setHasCompletedUsernameLinkOnboarding,
+  ] = useState(args.hasCompletedUsernameLinkOnboarding);
+  const { markCompletedUsernameLinkOnboarding } = args;
+
+  const handleMarkCompletedUsernameLinkOnboarding = useCallback(() => {
+    markCompletedUsernameLinkOnboarding();
+    setHasCompletedUsernameLinkOnboarding(true);
+  }, [markCompletedUsernameLinkOnboarding]);
 
   return (
     <ProfileEditor
       {...args}
       editState={editState}
+      hasCompletedUsernameLinkOnboarding={hasCompletedUsernameLinkOnboarding}
+      markCompletedUsernameLinkOnboarding={
+        handleMarkCompletedUsernameLinkOnboarding
+      }
       renderUsernameEditor={renderUsernameEditor}
       setEditState={setEditState}
     />
@@ -118,7 +132,7 @@ const Template: StoryFn<PropsType> = args => {
 
 export const FullSet = Template.bind({});
 FullSet.args = {
-  aboutEmoji: Emoji.getDefaultVariant(Emoji.FOLDED_HANDS),
+  aboutEmoji: Emoji.getDefaultVariant(Emoji.assertParent('🙏')),
   aboutText: 'Live. Laugh. Love',
   familyName: casual.last_name,
   firstName: casual.first_name,
@@ -131,13 +145,20 @@ WithFullName.args = {
 };
 export const WithCustomAbout = Template.bind({});
 WithCustomAbout.args = {
-  aboutEmoji: Emoji.getDefaultVariant(Emoji.FOLDED_HANDS),
+  aboutEmoji: Emoji.getDefaultVariant(Emoji.assertParent('🙏')),
   aboutText: 'Live. Laugh. Love',
 };
 
 export const WithUsername = Template.bind({});
 WithUsername.args = {
   username: 'signaluser.123',
+};
+
+export const UsernameLinkOnboarding = Template.bind({});
+UsernameLinkOnboarding.args = {
+  username: 'signaluser.123',
+  usernameLink: undefined,
+  hasCompletedUsernameLinkOnboarding: false,
 };
 
 export const DeletingUsername = Template.bind({});

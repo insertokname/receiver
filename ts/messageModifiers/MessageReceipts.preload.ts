@@ -20,22 +20,22 @@ import {
   UNDELIVERED_SEND_STATUSES,
   sendStateReducer,
 } from '../messages/MessageSendState.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import type { DeleteSentProtoRecipientOptionsType } from '../sql/Interface.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { getSourceServiceId } from '../messages/sources.preload.ts';
+import { getSourceServiceId } from '../messages/sources.dom.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import { getPropForTimestamp } from '../util/editHelpers.std.ts';
 import {
   DELETE_SENT_PROTO_BATCHER_WAIT_MS,
   RECEIPT_BATCHER_WAIT_MS,
 } from '../types/Receipt.std.ts';
 import { drop } from '../util/drop.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { areStoryViewReceiptsEnabled } from '../util/Settings.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { areStoryViewReceiptsEnabled } from '../util/Settings.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { groupBy } = lodash;
 
@@ -299,9 +299,8 @@ const deleteSentProtoBatcher = createWaitBatcher({
 
       log.info(`unsetting shareMyPhoneNumber for ${convo.idForLogging()}`);
 
-      // `deleteSentProtoRecipient` has already updated the database so there
-      // is no need in calling `updateConversation`
       convo.set({ shareMyPhoneNumber: undefined });
+      drop(DataWriter.updateConversation(convo.attributes));
 
       window.SignalCI?.handleEvent(`sharedPhoneNumber:${serviceId}`, null);
     }
@@ -410,6 +409,25 @@ const shouldDropReceipt = (
       throw missingCaseError(type);
   }
 };
+
+/** Whether settings drop every receipt of this type, whatever its message */
+export function shouldDropAllReceiptsOfType(type: MessageReceiptType): boolean {
+  if (type === messageReceiptTypeSchema.enum.Delivery) {
+    return false;
+  }
+  if (itemStorage.get('read-receipt-setting')) {
+    return false;
+  }
+  if (type === messageReceiptTypeSchema.enum.Read) {
+    return true;
+  }
+  // Non-story view receipts (e.g. view-once) follow read receipts, which are
+  // off here, so only story view receipts can still be kept
+  if (type === messageReceiptTypeSchema.enum.View) {
+    return !areStoryViewReceiptsEnabled();
+  }
+  throw missingCaseError(type);
+}
 
 export async function forMessage(
   message: ReadonlyMessageAttributesType
@@ -575,4 +593,20 @@ export async function onReceipt(
 ): Promise<void> {
   cachedReceipts.set(receipt.syncTaskId, receipt);
   await processReceiptBatcher.add(receipt);
+}
+
+export async function processEarlyReceipts(sentAt: number): Promise<void> {
+  const receipts = Array.from(cachedReceipts.values()).filter(
+    receipt => receipt.receiptSync.messageSentAt === sentAt
+  );
+  if (receipts.length === 0) {
+    return;
+  }
+
+  log.info(
+    `processEarlyReceipts: reprocessing ${receipts.length} receipt(s) for message ${sentAt}`
+  );
+  await Promise.all(
+    receipts.map(receipt => processReceiptBatcher.add(receipt))
+  );
 }

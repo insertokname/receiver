@@ -17,6 +17,7 @@ import {
   type UploadPreKeyType,
   type UploadSignedPreKeyType,
   updateDeviceName,
+  changeDevicePassword,
   getMyKeyCounts,
   registerKeys,
   startRegistration,
@@ -76,16 +77,16 @@ import { createLogger } from '../logging/log.std.ts';
 import type { StorageAccessType } from '../types/Storage.d.ts';
 import { getRelativePath, createName } from '../util/attachmentPath.node.ts';
 import { isLinkAndSyncEnabled } from '../util/isLinkAndSyncEnabled.preload.ts';
-import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
-import { canAttemptRemoteBackupDownload } from '../util/isBackupEnabled.preload.ts';
+import { getMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
+import { canAttemptRemoteBackupDownload } from '../util/isBackupEnabled.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 import { deriveAccessKeyFromProfileKey } from '../util/zkgroup.node.ts';
 import { wrappingAdd24 } from '../util/wrappingAdd.std.ts';
 import {
   markDone,
   everDone as registrationEverDone,
-} from '../util/registration.preload.ts';
+} from '../util/registration.dom.ts';
 import {
   isRelinkingToSameAccount as getIsRelinkingToSameAccount,
   isCleanStart as getIsCleanStart,
@@ -243,8 +244,10 @@ function getNextKeyId(
     return 1;
   }
 
+  const bytes = getRandomBytes(4);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // oxlint-disable-next-line no-bitwise
-  return Buffer.from(getRandomBytes(4)).readUint32LE(0) & 0xffffff;
+  return view.getUint32(0, true) & 0xffffff;
 }
 
 function kyberPreKeyToUploadSignedPreKey(
@@ -340,6 +343,23 @@ export default class AccountManager extends EventTarget {
       });
       await itemStorage.user.setDeviceNameEncrypted();
     }
+  }
+
+  async rotatePassword(): Promise<void> {
+    log.info('rotatePassword');
+    const oldPassword = itemStorage.get('password');
+    if (oldPassword == null) {
+      throw new Error('Not authenticated');
+    }
+    if (itemStorage.get('fallbackPassword') != null) {
+      throw new Error('Last password rotation not fully completed');
+    }
+
+    const newPassword = this.#generatePassword();
+    await itemStorage.put('fallbackPassword', oldPassword);
+    await itemStorage.put('password', newPassword);
+    await changeDevicePassword(newPassword);
+    log.info('rotatePassword done');
   }
 
   async deviceNameIsEncrypted(): Promise<void> {
@@ -994,8 +1014,7 @@ export default class AccountManager extends EventTarget {
       'Either master key or AEP is necessary for registration'
     );
 
-    let password = Bytes.toBase64(getRandomBytes(16));
-    password = password.substring(0, password.length - 2);
+    const password = this.#generatePassword();
     const registrationId = generateRegistrationId();
     const pniRegistrationId = generateRegistrationId();
 
@@ -1556,6 +1575,10 @@ export default class AccountManager extends EventTarget {
     } else {
       log.warn(`${logId}: no key material`);
     }
+  }
+
+  #generatePassword(): string {
+    return Bytes.toBase64(getRandomBytes(24));
   }
 }
 

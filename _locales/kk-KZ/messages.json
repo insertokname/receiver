@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Видеоқоңырау шалу үшін Signal-дың компьютерлік нұсқасына камераны пайдалануға рұқсат етуіңіз керек."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Signal Desktop-қа камераңызды пайдалануға рұқсат етіңіз."
+  },
   "icu:allowAccess": {
     "messageformat": "Пайдалануға рұқсат беру"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} \"{pollQuestion}\" сауалнамасында дауыс берді"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Жаңа құрылғы байланыстырдыңыз"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Құрылғыны көру"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Құрылғы ажыратылды"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Жіберілмеді"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Бұл топ жабылды"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Сіз бұдан былай бұл топтың мүшесі емессіз"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Қауіпсіздік нөмірін көру"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Сізге біреу стикер жібергенде, стикерлер жинағы осы жерде көрсетіледі."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Жасырын стикерлер жинақтары"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Жасырын стикерлер жинағын көрсету"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Жасырын стикерлер жинақтарын жасыру"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Орнату"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Бұл әрекет стикерлер жинағын жояды. Сілтеме немесе стикер хабары болмаса, оны қайта қоса алмайсыз."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Бұл әрекет стикерлер жинағын қолжетімді жинақтардан жасырады."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Жасыру"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Жасыру"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Көрсету"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Стикерлер жинағының ретін өзгерту үшін сүйреп апарыңыз"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Стикер қосу"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Жауап беру"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Жіберу"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Бас тарту"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Жапсырма"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Бас тарту"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Спойлер"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Мәтін форматы"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Тізім басына өту"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Барлығы"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Реакциялар"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Қауіпсіздікке қатысты кеңестер"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Қолды түсіру"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Параметрлер"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Қоңырау параметрлері"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Қоңырауды толық экранда ашу"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Қоңырау: {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Алғы көріністі барынша ұлғайту"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Құрылғылар жоқ"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Әдепкі параметр"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Әдепкі: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} {memberName} деген мүшені шығарып жіберді."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} мүшені ({memberName}) өшіріп, оның құрылғысындағы топтық хабарларды жойды."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} топтан шығып кетті."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "{memberName} деген мүшені шығарып жібердіңіз."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Сіз {memberName} атты мүшені өшіріп, оның құрылғысындағы топтық хабарларды жойдыңыз."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Мүше {memberName} деген мүшені шығарып жіберді."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} сізді шығарып жіберді."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} сізді өшірді және құрылғыңыздағы топтық хабарларды жойды."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Топтан шығып кеттіңіз."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Топтың жұмысын тоқтаттыңыз"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Топты таратып, топтағы хабарларды жойдыңыз."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} топтың жұмысын тоқтатты"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} топты таратып, топтағы хабарларды жойды."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Бұл топ жабылды"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Толығырақ"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Жаңарту"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Жаңа топтар деген не?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Жаңа топқа өту"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Жаңа топтарда @атап өту және топ әкімшілері сияқты функциялар бар және болашақта басқа да функциялар қосылады."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Жаңартылғанға дейінгі барлық хаттар тарихы мен мультимедиа сақталды."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Жаңартылғанға дейінгі барлық хаттар тарихы мен мультимедиа сақталады."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Осы топқа қосылуға жіберілген шақыруды қайта қабылдауыңыз керек. Оны қабылдамайынша, топтағы хаттарды ала алмайсыз."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} мүше топқа қосылуға жіберілген шақыруды қайта қабылдауы керек. Оны қабылдамайынша, топтағы хаттарды ала алмайды.} other {{count,number} мүше топқа қосылуға жіберілген шақыруды қайта қабылдауы керек. Оны қабылдамайынша, топтағы хаттарды ала алмайды.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Бұл топ мүшелері Жаңа топтарға қосыла алмайды және топтан жойылады:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Бұл топ мүшесі Жаңа топтарға қосыла алмайды және топтан өшіріледі:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} мүше Жаңа топтарға қосыла алмайды және топтан өшіріледі.} other {{count,number} мүше Жаңа топтарға қосыла алмайды және топтан өшіріледі.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Бұл топ мүшелері Жаңа топтарға қосыла алмайды және мына топтан өшірілді:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Синхрондау процесі кідіртілді"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Синхрондау қоңырау барысында кідіртілді"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize}/{totalSize} қалпына келтірілді"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Синхрондау процесін жалғастыру үшін \"{resumeButtonText}\" түймесін басыңыз"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Синхрондау қоңырау аяқталған соң жалғасады"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Жалғастыру"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Хабар жібере алмайсыз, себебі топ жабылған."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Хабарлар жібере алмайсыз, себебі сіз енді бұл топтың мүшесі емессіз."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Бір рет көру"
@@ -5256,13 +5292,31 @@
     "messageformat": "Шығып кету"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\" тобының жұмысын тоқтату керек пе?"
+    "messageformat": "\"{groupName}\" тобын тарату керек пе?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Мүшелер енді топта хабарлар жібере алмайды немесе қоңырау шала алмайды. Олар топтың жұмысы тоқтатылғаны туралы хабарландыру алады және бұрынғыдай хабарлар тарихын көре алады."
+    "messageformat": "Мүшелер енді топта хабарлар жібере алмайды немесе қоңырау шала алмайды. Сіздің топты таратқаныңыз туралы хабарландыру алады."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Топтың жұмысын тоқтату"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Топты тарату және хабарларды жою"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "\"{groupName}\" тобын таратып, барлығы үшін топтық хабарларды жою керек пе?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Бұл әрекет топ мүшелерінің барлығы үшін топтық хабарларды, қоңырау журналдарын, стористерді және мүшелер тізімін жояды. Топтың аты және бұл топты таратқан адам қалады."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Кейбір топ мүшелері хабарларды жоя алмайды"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Кейбір топ мүшелеріне хабарларды жою мүмкіндігі қолжетімді емес. Қалған барлық адам үшін хабарларды жою керек пе?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Сонда да хабарларды жою"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Бұл әрекет топтың жұмысын біржола тоқтатады. Расымен жалғастырғыңыз келе ме?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Профиль атауы {oldName} болған, енді {newName} деп өзгертті"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Топтан өшіру"
+    "messageformat": "Өшіру"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Топ мүшесін өшіру және хабарларды жою"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Бұл пайдаланушыға хабарларды жою функциясы қолжетімді емес."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "\"{name}\" мүшесін топтан шығарып тастау қажет пе?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Бұл топтан \"{name}\" деген контактіні өшіру керек пе? Ол топ сілтемесі арқылы қайта қосыла алмайтын болады."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "{name} аты мүшені топтан өшіру керек пе?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "{name} атты мүшені өшіріп, оның құрылғысындағы топтық хабарларды жою керек пе?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Оны топтан жойғаныңыз туралы оған хабарландыру жіберіледі."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Оны топтан жойғаныңыз туралы оған хабарландыру жіберіледі. Ол топ сілтемесі арқылы қайта қосыла алмайды."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Бұл әрекет барлық хабарды, қоңырау журналдарын, стористерді және мүшелер тізімінін оның құрылғысындағы \"{groupName}\" тобынан жояды. Топтың аты мен оны жойған адам қалады."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Хат алмасуды жалғастыру үшін тексеру"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Құрылғы атын өзгерту"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Құрылғы атауы өзгертілмеді"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Құрылғы атын өзгерту мүмкін емес. Байланысты тексеріп, әрекетті қайталаңыз."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "\"{name}\" құрылғысын ажырату"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Байланыстырмау"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Құрылғы байланысы ажыратылмады"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Құрылғының байланысын ажырату мүмкін емес. Байланысты тексеріп, әрекетті қайталаңыз."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "QR кодты сканерлеу"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Өшіріп, қайта қосу"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Жүйе"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Қолданба"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Әр хатта өз болмысыңызды сақтаңыз."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Аккаунтты байланыстыру"
+    "messageformat": "Аккаунтты байланыстыру",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Қосымша опциялар"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Бұдан былай жоқ"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Контекстік мәзір"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Пайдаланушы аты"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Мекенжай"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Белгісіз топ"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Бастапқы хабар және топ табылмады"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Жеке жауап беру"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Бұл адам тікелей жауаптарға қолдау көрсетпейтін Signal қолданбасының нұсқасын пайдаланады"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Тікелей жауап беру"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Жаңалықтар"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Кішігірім түзетпелер жасалды, ақаулар жөнделді және жұмысы жақсартылды. Signal-ды қолданғаныңыз үшін рақмет!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Енді Signal Desktop қолданбасында да контактілерді бөлісуге болады. Осылайша смартфоныңызды қолыңызға алмай-ақ, бар назарыңызды компьютер экранына аудара аласыз."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Қосылған аудио құрылғыларды басқару мүмкіндігі мен олардың жұмыс өнімділігі жақсартылды."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

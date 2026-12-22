@@ -1,7 +1,7 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Readable, PassThrough } from 'node:stream';
+import { Readable } from 'node:stream';
 import { createWriteStream } from 'node:fs';
 import { open, unlink, type FileHandle } from 'node:fs/promises';
 import { sanitize } from '@signalapp/libsignal-client/dist/Mp4Sanitizer.js';
@@ -15,14 +15,13 @@ import {
   type ConversionVideoOptions,
 } from 'mediabunny';
 
-import { CURRENT_ATTACHMENT_VERSION } from '../../app/attachments.node.ts';
 import { toLogFormat } from '../types/errors.std.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import {
   getAttachmentSizeLimit,
   isAttachmentTooLarge,
 } from '../types/AttachmentSize.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import type {
   AttachmentType,
   LocalAttachmentV2Type,
@@ -30,33 +29,30 @@ import type {
 import { TranscodingTargetQuality } from '../types/transcoding.std.ts';
 import { VIDEO_MP4 } from '../types/MIME.std.ts';
 import { TRANSCODABLE_VIDEO_FORMATS } from '../types/VisualAttachment.dom.ts';
-import {
-  generateKeys,
-  decryptAttachmentV2ToSink,
-  encryptAttachmentV2ToDisk,
-  type DecryptAttachmentToSinkOptionsType,
-} from '../AttachmentCrypto.node.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
-import { getValue as getRemoteConfigValue } from '../RemoteConfig.dom.ts';
-import { NodeInputStream } from './NodeInputStream.node.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
+import { getValue as getRemoteConfigValue } from '../RemoteConfig.std.ts';
+import { WebInputStream } from './WebInputStream.node.ts';
 import {
   maybeDeleteAttachmentFile,
-  getAbsoluteAttachmentPath,
   getAbsoluteTempPath,
 } from './migrations.preload.ts';
 import { updateAttachment } from './editHelpers.std.ts';
 import { strictAssert } from './assert.std.ts';
 import { drop } from './drop.std.ts';
+import * as Bytes from '../Bytes.std.ts';
 import { isVideoTypeTranscodable } from './GoogleChrome.std.ts';
 import { prefixAndSliceStream } from './prefixAndSliceStream.std.ts';
-import { getTranscodingOptions } from './getTranscodingOptions.preload.ts';
+import { getTranscodingOptions } from './getTranscodingOptions.dom.ts';
 import { createUrlSource } from './urlSource.dom.ts';
+import { CURRENT_ATTACHMENT_VERSION } from './Attachment.std.ts';
 import {
   getLocalAttachmentUrl,
   AttachmentDisposition,
 } from './getLocalAttachmentUrl.std.ts';
 import { createName } from './attachmentPath.node.ts';
 import { CiphertextReconciler } from './CiphertextReconciler.node.ts';
+import { readAttachment } from './readAttachment.dom.ts';
+import { writeAttachment } from './writeAttachment.dom.ts';
 
 type TranscodingFieldsType = LocalAttachmentV2Type &
   Partial<Pick<AttachmentType, 'contentType'>>;
@@ -68,19 +64,16 @@ async function streamMP4Sanitize(
   strictAssert(attachment.path != null, 'Attachment must be on disk');
   strictAssert(attachment.localKey != null, 'Attachment must be encrypted');
 
-  const passthrough = new PassThrough();
-
-  const decryptOptions: DecryptAttachmentToSinkOptionsType = {
-    idForLogging: `transcodeAttachment(${attachment.clientUuid})`,
-    size: attachment.size,
-    ciphertextPath: getAbsoluteAttachmentPath(attachment.path),
-    type: 'local',
-    keysBase64: attachment.localKey,
-  };
+  const preprocess = new TransformStream();
 
   const [result] = await Promise.all([
-    sanitize(new NodeInputStream(passthrough), BigInt(attachment.size)),
-    decryptAttachmentV2ToSink(decryptOptions, passthrough),
+    sanitize(new WebInputStream(preprocess.readable), BigInt(attachment.size)),
+    readAttachment({
+      size: attachment.size,
+      path: attachment.path,
+      localKey: attachment.localKey,
+      sink: preprocess.writable,
+    }),
   ]);
 
   const metadata = result.getMetadata();
@@ -91,27 +84,28 @@ async function streamMP4Sanitize(
     return undefined;
   }
 
-  const copy = new PassThrough();
+  const transform = new TransformStream();
 
   const dataStart = Number(result.getDataOffset());
   const dataEnd = dataStart + Number(result.getDataLen());
 
-  const keys = generateKeys();
   const resultSize = metadata.byteLength + Number(result.getDataLen());
 
   const [encrypted] = await Promise.all([
-    encryptAttachmentV2ToDisk({
-      getAbsoluteAttachmentPath,
-      keys,
-      needIncrementalMac: false,
-      plaintext: {
-        stream: Readable.from(
-          prefixAndSliceStream(copy, dataStart, dataEnd, metadata)
-        ),
-        size: resultSize,
-      },
+    writeAttachment({
+      body: prefixAndSliceStream(
+        Readable.from(transform.readable),
+        dataStart,
+        dataEnd,
+        metadata
+      ),
     }),
-    decryptAttachmentV2ToSink(decryptOptions, copy),
+    readAttachment({
+      size: attachment.size,
+      path: attachment.path,
+      localKey: attachment.localKey,
+      sink: transform.writable,
+    }),
   ]);
 
   log.info('mp4san applied');
@@ -121,7 +115,7 @@ async function streamMP4Sanitize(
     plaintextHash: encrypted.plaintextHash,
     size: resultSize,
     path: encrypted.path,
-    localKey: Buffer.from(keys).toString('base64'),
+    localKey: Bytes.toBase64(encrypted.keys),
     contentType: attachment.contentType,
   };
 }
@@ -173,7 +167,7 @@ async function transcodeVideo(
       if (!file) {
         file = await open(tmpPath);
       }
-      const chunk = Buffer.alloc(end - start);
+      const chunk = new Uint8Array(end - start);
       const { bytesRead } = await file.read(chunk, {
         position: start,
       });
@@ -205,9 +199,8 @@ async function transcodeVideo(
     }),
   });
 
-  // Compute rough bitrate over a second or so
   const { averageBitrate: sourceVideoBitrate } =
-    await videoTrack.computePacketStats(30);
+    await videoTrack.computePacketStats();
 
   const quality = new Quality({
     bitrate: Math.floor(
@@ -236,7 +229,6 @@ async function transcodeVideo(
             ...videoOptions,
             width: Math.min(width, options.resolution),
           },
-    // TODO(indutny): verify that creation time is not preserved
     // Don't preserve metadata
     tags: () => ({
       creationTime: null,
@@ -258,14 +250,8 @@ async function transcodeVideo(
     abortSignal?.removeEventListener('abort', onAbort);
   }
 
-  const keys = generateKeys();
-  const encrypted = await encryptAttachmentV2ToDisk({
-    getAbsoluteAttachmentPath,
-    keys,
-    needIncrementalMac: false,
-    plaintext: {
-      stream: Readable.from(reconciler.reconcile()),
-    },
+  const encrypted = await writeAttachment({
+    body: reconciler.reconcile(),
   });
 
   return {
@@ -274,7 +260,7 @@ async function transcodeVideo(
     plaintextHash: encrypted.plaintextHash,
     size: reconciler.plaintextSize,
     path: encrypted.path,
-    localKey: Buffer.from(keys).toString('base64'),
+    localKey: Bytes.toBase64(encrypted.keys),
   };
 }
 

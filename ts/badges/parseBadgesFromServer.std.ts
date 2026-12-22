@@ -3,6 +3,10 @@
 
 import * as z from 'zod';
 import lodash from 'lodash';
+import type {
+  Badge as LibsignalBadge,
+  BadgeEntitlement,
+} from '@signalapp/libsignal-client/dist/net.js';
 import { isRecord } from '../util/isRecord.std.ts';
 import { isNormalNumber } from '../util/isNormalNumber.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -20,7 +24,7 @@ const log = createLogger('parseBadgesFromServer');
 
 const MAX_BADGES = 1000;
 
-export const badgeFromServerSchema = z.object({
+const badgeFromServerSchema = z.object({
   category: z.string(),
   description: z.string(),
   id: z.string(),
@@ -30,53 +34,6 @@ export const badgeFromServerSchema = z.object({
   expiration: z.number().optional(),
   visible: z.boolean().optional(),
 });
-
-// GET /v1/subscription/configuration
-const boostBadgesFromServerSchema = z.object({
-  levels: z.record(
-    z.string(),
-    z
-      .object({
-        badge: z.unknown(),
-      })
-      .or(z.undefined())
-  ),
-});
-
-export function parseBoostBadgeListFromServer(
-  value: unknown,
-  updatesUrl: string
-): Record<string, BadgeType> {
-  const result: Record<string, BadgeType> = {};
-
-  const parseResult = safeParseUnknown(boostBadgesFromServerSchema, value);
-  if (!parseResult.success) {
-    log.warn(
-      'parseBoostBadgeListFromServer: server response was invalid:',
-      parseResult.error.format()
-    );
-    throw new Error(
-      'parseBoostBadgeListFromServer: Failed to parse server response'
-    );
-  }
-
-  const boostBadges = parseResult.data;
-  Object.keys(boostBadges.levels).forEach(level => {
-    const item = boostBadges.levels[level];
-    if (!item) {
-      log.warn(`parseBoostBadgeListFromServer: level ${level} had no badge`);
-      return;
-    }
-
-    const parsed = parseBadgeFromServer(item.badge, updatesUrl);
-
-    if (parsed) {
-      result[level] = parsed;
-    }
-  });
-
-  return result;
-}
 
 function parseBadgeFromServer(
   value: unknown,
@@ -120,6 +77,34 @@ function parseBadgeFromServer(
         }
       : {}),
   };
+}
+
+/**
+ * Parses a badge from libsignal's badge configuration. `entitlement` adds the
+ * expiration and visibility that only our own badges have.
+ */
+export function parseBadgeFromLibsignal(
+  badge: LibsignalBadge,
+  entitlement: BadgeEntitlement | null,
+  updatesUrl: string
+): BadgeType | undefined {
+  return parseBadgeFromServer(
+    {
+      category: badge.category,
+      description: badge.description,
+      id: badge.id,
+      name: badge.name,
+      svg: badge.svg,
+      svgs: badge.svgs,
+      ...(entitlement != null
+        ? {
+            expiration: Math.floor(entitlement.expiration.getTime() / 1000),
+            visible: entitlement.visible,
+          }
+        : {}),
+    },
+    updatesUrl
+  );
 }
 
 export function parseBadgesFromServer(

@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Para fazer chamadas de vídeo, você deve permitir ao Signal Desktop acessar a sua câmera."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Permitir que o Signal Desktop acesse sua câmera."
+  },
   "icu:allowAccess": {
     "messageformat": "Permitir acesso"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} votou na enquete \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Você vinculou um novo dispositivo"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Ver dispositivo"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Dispositivo desvinculado"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Falha no envio"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Esse grupo foi encerrado"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Você não é mais um membro deste grupo"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Ver Número de Segurança"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Quando receber uma figurinha de alguém, o pacote de figurinhas aparecerá aqui."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Pacotes de figurinhas ocultos"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Mostrar pacotes de figurinhas ocultos"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Ocultar pacotes de figurinhas ocultos"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalar"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Isso removerá o pacote de figurinhas. Você não poderá adicioná-lo novamente sem um link ou uma mensagem com uma figurinha."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Isso ocultará o pacote de figurinhas dos pacotes disponíveis para você."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Ocultar"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Ocultar"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Mostrar"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Arraste para reordenar o pacote de figurinhas"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Adicionar uma figurinha"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Responder"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Enviar"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Cancelar"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Figurinha"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cancelar"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Formatação de texto"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Ir para o topo da lista"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Todos"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reações"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Dicas de segurança"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Abaixar a mão"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Configurações"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Configurações de chamadas"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Chamada em tela inteira"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Chamada com {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maximizar prévia"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Nenhum aparelho disponível"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Padrão"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Padrão: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} excluiu {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} removeu {memberName} e apagou as mensagens do grupo do dispositivo dessa pessoa."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} saiu do grupo."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Você excluiu {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Você removeu {memberName} e apagou as mensagens do grupo do dispositivo dessa pessoa."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Um membro excluiu {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} excluiu você."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} removeu você do grupo e apagou as mensagens do grupo no seu dispositivo."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Você saiu do grupo."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Você encerrou o grupo"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Você encerrou o grupo e apagou as mensagens do grupo."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} encerrou o grupo"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} encerrou o grupo e apagou as mensagens do grupo."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Esse grupo foi encerrado"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Saiba mais"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Atualizar"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "O que são os Novos Grupos?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Atualizar para o Novo Grupo"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Os Novos Grupos têm recursos como @menções e administradores de grupos, entre outros que serão implementados no futuro."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Todo o histórico de mensagens e mídia de antes da atualização foram mantidos."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Todo o histórico de mensagens e mídias serão mantidos após a atualização."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Você precisará aceitar um convite para entrar novamente neste grupo e não receberá mensagens dele até que aceite."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} membro precisará aceitar um convite para entrar novamente neste grupo e não receberá as mensagens do grupo até que aceite.} other {{count,number} membros precisarão aceitar um convite para entrar novamente neste grupo e não receberão as mensagens do grupo até que aceitem.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Estes membros não são capazes de participar de Novos Grupos, e serão excluídos do grupo:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Este membro não é capaz de participar de Novos Grupos, e será excluído do grupo:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} membro não consegue participar de novos grupos e, por isso, foi removido.} other {{count,number} membros não conseguem participar de novos grupos e, por isso, foram removidos.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Estes membros não são capazes de participar de Novos Grupos, e foram excluídos do grupo:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sincronização pausada"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Sincronização pausada durante a chamada"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} de {totalSize} restaurado"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Clique em “{resumeButtonText}” para continuar sincronizando"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "A sincronização será retomada após a chamada"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Continuar"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Você não pode enviar mensagens porque o grupo foi encerrado."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Você não pode enviar mensagens porque não faz mais parte deste grupo."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Mensagem temporária"
@@ -5259,10 +5295,28 @@
     "messageformat": "Encerrar \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Os membros não poderão mais enviar mensagens ou iniciar chamadas neste grupo. Eles receberão uma notificação dizendo que você encerrou o grupo e ainda terão acesso ao seu histórico de mensagens."
+    "messageformat": "Os membros não poderão mais enviar mensagens ou iniciar chamadas neste grupo. Eles receberão notificações de que você encerrou o grupo."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Encerrar grupo"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Encerrar grupo e apagar mensagens"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Encerrar \"{groupName}\" e apagar as mensagens do grupo para todos?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Isso apagará as mensagens, o histórico de chamadas, os stories e a lista de membros do grupo para todos os membros. O nome do grupo e a informação de quem o encerrou serão mantidos."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Alguns membros não podem apagar mensagens"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "A ação de apagar mensagens não está disponível para alguns membros do grupo. Apagar mensagens para todos?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Apagar mensagens"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Isso encerrará o grupo permanentemente. Tem certeza de que deseja continuar?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Mudou recentemente o nome de perfil de {oldName} para {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Excluir do grupo"
+    "messageformat": "Remover"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Remover e apagar mensagens"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Este usuário não pode apagar mensagens."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Excluir \"{name}\" do grupo?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Excluir \"{name}\" do grupo? Essa pessoa não poderá voltar a participar via o link do grupo."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Remover \"{name}\" do grupo?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Remover \"{name}\" e apagar mensagens de grupo do dispositivo dessa pessoa?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Essa pessoa receberá uma notificação de que você a removeu do grupo."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Essa pessoa receberá uma notificação de que você a removeu do grupo. Essa pessoa não poderá entrar novamente por meio do link do grupo."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Esta ação apagará todas as mensagens, registros de chamada, stories e a lista de membros de \"{groupName}\" no dispositivo dessa pessoa. O nome do grupo e o nome de quem fez a remoção permanecerão."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifique para continuar a enviar mensagens"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Editar nome do dispositivo"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Não foi possível alterar o nome do dispositivo"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Não foi possível trocar o nome do dispositivo. Verifique a sua conexão e tente novamente."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Desvincular \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Desvincular"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Não foi possível desvincular o dispositivo"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Não foi possível desvincular o dispositivo. Verifique a sua conexão e tente novamente."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Escanear o código QR"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Reiniciar"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Sistema"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "App"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Sempre você, em todas as mensagens."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Vincular sua conta"
+    "messageformat": "Vincular sua conta",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Mais opções"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Não está mais disponível"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menu de contexto"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Nome de usuário"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Endereço"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Grupo desconhecido"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Mensagem original e grupo não encontrados"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Responder no privado"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Essa pessoa está usando uma versão do Signal que não permite respostas diretas"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Responder diretamente"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Novidades"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Pequenas alterações adicionais, correções de bugs e melhorias de desempenho. Agradecemos por usar o Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Agora o Signal Desktop também permite compartilhar contatos. Assim, você pode manter os olhos na tela do computador sem precisar tocar no smartphone."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Melhorias no gerenciamento e no desempenho dos dispositivos de áudio conectados."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

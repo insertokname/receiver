@@ -37,7 +37,6 @@ import {
   VerificationSession,
 } from '../../data/schemas';
 import {
-  DeviceId,
   ProvisionIdString,
   ProvisioningCode,
   AciString,
@@ -56,7 +55,6 @@ import {
   booleanFromQuery,
   fromBase64,
   fromOptionalBase64,
-  getDevicesKeysResult,
   isValidAccessKey,
   parseAuthHeader,
   toBase64,
@@ -192,12 +190,8 @@ export class Connection extends Service {
           return [400, { error: 'missing device!' }];
         }
 
-        // Accounts with profiles v2 must write profiles with gRPC SetProfile
-        if (this.server.hasAccountCapability(device.aci, 'profiles_v2')) {
-          return [412, {}];
-        }
-
         const { data } = parsedResult;
+        this.server.deleteProfileData(device.aci);
         this.server.setProfile(device.aci, {
           version: data.version,
           commitment: new ProfileKeyCommitment(fromBase64(data.commitment)),
@@ -355,39 +349,6 @@ export class Connection extends Service {
         ];
       }),
     );
-
-    this.router.get('/v2/keys/:serviceId/:deviceId', async (params) => {
-      const serviceId = params.serviceId as ServiceIdString | undefined;
-      const deviceId = parseInt(params.deviceId ?? '', 10) as DeviceId;
-      if (!serviceId || deviceId.toString() !== params.deviceId) {
-        return [400, { error: 'Invalid request parameters' }];
-      }
-
-      const device = await server.getDeviceByServiceId(serviceId, deviceId);
-      if (!device) {
-        return [404, { error: 'Device not found' }];
-      }
-
-      const serviceIdKind = device.getServiceIdKind(serviceId);
-      return [200, await getDevicesKeysResult(serviceIdKind, [device])];
-    });
-
-    this.router.get('/v2/keys/:serviceId(/\\*)', async (params) => {
-      const serviceId = params.serviceId as ServiceIdString | undefined;
-      if (!serviceId) {
-        return [400, { error: 'Invalid request parameters' }];
-      }
-
-      const devices = await server.getAllDevicesByServiceId(serviceId);
-      if (devices.length === 0) {
-        return [404, { error: 'Account not found' }];
-      }
-
-      const device = devices[0];
-      assert(device != null, `Missing first device for serviceId ${serviceId}`);
-      const serviceIdKind = device.getServiceIdKind(serviceId);
-      return [200, await getDevicesKeysResult(serviceIdKind, devices)];
-    });
 
     this.router.put('/v1/devices/link', async (_params, body, headers) => {
       const { error, username, password } = parseAuthHeader(
@@ -917,21 +878,6 @@ export class Connection extends Service {
     //
     // Accounts
     //
-
-    this.router.get(
-      '/v1/accounts/whoami',
-      requireAuth(async () => {
-        const device = this.getDevice();
-        return [
-          200,
-          {
-            uuid: device.aci,
-            pni: device.pni ? untagPni(device.pni) : undefined,
-            number: device.number,
-          },
-        ];
-      }),
-    );
 
     this.router.put(
       '/v1/devices/capabilities',

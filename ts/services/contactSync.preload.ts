@@ -4,7 +4,7 @@
 import PQueue from 'p-queue';
 import lodash from 'lodash';
 
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import type { ContactSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
 import {
   parseContactsV2,
@@ -12,6 +12,7 @@ import {
 } from '../textsecure/ContactsParser.preload.ts';
 import {
   isOnline,
+  onOnline,
   getAttachment,
   getAttachmentFromBackupTier,
 } from '../textsecure/WebAPI.preload.ts';
@@ -35,9 +36,11 @@ import type { ReencryptedAttachmentV2 } from '../AttachmentCrypto.node.ts';
 import { SECOND } from '../util/durations/index.std.ts';
 import { AttachmentVariant } from '../types/Attachment.std.ts';
 import { MediaTier } from '../types/AttachmentDownload.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
+import { explodePromise } from '../util/explodePromise.std.ts';
+import { runTaskWithTimeout } from '../textsecure/TaskWithTimeout.std.ts';
 
 const { noop } = lodash;
 
@@ -53,6 +56,16 @@ export function setIsInitialContactSync(newValue: boolean): void {
 }
 export function getIsInitialContactSync(): boolean {
   return isInitialSync;
+}
+
+let nextContactSyncComplete = explodePromise<void>();
+
+export function waitForContactSyncComplete(): Promise<void> {
+  return runTaskWithTimeout(
+    () => nextContactSyncComplete.promise,
+    'waitForContactSyncComplete',
+    'short-lived'
+  );
 }
 
 async function updateConversationFromContactSync(
@@ -103,8 +116,6 @@ async function updateConversationFromContactSync(
       `${logId}: Expire timer from contact sync is different from our data, but isInitialSync=${isInitialSync} so we won't apply it.`
     );
   }
-
-  window.Whisper.events.emit('incrementProgress');
 }
 
 const queue = new PQueue({ concurrency: 1 });
@@ -162,7 +173,7 @@ async function doContactSync({
       if (!isOnline()) {
         log.info(`${logId}: We are not online; waiting until we are online`);
         // oxlint-disable-next-line no-await-in-loop
-        await waitForOnline({ server: { isOnline } });
+        await waitForOnline({ server: { isOnline, onOnline } });
         log.info(`${logId}: We are back online; starting up again`);
       }
 
@@ -271,7 +282,8 @@ async function doContactSync({
   await Promise.all(promises);
 
   await itemStorage.put('synced_at', Date.now());
-  window.Whisper.events.emit('contactSync:complete');
+  nextContactSyncComplete.resolve();
+  nextContactSyncComplete = explodePromise<void>();
   if (isInitialSync) {
     isInitialSync = false;
   }

@@ -1,17 +1,17 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useCallback, type ReactNode } from 'react';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import type { AdminMembershipType } from '../state/selectors/conversations.dom.ts';
 import type { ContactNameColorType } from '../types/ContactNameColor.std.ts';
 import type { ShowConversationType } from '../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
 import type { BadgeType } from '../badges/types.std.ts';
 import { UserText } from './UserText.dom.tsx';
 import { GroupMemberLabel } from './conversation/ContactName.dom.tsx';
-import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 
 export type AnnouncementsOnlyGroupBannerAdminsDialogProps = Readonly<{
   i18n: LocalizerType;

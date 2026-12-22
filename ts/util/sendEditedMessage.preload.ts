@@ -10,11 +10,13 @@ import type {
   QuotedMessageType,
 } from '../model-types.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { ErrorWithToast } from '../types/ErrorWithToast.std.ts';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
+import type { GroupId } from '@signalapp/types';
+import { isPrivateReplySendEnabled } from './isPrivateReplySendEnabled.dom.ts';
 import { canEditMessage, isWithinMaxEdits } from './canEditMessage.dom.ts';
 import {
   conversationJobQueue,
@@ -28,19 +30,19 @@ import {
   zipObject,
   find,
 } from './iterables.std.ts';
-import { getConversationIdForLogging } from './idForLogging.preload.ts';
-import { isQuoteAMatch } from '../messages/quotes.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getConversationIdForLogging } from './idForLogging.dom.ts';
+import { isQuoteAMatch } from '../messages/quotes.dom.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { handleEditMessage } from './handleEditMessage.preload.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { isGroupV1 } from './whatTypeOfConversation.dom.ts';
 import { isNotNil } from './isNotNil.std.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
 import { strictAssert } from './assert.std.ts';
 import { timeAndLogIfTooLong } from './timeAndLogIfTooLong.std.ts';
 import { makeQuote } from './makeQuote.preload.ts';
 import { getMessageSentTimestamp } from './getMessageSentTimestamp.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('sendEditedMessage');
 
@@ -54,6 +56,7 @@ export async function sendEditedMessage(
     preview,
     quoteSentAt,
     quoteAuthorAci,
+    quoteGroupId,
     targetMessageId,
   }: {
     body?: string;
@@ -61,6 +64,7 @@ export async function sendEditedMessage(
     preview: Array<LinkPreviewType>;
     quoteSentAt?: number;
     quoteAuthorAci?: AciString;
+    quoteGroupId?: GroupId;
     targetMessageId: string;
   }
 ): Promise<void> {
@@ -79,8 +83,8 @@ export async function sendEditedMessage(
     return;
   }
 
-  if (isSignalConversation(conversation.attributes)) {
-    log.warn(`${idLog}: can't send to Signal`);
+  if (isReservedConversation(conversation.attributes)) {
+    log.warn(`${idLog}: can't send to a reserved conversation`);
     return;
   }
 
@@ -113,17 +117,23 @@ export async function sendEditedMessage(
     // Keep the quote if unchanged.
     if (quoteSentAt === existingQuote?.id) {
       quote = existingQuote;
-    } else {
+    } else if (quoteGroupId == null || isPrivateReplySendEnabled()) {
       const messages = await DataReader.getMessagesBySentAt(quoteSentAt);
       const matchingMessage = find(messages, item =>
-        isQuoteAMatch(item, conversationId, {
-          id: quoteSentAt,
-          authorAci: quoteAuthorAci,
+        isQuoteAMatch({
+          candidateQuotedMessage: item,
+          quotingConversationId: conversationId,
+          quotingMessageType: 'outgoing',
+          quote: {
+            id: quoteSentAt,
+            authorAci: quoteAuthorAci,
+            groupId: quoteGroupId,
+          },
         })
       );
 
       if (matchingMessage) {
-        quote = await makeQuote(matchingMessage);
+        quote = await makeQuote(matchingMessage, conversationId);
       }
     }
   }

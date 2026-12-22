@@ -16,10 +16,12 @@ import type { LoggerType } from '../../types/Logging.std.ts';
 import {
   fetchLinkPreviewImage,
   fetchLinkPreviewMetadata,
-} from '../../linkPreviews/linkPreviewFetch.preload.ts';
+} from '../../linkPreviews/linkPreviewFetch.dom.ts';
 
 async function readFixtureImage(
   filename: string
+  // node-fetch's Response body type needs a Buffer
+  // oxlint-disable-next-line typescript/no-restricted-types
 ): Promise<Buffer<ArrayBuffer>> {
   const result = await fs.promises.readFile(
     path.join(__dirname, '..', '..', '..', 'fixtures', filename)
@@ -795,6 +797,54 @@ describe('link preview fetching', () => {
       );
     });
 
+    it('ignores an unsupported <meta charset> and falls back to UTF-8', async () => {
+      const fakeFetch = stub().resolves(
+        makeResponse({
+          headers: {
+            'Content-Type': 'text/html',
+          },
+          body: makeHtml([
+            '<meta charset="no-such-charset">',
+            '<title>\u{1F389}</title>',
+          ]),
+        })
+      );
+
+      assert.propertyVal(
+        await fetchLinkPreviewMetadata(
+          fakeFetch,
+          'https://signal.org',
+          new AbortController().signal
+        ),
+        'title',
+        '🎉'
+      );
+    });
+
+    it('ignores an unsupported charset in the Content-Type http-equiv and falls back to UTF-8', async () => {
+      const fakeFetch = stub().resolves(
+        makeResponse({
+          headers: {
+            'Content-Type': 'text/html',
+          },
+          body: makeHtml([
+            '<meta http-equiv="content-type" content="text/html; charset=no-such-charset">',
+            '<title>\u{1F389}</title>',
+          ]),
+        })
+      );
+
+      assert.propertyVal(
+        await fetchLinkPreviewMetadata(
+          fakeFetch,
+          'https://signal.org',
+          new AbortController().signal
+        ),
+        'title',
+        '🎉'
+      );
+    });
+
     it('parses non-UTF8 encodings', async () => {
       const titleBytes = new Uint8Array([0x61, 0x71, 0x75, 0xed]);
       assert.notDeepEqual(
@@ -1186,7 +1236,6 @@ describe('link preview fetching', () => {
       {
         title: 'Large PNG',
         contentType: 'image/png',
-        scaledContentType: 'image/jpeg',
         fixtureFilename:
           'freepngs-2cd43b_bed7d1327e88454487397574d87b64dc_mv2.png',
       },
@@ -1205,7 +1254,7 @@ describe('link preview fetching', () => {
         contentType: 'image/x-icon',
         fixtureFilename: 'kitten-1-64-64.ico',
       },
-    ].forEach(({ title, contentType, scaledContentType, fixtureFilename }) => {
+    ].forEach(({ title, contentType, fixtureFilename }) => {
       it(`handles ${title} images`, async () => {
         const fixture = await readFixtureImage(fixtureFilename);
 
@@ -1226,7 +1275,7 @@ describe('link preview fetching', () => {
               new AbortController().signal
             )
           )?.contentType,
-          stringToMIMEType(scaledContentType ?? contentType)
+          stringToMIMEType(contentType)
         );
       });
     });
@@ -1288,7 +1337,7 @@ describe('link preview fetching', () => {
 
       const fakeFetch = stub();
       fakeFetch.onFirstCall().resolves(
-        new Response(Buffer.from(''), {
+        new Response('', {
           status: 301,
           headers: {
             Location: '/result.jpg',
@@ -1383,7 +1432,7 @@ describe('link preview fetching', () => {
     });
 
     it('sends WhatsApp as the User-Agent for compatibility', async () => {
-      const fakeFetch = stub().resolves(new Response(Buffer.from('')));
+      const fakeFetch = stub().resolves(new Response(''));
 
       await fetchLinkPreviewImage(
         fakeFetch,

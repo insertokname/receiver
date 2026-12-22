@@ -20,14 +20,13 @@ import type {
   ChatFolderPreset,
   ChatFolder,
 } from '../../../types/ChatFolder.std.ts';
-import { AxoContextMenu } from '../../../axo/menus/AxoContextMenu.dom.tsx';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
 import { DeleteChatFolderDialog } from './DeleteChatFolderDialog.dom.tsx';
-import { strictAssert } from '../../../util/assert.std.ts';
-import { tw } from '../../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { UserText } from '../../UserText.dom.tsx';
 import { I18n } from '../../I18n.dom.tsx';
 import { NavTab, SettingsPage, type Location } from '../../../types/Nav.std.ts';
-import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import type { CurrentChatFolder } from '../../../types/CurrentChatFolders.std.ts';
 import { CurrentChatFolders } from '../../../types/CurrentChatFolders.std.ts';
 import {
@@ -41,7 +40,7 @@ import {
   ItemDragHandle,
   ItemTitle,
 } from './PreferencesChatFolderItems.dom.tsx';
-import { AxoAlertDialog } from '../../../axo/dialogs/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 function moveChatFolders(
   chatFolders: ReadonlyArray<CurrentChatFolder>,
@@ -125,11 +124,6 @@ export function PreferencesChatFoldersPage(
   const handleChatFolderDeleteCancel = useCallback(() => {
     setConfirmDeleteChatFolder(null);
   }, []);
-
-  const handleChatFolderDeleteConfirm = useCallback(() => {
-    strictAssert(confirmDeleteChatFolder, 'Missing chat folder to delete');
-    onDeleteChatFolder(confirmDeleteChatFolder.id);
-  }, [confirmDeleteChatFolder, onDeleteChatFolder]);
 
   const handleBack = useCallback(() => {
     changeLocation(
@@ -322,29 +316,29 @@ export function PreferencesChatFoldersPage(
         title={i18n('icu:Preferences__ChatFoldersPage__Title')}
       />
       <AxoAlertDialog.Root
-        open={confirmDeleteChatFolder != null}
+        open={confirmDeleteChatFolder ?? false}
         onOpenChange={handleChatFolderDeleteCancel}
       >
-        <DeleteChatFolderDialog
-          title={i18n(
-            'icu:Preferences__ChatsPage__DeleteChatFolderDialog__Title'
-          )}
-          description={
-            <I18n
-              i18n={i18n}
-              id="icu:Preferences__ChatsPage__DeleteChatFolderDialog__Description"
-              components={{
-                chatFolderTitle: (
-                  <UserText text={confirmDeleteChatFolder?.name ?? ''} />
-                ),
-              }}
-            />
-          }
-          deleteText={i18n(
-            'icu:Preferences__ChatsPage__DeleteChatFolderDialog__DeleteButton'
-          )}
-          onConfirm={handleChatFolderDeleteConfirm}
-        />
+        {chatFolder => (
+          <DeleteChatFolderDialog
+            title={i18n(
+              'icu:Preferences__ChatsPage__DeleteChatFolderDialog__Title'
+            )}
+            description={
+              <I18n
+                i18n={i18n}
+                id="icu:Preferences__ChatsPage__DeleteChatFolderDialog__Description"
+                components={{
+                  chatFolderTitle: <UserText text={chatFolder.name} />,
+                }}
+              />
+            }
+            deleteText={i18n(
+              'icu:Preferences__ChatsPage__DeleteChatFolderDialog__DeleteButton'
+            )}
+            onConfirm={() => onDeleteChatFolder(chatFolder.id)}
+          />
+        )}
       </AxoAlertDialog.Root>
     </>
   );

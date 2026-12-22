@@ -9,13 +9,13 @@ import type { AttachmentType } from '../../types/Attachment.std.ts';
 import type { CallbackResultType } from '../../textsecure/Types.d.ts';
 import type { ConversationModel } from '../../models/conversations.preload.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
-import { MessageModel } from '../../models/messages.preload.ts';
+import { MessageModel } from '../../models/messages.dom.ts';
 import type { RawBodyRange } from '../../types/BodyRange.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import enMessages from '../../../_locales/en/messages.json';
 import { SendStatus } from '../../messages/MessageSendState.std.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { getAuthor } from '../../messages/sources.preload.ts';
+import { getAuthor } from '../../messages/sources.dom.ts';
 import { setupI18n } from '../../util/setupI18n.dom.tsx';
 import {
   APPLICATION_JSON,
@@ -30,9 +30,13 @@ import { getNotificationDataForMessage } from '../../util/getNotificationDataFor
 import { getNotificationTextForMessage } from '../../util/getNotificationTextForMessage.preload.ts';
 import { send } from '../../messages/send.preload.ts';
 import { messageSender } from '../../textsecure/SendMessage.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+
+const CAMERA = Emoji.assertVariant('📷');
+const MOVIE_CAMERA = Emoji.assertVariant('🎥');
+const PAPERCLIP = Emoji.assertVariant('📎');
 
 describe('Message', () => {
   const i18n = setupI18n('en', enMessages);
@@ -79,7 +83,7 @@ describe('Message', () => {
 
   after(async () => {
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   beforeEach(function (this: Mocha.Context) {
@@ -287,7 +291,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'View-once Photo', emoji: Emoji.CAMERA }
+        { text: 'View-once Photo', emoji: CAMERA }
       );
     });
 
@@ -303,7 +307,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'View-once Video', emoji: Emoji.MOVIE_CAMERA }
+        { text: 'View-once Video', emoji: MOVIE_CAMERA }
       );
     });
 
@@ -319,7 +323,7 @@ describe('Message', () => {
             },
           ],
         }),
-        { text: 'Media Message', emoji: Emoji.PAPERCLIP }
+        { text: 'Media Message', emoji: PAPERCLIP }
       );
     });
 
@@ -514,7 +518,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'GIF',
-          emoji: Emoji.FERRIS_WHEEL,
+          emoji: Emoji.assertVariant('🎡'),
           bodyRanges: [],
         },
       },
@@ -526,7 +530,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Photo',
-          emoji: Emoji.CAMERA,
+          emoji: CAMERA,
           bodyRanges: [],
         },
       },
@@ -538,7 +542,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Video',
-          emoji: Emoji.MOVIE_CAMERA,
+          emoji: MOVIE_CAMERA,
           bodyRanges: [],
         },
       },
@@ -551,7 +555,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Voice Message',
-          emoji: Emoji.MICROPHONE,
+          emoji: Emoji.assertVariant('🎤'),
           bodyRanges: [],
         },
       },
@@ -564,7 +568,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'Audio Message',
-          emoji: Emoji.SPEAKER,
+          emoji: Emoji.assertVariant('🔈'),
           bodyRanges: [],
         },
       },
@@ -576,7 +580,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'File',
-          emoji: Emoji.PAPERCLIP,
+          emoji: PAPERCLIP,
           bodyRanges: [],
         },
       },
@@ -588,7 +592,7 @@ describe('Message', () => {
         },
         expectedResult: {
           text: 'File',
-          emoji: Emoji.PAPERCLIP,
+          emoji: PAPERCLIP,
           bodyRanges: [],
         },
       },

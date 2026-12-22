@@ -89,6 +89,7 @@ export type ConversationPropsForUnreadStats = Readonly<
     | 'unreadCount'
     | 'unreadMentionsCount'
     | 'left'
+    | 'isBlocked'
   >
 >;
 
@@ -122,6 +123,9 @@ export function _canCountConversation(
     return false;
   }
   if (conversation.left) {
+    return false;
+  }
+  if (conversation.isBlocked) {
     return false;
   }
   return true;
@@ -250,12 +254,14 @@ export function getUnreadCallsCount({
   badgeCountMutedConversations,
   globalNotifyWhileMuted,
   activeProfile,
+  ringingConversationId,
 }: {
   unreadCountsByConversationId: Record<string, number>;
   conversationLookup: ReadonlyDeep<Record<string, ConversationType>>;
   badgeCountMutedConversations: boolean;
   globalNotifyWhileMuted: NotifyWhileMuted;
   activeProfile: NotificationProfileType | undefined;
+  ringingConversationId: string | null;
 }): number {
   let total = 0;
   for (const [conversationId, unreadCount] of Object.entries(
@@ -281,7 +287,13 @@ export function getUnreadCallsCount({
       badgeCountMutedConversations ||
       (canNotifyForCalls && isAllowedByProfile)
     ) {
-      total += unreadCount;
+      // Subtract 1 for the currently ringing conversation which will be counted as unseen
+      const nonRingingCallCount =
+        conversationId === ringingConversationId
+          ? Math.max(unreadCount - 1, 0)
+          : unreadCount;
+
+      total += nonRingingCallCount;
     }
   }
 

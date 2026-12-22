@@ -17,6 +17,7 @@ import {
   BodyRange,
   collapseRangesToDisplayNodes,
   groupContiguousSpoilers,
+  removeHiddenLinks,
 } from '../../types/BodyRange.std.ts';
 import { AtMention } from './AtMention.dom.tsx';
 import { isLinkSneaky } from '../../types/LinkPreview.std.ts';
@@ -24,7 +25,7 @@ import { Emojify } from './Emojify.dom.tsx';
 import { AddNewLines } from './AddNewLines.dom.tsx';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import type { FunJumboEmojiSize } from '../fun/FunEmoji.dom.tsx';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { sortBy } = lodash;
 
@@ -97,6 +98,8 @@ export function MessageTextRenderer({
     // Prepare ranges (assign spoiler ids, drop ones that don't apply
     let spoilerCount = 0;
     const preparedRanges: Array<DisplayBodyRangeType> = [];
+    // Collapsed spoilers and mentions don't show the original text
+    const hiddenRanges: Array<DisplayBodyRangeType> = [];
     for (const range of sortedRanges) {
       if (
         BodyRange.isFormatting(range) &&
@@ -104,19 +107,32 @@ export function MessageTextRenderer({
       ) {
         spoilerCount += 1;
         preparedRanges.push({ ...range, spoilerId: spoilerCount });
+        if (!isSpoilerExpanded[spoilerCount]) {
+          hiddenRanges.push(range);
+        }
       } else if (range.start < textLength) {
         preparedRanges.push(range);
+        if (BodyRange.isMention(range)) {
+          hiddenRanges.push(range);
+        }
       }
     }
 
     const nodes = collapseRangesToDisplayNodes(messageText, [
-      ...links,
+      ...removeHiddenLinks(links, hiddenRanges),
       ...preparedRanges,
     ]);
 
     // Group all contigusous spoilers to create one parent spoiler element in the DOM
     return groupContiguousSpoilers(nodes);
-  }, [bodyRanges, disableLinks, messageText, originalMessageText, textLength]);
+  }, [
+    bodyRanges,
+    disableLinks,
+    isSpoilerExpanded,
+    messageText,
+    originalMessageText,
+    textLength,
+  ]);
 
   return (
     <>
@@ -276,7 +292,7 @@ function renderNode({
   if (
     node.url &&
     SUPPORTED_PROTOCOLS.test(node.url) &&
-    isLinkSneaky(node.url) !== 'yes'
+    !isLinkSneaky(node.url)
   ) {
     return (
       <a

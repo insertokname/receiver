@@ -3,8 +3,8 @@
 
 import { useRef, type ReactNode, type JSX } from 'react';
 import type { LocalizerType } from '../../types/I18N.std.ts';
-import { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
-import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.dom.ts';
+import { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
+import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
 
 type MessageContextMenuProps = Readonly<{
   i18n: LocalizerType;
@@ -16,6 +16,7 @@ type MessageContextMenuProps = Readonly<{
   onDownload: (() => void) | null;
   onEdit: (() => void) | null;
   onReplyToMessage: (() => void) | null;
+  onReplyPrivately: (() => void) | null;
   onReact: (() => void) | null;
   onEndPoll: (() => void) | null;
   onRetryMessageSend: (() => void) | null;
@@ -44,6 +45,7 @@ export function MessageContextMenu({
   onFavoriteSticker,
   onUnfavoriteSticker,
   onReplyToMessage,
+  onReplyPrivately,
   onReact,
   onEndPoll,
   onMoreInfo,
@@ -109,6 +111,17 @@ export function MessageContextMenu({
               </AxoMenuBuilder.Item>
             )}
           </>
+        )}
+        {onReplyPrivately && (
+          <AxoMenuBuilder.Item
+            symbol="person-reply"
+            onSelect={() => {
+              shouldReturnFocusToTrigger.current = false;
+              onReplyPrivately();
+            }}
+          >
+            {i18n('icu:MessageContextMenu__reply-directly')}
+          </AxoMenuBuilder.Item>
         )}
         {onEndPoll && (
           <AxoMenuBuilder.Item symbol="stop-circle" onSelect={onEndPoll}>

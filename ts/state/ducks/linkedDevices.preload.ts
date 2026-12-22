@@ -12,6 +12,7 @@ import {
   ValidStepsBeforeComplete,
 } from '../../types/LinkedDevices.std.ts';
 import {
+  getAttachmentUploadForm,
   getDevices,
   getProvisioningCode,
   sendProvisioningMessage,
@@ -20,7 +21,6 @@ import {
   updateDeviceName,
   waitForLinkedDevice,
 } from '../../textsecure/WebAPI.preload.ts';
-import { getRandomBytes } from '../../Crypto.node.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { isInPast } from '../../util/timestamp.std.ts';
 import { MINUTE, SECOND } from '../../util/durations/constants.std.ts';
@@ -35,18 +35,24 @@ import { findRetryAfterTimeFromError } from '../../jobs/helpers/findRetryAfterTi
 import { sleep } from '../../util/sleep.std.ts';
 import { assembleProvisioningEnvelope } from '../../util/assembleProvisioningEnvelope.preload.ts';
 import { assertDev, strictAssert } from '../../util/assert.std.ts';
-import { promptOSAuth } from '../../util/promptOSAuth.preload.ts';
 import { toLogFormat } from '../../types/errors.std.ts';
-import { PublicKey } from '@signalapp/libsignal-client';
-import { ToastType } from '../../types/Toast.dom.tsx';
-import { showToast, type ShowToastActionType } from './toast.preload.ts';
+import { ProvisioningPublicKey } from '@signalapp/libsignal-client/dist/Provisioning.js';
+import { ToastType } from '../../types/Toast.std.ts';
+import { showToast, type ShowToastActionType } from './toast.dom.ts';
 import { getIntl } from '../selectors/user.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataWriter } from '../../sql/Client.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import { singleProtoJobQueue } from '../../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';
+import { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys';
+import { backupsService } from '../../services/backups/index.preload.ts';
+import { getAbsoluteTempPath } from '../../util/migrations.preload.ts';
+import { createName } from '../../util/attachmentPath.node.ts';
+import { uploadFile } from '../../util/uploadAttachment.preload.ts';
+import { safeUnlink } from '../../AttachmentCrypto.node.ts';
+import { RanOutOfStorageError } from '../../types/LocalExport.std.ts';
 
 import type {
   ConfirmingWithOSStage,
@@ -58,6 +64,7 @@ import type {
   WaitingForLinkCompleteStage,
   ErrorStage,
   TransferringMessagesStage,
+  TransferringMessagesError,
 } from '../../types/LinkedDevices.std.ts';
 import type { AsyncStateThunk } from '../types.std.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
@@ -135,19 +142,24 @@ function addDevice(device: LinkedDevice): AsyncStateThunk<AddDeviceActionType> {
   };
 }
 
-export function renameDevice(
-  deviceId: number,
-  name: string
-): AsyncStateThunk<AddDeviceActionType | ShowToastActionType> {
+export function renameDevice({
+  id,
+  name,
+  onComplete,
+}: {
+  id: number;
+  name: string;
+  onComplete: (status: 'error' | 'success') => void;
+}): AsyncStateThunk<AddDeviceActionType | ShowToastActionType> {
   return async (dispatch, getState) => {
-    const logId = `renameDevice/${deviceId}`;
+    const logId = `renameDevice/${id}`;
     log.info(logId);
 
     const existingDevice = getState().linkedDevices.devices?.find(
-      device => device.id === deviceId
+      device => device.id === id
     );
     if (!existingDevice) {
-      throw new Error(`${logId}: Device ${deviceId} not found!`);
+      throw new Error(`${logId}: Device ${id} not found!`);
     }
 
     const ourAci = itemStorage.user.getCheckedAci();
@@ -163,7 +175,7 @@ export function renameDevice(
     );
 
     try {
-      await updateDeviceName({ deviceId, encryptedName });
+      await updateDeviceName({ deviceId: id, encryptedName });
       const device = {
         ...existingDevice,
         name,
@@ -183,35 +195,42 @@ export function renameDevice(
 
       drop(
         singleProtoJobQueue.add(
-          MessageSender.getDeviceNameChangeSyncMessage(deviceId)
+          MessageSender.getDeviceNameChangeSyncMessage(id)
         )
       );
+
+      onComplete('success');
     } catch (error) {
       log.error(`${logId}: Failed to update device name`, toLogFormat(error));
-      // TODO: show toast that we failed to update the device name
+      onComplete('error');
     }
   };
 }
-export function removeDevice(
-  deviceId: number,
-  deviceName: string | null
-): AsyncStateThunk<RemoveDeviceActionType | ShowToastActionType> {
+export function removeDevice({
+  id,
+  name,
+  onComplete,
+}: {
+  id: number;
+  name: string | null;
+  onComplete: (status: 'error' | 'success') => void;
+}): AsyncStateThunk<RemoveDeviceActionType | ShowToastActionType> {
   return async (dispatch, getState) => {
-    const logId = `removeDevice/${deviceId}`;
+    const logId = `removeDevice/${id}`;
     log.info(logId);
 
     const i18n = getIntl(getState());
 
     try {
-      await unlink(deviceId);
-      await removeLinkedDeviceById(deviceId);
+      await unlink(id);
+      await removeLinkedDeviceById(id);
 
       dispatch(
         showToast({
           toastType: ToastType.LinkedDeviceRemoved,
           parameters: {
             name:
-              deviceName ||
+              name ||
               i18n('icu:Preferences--LinkedDevices--DeviceList--defaultName'),
           },
         })
@@ -219,11 +238,13 @@ export function removeDevice(
 
       dispatch({
         type: REMOVE_DEVICE,
-        deviceId,
+        deviceId: id,
       });
+
+      onComplete('success');
     } catch (error) {
       log.error(`${logId}: Failed to remove device:`, toLogFormat(error));
-      // TODO: show toast that we failed to remove device
+      onComplete('error');
     }
   };
 }
@@ -269,7 +290,7 @@ export function startLinking(): AsyncStateThunk<
     };
 
     try {
-      const result = await promptOSAuth('link-device');
+      const result = await window.IPC.promptOSAuth('link-device');
 
       switch (result) {
         case 'success':
@@ -278,6 +299,10 @@ export function startLinking(): AsyncStateThunk<
         case 'unsupported':
           log.warn(`${logId}/promptOS: Unsupported, continuing on`);
           dispatch(updateWorkflow(nextWorkflow));
+          break;
+        case 'canceled':
+          log.warn(`${logId}/promptOS: Canceled; clearing workflow`);
+          drop(dispatch(cancelLinking()));
           break;
         case 'unauthorized':
           log.warn(`${logId}/promptOS: Not authorized; clearing workflow`);
@@ -297,20 +322,53 @@ export function startLinking(): AsyncStateThunk<
   };
 }
 
-// export function goToQRCodeScanning(): UpdateWorkflowActionType {
-//   const workflow: ScanningQRCodeStage = {
-//     stage: LinkDeviceWorkflowStage.ScanningQRCode,
-//   };
+export function goToQRCodeScanning(): UpdateWorkflowActionType {
+  const workflow: ScanningQRCodeStage = {
+    stage: LinkDeviceWorkflowStage.ScanningQRCode,
+  };
 
-//   return updateWorkflow(workflow);
-// }
+  return updateWorkflow(workflow);
+}
 
-export function cancelLinking(): CancelWorkflowActionType {
-  const logId = `cancelLinking`;
-  log.info(logId);
+export function cancelLinking(): AsyncStateThunk<
+  CancelWorkflowActionType | RemoveDeviceActionType
+> {
+  return async (dispatch, getState) => {
+    const { workflow } = getState().linkedDevices;
+    const logId = `cancelLinking(stage=${workflow?.stage})`;
+    log.info(logId);
 
-  return {
-    type: CANCEL_WORKFLOW,
+    if (workflow && 'abortController' in workflow) {
+      workflow.abortController.abort();
+    }
+
+    dispatch({
+      type: CANCEL_WORKFLOW,
+    });
+
+    if (workflow?.stage !== LinkDeviceWorkflowStage.TransferringMessages) {
+      return;
+    }
+
+    try {
+      await sendTransferArchive(
+        {
+          destinationDeviceId: workflow.deviceId,
+          destinationDeviceRegistrationId: workflow.deviceRegistrationId,
+          transferArchive: {
+            error: 'RELINK_REQUESTED',
+          },
+        },
+        new AbortController().signal
+      );
+    } catch (error) {
+      log.error(`${logId}: Failed to send relink request`, toLogFormat(error));
+    }
+
+    await unlinkAndRemoveDevice({ deviceId: workflow.deviceId, logId })(
+      dispatch,
+      getState
+    );
   };
 }
 
@@ -366,12 +424,12 @@ export function sendInfoForLink({
       }
 
       const ephemeralBackupKey = willTransferMessages
-        ? getRandomBytes(32)
+        ? BackupKey.generateRandom()
         : undefined;
 
       const protoBytes = assembleProvisioningEnvelope({
         ephemeralBackupKey,
-        theirPublicKey: PublicKey.deserialize(publicKey),
+        theirPublicKey: ProvisioningPublicKey.deserialize(publicKey),
         verificationCode,
       });
       await sendProvisioningMessage({
@@ -412,7 +470,7 @@ function waitForLinkComplete({
   tokenIdentifier,
   workflow: previousWorkflow,
 }: {
-  ephemeralBackupKey: Uint8Array<ArrayBuffer> | undefined;
+  ephemeralBackupKey: BackupKey | undefined;
   tokenIdentifier: string;
   workflow: SendingProvisioningMessageStage;
 }): AsyncStateThunk<
@@ -561,7 +619,7 @@ function transferMessages({
   workflow: previousWorkflow,
 }: {
   device: LinkedDevice;
-  ephemeralBackupKey: Uint8Array<ArrayBuffer>;
+  ephemeralBackupKey: BackupKey;
   workflow: WaitingForLinkCompleteStage;
 }): AsyncStateThunk<UpdateWorkflowActionType | ShowToastActionType> {
   return async (dispatch, getState) => {
@@ -574,37 +632,83 @@ function transferMessages({
       deviceId: device.id,
       deviceRegistrationId: device.registrationId,
       ephemeralBackupKey,
-      progress: undefined,
       abortController,
     };
     dispatch(updateWorkflow(workflow));
 
+    const path = getAbsoluteTempPath(createName());
+
     try {
-      // TODO: Make backup, updating progress as we do it, honor abortSignal
-      // TODO: Upload it, updating progress as we do it, honor abortSignal
-      // const transferArchive = {
-      //   cdn: 3,
-      //   key: 'randomKey',
-      // };
+      let ciphertextSize: number;
+      try {
+        ({ totalBytes: ciphertextSize } =
+          await backupsService.exportForLinkAndSync({
+            path,
+            ephemeralBackupKey,
+            abortSignal: abortController.signal,
+          }));
+      } catch (error) {
+        if (abortController.signal.aborted) {
+          log.info(`${logId}: User cancelled`);
+          return;
+        }
 
-      // The errors we'll hydrate here:
-      // 'not-enough-space' - check space before generating payload, not recoverable
-      // 'failed-to-make-backup' - creation or validation error, not recoverable
-      // 'failed-to-upload' - failure when uploading, recoverable
+        log.error(`${logId}: Failed to make backup`, toLogFormat(error));
 
-      // For now, we tell the linked device to continue without link'n'sync
-      const transferArchive = {
-        error: 'CONTINUE_WITHOUT_UPLOAD' as const,
-      };
+        dispatch(
+          updateWorkflow({
+            ...workflow,
+            error:
+              error instanceof RanOutOfStorageError
+                ? 'not-enough-space'
+                : 'failed-to-make-backup',
+          })
+        );
+        return;
+      }
 
-      await sendTransferArchive(
-        {
-          destinationDeviceId: device.id,
-          destinationDeviceRegistrationId: device.registrationId,
-          transferArchive,
-        },
-        abortController.signal
-      );
+      try {
+        const uploadForm = await getAttachmentUploadForm({
+          uploadSize: ciphertextSize,
+        });
+
+        await uploadFile({
+          absoluteCiphertextPath: path,
+          ciphertextFileSize: ciphertextSize,
+          uploadForm,
+          abortSignal: abortController.signal,
+        });
+
+        const transferArchive = {
+          cdn: uploadForm.cdn,
+          key: uploadForm.key,
+        };
+
+        // Note: this call should only send the success case, with cdn/key
+        await sendTransferArchive(
+          {
+            destinationDeviceId: device.id,
+            destinationDeviceRegistrationId: device.registrationId,
+            transferArchive,
+          },
+          abortController.signal
+        );
+      } catch (error) {
+        if (abortController.signal.aborted) {
+          log.info(`${logId}: User cancelled`);
+          return;
+        }
+
+        log.error(`${logId}: Failed to upload backup`, toLogFormat(error));
+
+        dispatch(
+          updateWorkflow({
+            ...workflow,
+            error: 'failed-to-upload',
+          })
+        );
+        return;
+      }
 
       dispatch(
         showToast({
@@ -625,6 +729,105 @@ function transferMessages({
         stage: LinkDeviceWorkflowStage.Error,
       };
       dispatch(updateWorkflow(errorWorkflow));
+    } finally {
+      await safeUnlink(path);
+    }
+  };
+}
+
+const ALLOWED_RESOLUTIONS: Record<
+  TransferringMessagesError,
+  ReadonlyArray<'continue' | 'relink'>
+> = {
+  'failed-to-make-backup': ['continue'],
+  'failed-to-upload': ['continue', 'relink'],
+  // User might be able to free up space on disk and try again
+  'not-enough-space': ['relink'],
+};
+
+export function resolveTransferMessagesError({
+  resolution,
+  workflow,
+}: {
+  resolution: 'continue' | 'relink';
+  workflow: TransferringMessagesStage;
+}): AsyncStateThunk<UpdateWorkflowActionType | RemoveDeviceActionType> {
+  return async (dispatch, getState) => {
+    const logId = `resolveTransferMessagesError(resolution=${resolution}, error=${workflow.error})`;
+    log.info(logId);
+
+    if (
+      !workflow.error ||
+      !ALLOWED_RESOLUTIONS[workflow.error].includes(resolution)
+    ) {
+      log.error(`${logId}: unexpected resolution for error state`);
+    }
+
+    try {
+      const abortController = new AbortController();
+      const newWorkflow: TransferringMessagesStage = {
+        ...workflow,
+        abortController,
+      };
+      dispatch(updateWorkflow(newWorkflow));
+
+      let transferArchive;
+      if (resolution === 'continue') {
+        transferArchive = {
+          error: 'CONTINUE_WITHOUT_UPLOAD' as const,
+        };
+      } else if (resolution === 'relink') {
+        transferArchive = {
+          error: 'RELINK_REQUESTED' as const,
+        };
+      } else {
+        throw missingCaseError(resolution);
+      }
+
+      await sendTransferArchive(
+        {
+          destinationDeviceId: workflow.deviceId,
+          destinationDeviceRegistrationId: workflow.deviceRegistrationId,
+          transferArchive,
+        },
+        abortController.signal
+      );
+    } catch (error) {
+      log.error(`${logId}: Error`, toLogFormat(error));
+    } finally {
+      if (resolution === 'continue') {
+        drop(finishLinking({ workflow })(dispatch, getState));
+      } else if (resolution === 'relink') {
+        await unlinkAndRemoveDevice({ deviceId: workflow.deviceId, logId })(
+          dispatch,
+          getState
+        );
+        dispatch(goToQRCodeScanning());
+      } else {
+        const error = missingCaseError(resolution);
+        log.error(`${logId}: Unexpected resolution`, toLogFormat(error));
+      }
+    }
+  };
+}
+
+function unlinkAndRemoveDevice({
+  deviceId,
+  logId,
+}: {
+  deviceId: number;
+  logId: string;
+}): AsyncStateThunk<RemoveDeviceActionType> {
+  return async dispatch => {
+    try {
+      await unlink(deviceId);
+      await removeLinkedDeviceById(deviceId);
+      dispatch({
+        type: REMOVE_DEVICE,
+        deviceId,
+      });
+    } catch (error) {
+      log.warn(`${logId}: Failed to unlink device`, toLogFormat(error));
     }
   };
 }
@@ -651,11 +854,12 @@ export const actions = {
   addDevice,
   cancelLinking,
   finishLinking,
-  // goToQRCodeScanning,
+  goToQRCodeScanning,
   moveToChoosingTransferMessages,
   refreshDevices,
   removeDevice,
   renameDevice,
+  resolveTransferMessagesError,
   sendInfoForLink,
   startLinking,
   transferMessages,

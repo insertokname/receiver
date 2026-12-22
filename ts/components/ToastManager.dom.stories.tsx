@@ -5,8 +5,8 @@ import type { Meta, StoryFn } from '@storybook/react';
 
 import { action } from '@storybook/addon-actions';
 import { ToastManager } from './ToastManager.dom.tsx';
-import type { AnyToast } from '../types/Toast.dom.tsx';
-import { ToastType } from '../types/Toast.dom.tsx';
+import type { AnyToast } from '../types/Toast.std.ts';
+import { ToastType } from '../types/Toast.std.ts';
 import type {
   AnyActionableMegaphone,
   MegaphoneCtaId,
@@ -219,6 +219,8 @@ function getToast(toastType: ToastType): AnyToast {
         toastType: ToastType.NotificationProfileUpdate,
         parameters: { name: 'Focus', enabled: true },
       };
+    case ToastType.OriginalMessageAndGroupNotFound:
+      return { toastType: ToastType.OriginalMessageAndGroupNotFound };
     case ToastType.OriginalMessageNotFound:
       return { toastType: ToastType.OriginalMessageNotFound };
     case ToastType.PinnedConversationsFull:
@@ -234,6 +236,8 @@ function getToast(toastType: ToastType): AnyToast {
       return { toastType: ToastType.PinReminderCompleted };
     case ToastType.PollNotFound:
       return { toastType: ToastType.PollNotFound };
+    case ToastType.PrivateReplyNotSupported:
+      return { toastType: ToastType.PrivateReplyNotSupported };
     case ToastType.ReactionFailed:
       return { toastType: ToastType.ReactionFailed };
     case ToastType.ReceiptSaved:
@@ -269,8 +273,6 @@ function getToast(toastType: ToastType): AnyToast {
         toastType: ToastType.StickerPackHidden,
         parameters: { packId: 'abc' },
       };
-    case ToastType.StickerPackUnhidden:
-      return { toastType: ToastType.StickerPackUnhidden };
     case ToastType.StickerPackInstallFailed:
       return { toastType: ToastType.StickerPackInstallFailed };
     case ToastType.StoryMuted:

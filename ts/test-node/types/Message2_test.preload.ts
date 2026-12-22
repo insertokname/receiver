@@ -4,8 +4,9 @@
 import { assert } from 'chai';
 import * as sinon from 'sinon';
 
-import * as Message from '../../types/Message2.preload.ts';
+import * as Message from '../../types/Message2.dom.ts';
 import * as MIME from '../../types/MIME.std.ts';
+import * as Bytes from '../../Bytes.std.ts';
 
 import type { EmbeddedContactType } from '../../types/EmbeddedContact.std.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
@@ -87,7 +88,7 @@ describe('Message', () => {
         attachment: Partial<AddressableAttachmentType>
       ): Promise<Uint8Array<ArrayBuffer>> => {
         assert.strictEqual(attachment.version, 2);
-        return Buffer.from('old data');
+        return Bytes.fromString('old data');
       },
       writeNewAttachmentData: async (_data: Uint8Array<ArrayBuffer>) => {
         return FAKE_LOCAL_ATTACHMENT;
@@ -422,26 +423,17 @@ describe('Message', () => {
         quote: {
           text: 'hey!',
           id: 34233,
-          isViewOnce: false,
-          referencedMessageNotFound: false,
-          // oxlint-disable-next-line typescript/no-explicit-any
-        } as any,
-      });
-      const expected = getDefaultMessage({
-        body: 'hey there!',
-        quote: {
-          text: 'hey!',
           attachments: [],
-          id: 34233,
           isViewOnce: false,
           referencedMessageNotFound: false,
         },
       });
+
       const result = await upgradeVersion(
         message,
         getDefaultContext({ logger })
       );
-      assert.deepEqual(result, expected);
+      assert.deepEqual(result, message);
     });
 
     it('handles zero attachments', async () => {

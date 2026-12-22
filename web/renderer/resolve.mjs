@@ -3,7 +3,7 @@
 // Module resolution for the browser build of Desktop's main window.
 //
 // 1. Web siblings: an import that resolves to `X.preload.ts`, `X.node.ts`,
-//    `X.main.ts`, `X.dom.ts` or `X.std.ts` (or .tsx) is redirected to
+//    `X.main.ts`, `X.sandbox.ts`, `X.dom.ts` or `X.std.ts` (or .tsx) is redirected to
 //    `X.web.ts` / `X.web.tsx` when that file exists. Upstream files stay
 //    untouched; replacements live next to them.
 // 2. Node builtins: browser polyfills, small shims, or modules whose every
@@ -53,7 +53,8 @@ const BUILTINS = {
   process: ['shim', join(SHIMS, 'node/process.ts')],
   querystring: ['polyfill', pkgMain('querystring-es3')],
   'process/': ['shim', join(SHIMS, 'node/process.ts')],
-  stream: ['polyfill', join(pkgDir('readable-stream'), 'lib/ours/browser.js')],
+  // readable-stream, plus Readable.toWeb().
+  stream: ['shim', join(SHIMS, 'node/stream.cjs')],
   'stream/promises': ['shim', join(SHIMS, 'node/stream-promises.ts')],
   'stream/web': ['shim', join(SHIMS, 'node/stream-web.ts')],
   string_decoder: ['polyfill', pkgMain('string_decoder')],
@@ -118,6 +119,7 @@ const PACKAGES = {
   '@indutny/mac-screen-share': ['stub', join(SHIMS, 'native/mac-screen-share.ts')],
   'fs-xattr': ['stub', join(SHIMS, 'native/fs-xattr.ts')],
   '@signalapp/clonefile': ['shim', join(SHIMS, 'native/clonefile.ts')],
+  tinyglobby: ['shim', join(SHIMS, 'native/tinyglobby.ts')],
   // Workspace package; its dist is built by its own prepare script, which
   // the web build does not run. The TypeScript source is the same code.
   '@signalapp/types': ['shim', join(REPO, 'packages/types/src/index.std.ts')],
@@ -127,7 +129,7 @@ const PACKAGES = {
 // itself imports the real package.
 const NODE_FETCH_SHIM = join(WEB, 'net/node-fetch.ts');
 
-const WEB_SIBLING = /\.(preload|node|main|dom|std)\.(tsx?|js)$/;
+const WEB_SIBLING = /\.(preload|sandbox|node|main|dom|std)\.(tsx?|js)$/;
 
 const JUMBOMOJI_MANIFEST = join(REPO, 'build/jumbomoji.json');
 

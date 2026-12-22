@@ -9,7 +9,6 @@ import {
   forwardRef,
   useEffectEvent,
 } from 'react';
-import { Button } from 'react-aria-components';
 import { useDelayedRestoreFocus } from '../../hooks/useRestoreFocus.dom.ts';
 import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 import {
@@ -19,10 +18,12 @@ import {
 } from '../ReactionPickerPicker.dom.tsx';
 import { FunEmojiPicker } from '../fun/FunEmojiPicker.dom.tsx';
 import type { FunEmojiSelection } from '../fun/panels/FunPanelEmojis.dom.tsx';
-import type { Emoji } from '../../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { tinykeys } from 'tinykeys';
 
 export type OwnProps = {
+  /** Focus the first emoji button on mount; defaults to true */
+  autoFocus?: boolean;
   i18n: LocalizerType;
   selected?: Emoji.Variant;
   onClose?: () => unknown;
@@ -37,6 +38,7 @@ export type Props = OwnProps & Pick<HTMLProps<HTMLDivElement>, 'style'>;
 export const ReactionPicker = forwardRef<HTMLDivElement, Props>(
   function ReactionPickerInner(
     {
+      autoFocus = true,
       i18n,
       onClose,
       onPick,
@@ -95,7 +97,7 @@ export const ReactionPicker = forwardRef<HTMLDivElement, Props>(
         style={style}
       >
         {preferredReactionEmoji.map((emoji, index) => {
-          const maybeFocusRef = index === 0 ? focusRef : undefined;
+          const maybeFocusRef = autoFocus && index === 0 ? focusRef : undefined;
           const isSelected = emoji === selected;
 
           return (
@@ -132,7 +134,8 @@ export const ReactionPicker = forwardRef<HTMLDivElement, Props>(
             closeOnSelect
             messageEmojis={messageEmojis}
           >
-            <Button
+            <button
+              type="button"
               aria-label={i18n('icu:Reactions--more')}
               className="module-ReactionPickerPicker__button module-ReactionPickerPicker__button--more"
             />

@@ -7,10 +7,10 @@ import { isNumber } from 'lodash';
 
 import type { JSX } from 'react';
 
-import { AxoContactList } from '../../axo/items/AxoContactList.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoPanel } from '../../axo/AxoPanel.dom.tsx';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoPanel } from '@signalapp/axo/AxoPanel';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { shouldNeverBeCalled } from '../../util/shouldNeverBeCalled.std.ts';
 import { PreferencesList } from './PreferencesList.dom.tsx';
@@ -22,10 +22,10 @@ import { PreferencesBlockChooserDialog } from './PreferencesBlockChooserDialog.d
 
 import type { LocalizerType } from '../../types/I18N.std.ts';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import type { ThemeType } from '../../types/Util.std.ts';
 import type { BlockedConversation } from '../../state/selectors/blocked.dom.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 export type Props = {
   blockedContacts: ReadonlyArray<BlockedConversation>;

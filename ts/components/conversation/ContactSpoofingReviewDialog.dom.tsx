@@ -5,7 +5,7 @@ import type { ReactNode, JSX } from 'react';
 import { useState } from 'react';
 import type { LocalizerType, ThemeType } from '../../types/Util.std.ts';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
-import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../../state/selectors/badges.std.ts';
 import {
   MessageRequestActionsConfirmation,
   MessageRequestState,
@@ -17,10 +17,10 @@ import { assertDev } from '../../util/assert.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import type { ContactModalStateType } from '../../types/globalModals.std.ts';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 
 export type ReviewPropsType = Readonly<
   | {
@@ -61,11 +61,13 @@ export type PropsType = {
   toggleSignalConnectionsModal: () => void;
   getPreferredBadge: PreferredBadgeSelectorType;
   i18n: LocalizerType;
+  isGroupSuperRemoveEnabled: boolean;
   onClose: () => void;
   showContactModal: (payload: ContactModalStateType) => void;
   removeMember: (
     conversationId: string,
-    memberConversationId: string
+    memberConversationId: string,
+    options?: { deleteData: boolean }
   ) => unknown;
   theme: ThemeType;
 } & ReviewPropsType;
@@ -87,6 +89,7 @@ export function ContactSpoofingReviewDialog(props: PropsType): JSX.Element {
     toggleSignalConnectionsModal,
     getPreferredBadge,
     i18n,
+    isGroupSuperRemoveEnabled,
     onClose,
     showContactModal,
     removeMember,
@@ -173,11 +176,12 @@ export function ContactSpoofingReviewDialog(props: PropsType): JSX.Element {
             conversation={affectedConversation}
             group={group}
             i18n={i18n}
+            isGroupSuperRemoveEnabled={isGroupSuperRemoveEnabled}
             onClose={() => {
               setConfirmationState(undefined);
             }}
-            onRemove={() => {
-              removeMember(conversationId, affectedConversation.id);
+            onRemove={(options?: { deleteData: boolean }) => {
+              removeMember(conversationId, affectedConversation.id, options);
             }}
           />
         );

@@ -76,9 +76,10 @@ const members = _toMembers(conversations);
 describe('MentionCompletion', () => {
   let mockQuill: Omit<
     Partial<{ [K in keyof Quill]: SinonStub }>,
-    'keyboard'
+    'keyboard' | 'root'
   > & {
     keyboard: Partial<{ [K in keyof Keyboard]: SinonStub }>;
+    root: HTMLElement;
   };
   let mentionCompletion: MentionCompletion;
 
@@ -88,6 +89,7 @@ describe('MentionCompletion', () => {
     };
 
     const options: MentionCompletionOptions = {
+      getAnchorElement: () => document.createElement('div'),
       getPreferredBadge: () => undefined,
       i18n: setupI18n('en', {}),
       ourConversationId: me.id,
@@ -102,6 +104,7 @@ describe('MentionCompletion', () => {
       getSelection: sinon.stub(),
       keyboard: { addBinding: sinon.stub() },
       on: sinon.stub(),
+      root: document.createElement('div'),
       setSelection: sinon.stub(),
       updateContents: sinon.stub(),
     };

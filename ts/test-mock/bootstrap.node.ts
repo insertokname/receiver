@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import path, { join } from 'node:path';
 import os from 'node:os';
-import { PassThrough } from 'node:stream';
+import { Readable, PassThrough } from 'node:stream';
 import electronPath from 'electron';
 import createDebug from 'debug';
 import pTimeout from 'p-timeout';
@@ -36,7 +36,7 @@ import {
   generateAttachmentKeys,
 } from '../AttachmentCrypto.node.ts';
 import { isVideoTypePlayable } from '../util/GoogleChrome.std.ts';
-import { typeIntoInput, typeVerificationCode } from './helpers.node.ts';
+import { isLogEntry } from '../logging/shared.std.ts';
 
 import type { RendererConfigType } from '../types/RendererConfig.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
@@ -51,6 +51,8 @@ const ELECTRON_BINARY_PATH = electronPath as unknown as string;
 const CI_SCRIPT = path.join(__dirname, '..', '..', 'ci.js');
 
 const CLOSE_TIMEOUT = 10 * 1000;
+
+const CI_APP_LOG_TAIL_LINES = 150;
 
 const CONTACT_FIRST_NAMES = [
   'Alice',
@@ -223,6 +225,19 @@ const DEFAULT_REMOTE_CONFIG = [
     { enabled: true, value: 'ws' },
   ],
 ] as const;
+
+function formatAppLogLine(line: string): string {
+  let entry: unknown;
+  try {
+    entry = JSON.parse(line);
+  } catch {
+    return line;
+  }
+  if (!isLogEntry(entry)) {
+    return line;
+  }
+  return `${entry.time} ${entry.msg}`;
+}
 
 //
 // Bootstrap is a class that prepares mock server and desktop for running
@@ -470,6 +485,7 @@ export class Bootstrap {
     return app;
   }
 
+  /** Registers without driving the screens; registration_test covers the UI. */
   public async doStandaloneRegistration({
     aci: providedAci,
     app,
@@ -497,64 +513,13 @@ export class Bootstrap {
       this.server.setNextAci(aci);
     }
 
-    {
-      debug('doStandaloneRegistration: PHONE_NUMBER');
-      const phoneInput = window.getByPlaceholder('Phone number');
-      await typeIntoInput(phoneInput, e164, '');
-      await window.getByRole('button', { name: 'Continue' }).click();
-
-      const dialogText = window.getByText(
-        'Is your phone number above correct?'
-      );
-      await expect(dialogText).toBeVisible();
-
-      await window.getByRole('button', { name: 'Yes' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: CAPTCHA');
-
-      await window.getByRole('button', { name: 'Verify in Browser' }).click();
-
-      const { seq, reason } = await app.waitForChallenge();
-      assert.strictEqual(reason, 'standalone registration');
-
-      await app.solveChallenge({ seq, data: { captcha: 'unused' } });
-    }
-
-    {
-      debug('doStandaloneRegistration: VERIFICATION_CODE');
-      await typeVerificationCode(window, verificationCode);
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: PROFILE_ENTRY');
-
-      const firstNameInput = window.getByPlaceholder('First name (required)');
-      await typeIntoInput(firstNameInput, 'John', '');
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: CREATE_PIN');
-
-      const phoneInput = window.getByPlaceholder('Create your PIN');
-      await typeIntoInput(phoneInput, pin, '');
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
-
-    {
-      debug('doStandaloneRegistration: CREATE_PIN_CONFIRM');
-
-      const phoneInput = window.getByPlaceholder('Enter your PIN');
-      await typeIntoInput(phoneInput, pin, '');
-
-      await window.getByRole('button', { name: 'Continue' }).click();
-    }
+    debug('doStandaloneRegistration: registering without UI');
+    await app.registerStandalone({
+      e164,
+      verificationCode,
+      firstName: 'John',
+      pin,
+    });
 
     {
       debug('doStandaloneRegistration: COMPLETE');
@@ -834,6 +799,8 @@ export class Bootstrap {
     // oxlint-disable-next-line no-console
     console.error(`Saving logs to ${outDir}`);
 
+    await this.#printAppLogTail(testName);
+
     const { logsDir } = this;
     await fs.rename(logsDir, path.join(outDir, 'logs'));
 
@@ -844,6 +811,34 @@ export class Bootstrap {
         .tracing.stop({ path: path.join(outDir, 'trace.zip') });
     }
     await this.screenshot(app, testName);
+  }
+
+  /** On CI, prints the end of `app.log` as a collapsed group in the job output */
+  async #printAppLogTail(testName?: string): Promise<void> {
+    if (!process.env.CI) {
+      return;
+    }
+
+    const logFile = path.join(this.logsDir, 'app.log');
+    let contents: string;
+    try {
+      contents = await fs.readFile(logFile, 'utf8');
+    } catch (error) {
+      debug(`Failed to read ${logFile}`, error);
+      return;
+    }
+
+    const tail = contents.trimEnd().split('\n').slice(-CI_APP_LOG_TAIL_LINES);
+    const output = [
+      `::group::Last ${tail.length} lines of app.log for ${testName ?? 'app'}`,
+    ];
+    for (const line of tail) {
+      output.push(formatAppLogLine(line));
+    }
+    output.push('::endgroup::');
+
+    // oxlint-disable-next-line no-console
+    console.error(output.join('\n'));
   }
 
   public async createScreenshotComparator(
@@ -944,7 +939,8 @@ export class Bootstrap {
       encryptAttachmentV2({
         keys,
         plaintext: {
-          data,
+          stream: Readable.from([data]),
+          size: data.byteLength,
         },
         needIncrementalMac: isVideoTypePlayable(contentType),
         sink: passthrough,

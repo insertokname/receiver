@@ -14,9 +14,8 @@ import lodash from 'lodash';
 import { BackupLevel } from '@signalapp/libsignal-client/zkgroup.js';
 import { BackupKey } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 import lodashFp from 'lodash/fp.js';
-import { ipcRenderer } from 'electron';
 
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import * as Bytes from '../../Bytes.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
@@ -50,7 +49,10 @@ import { constantTimeEqual } from '../../Crypto.node.ts';
 import { measureSize } from '../../AttachmentCrypto.node.ts';
 import { signalProtocolStore } from '../../SignalProtocolStore.preload.ts';
 import { isTestOrMockEnvironment } from '../../environment.std.ts';
-import { runStorageServiceSyncJob } from '../storage.preload.ts';
+import {
+  runStorageServiceSyncJob,
+  waitForStorageServiceSyncComplete,
+} from '../storage.preload.ts';
 import { BackupExportStream } from './export.preload.ts';
 import { AttachmentBackupManager } from '../../jobs/AttachmentBackupManager.preload.ts';
 import { getBackupContentPolicy } from './policy.std.ts';
@@ -88,7 +90,7 @@ import {
   RelinkRequestedError,
 } from './errors.std.ts';
 import { FileStream } from './util/FileStream.node.ts';
-import { ToastType } from '../../types/Toast.dom.tsx';
+import { ToastType } from '../../types/Toast.std.ts';
 import { isAdhoc, isNightly } from '../../util/version.std.ts';
 import type { ValidateLocalBackupStructureResultType } from './util/localBackup.node.ts';
 import {
@@ -108,12 +110,13 @@ import {
   runAttachmentBackupJob,
 } from '../../jobs/AttachmentLocalBackupManager.preload.ts';
 import { decipherWithAesKey } from '../../util/decipherWithAesKey.node.ts';
-import { areRemoteBackupsTurnedOn } from '../../util/isBackupEnabled.preload.ts';
+import { areRemoteBackupsTurnedOn } from '../../util/isBackupEnabled.dom.ts';
 import {
   isOnline,
   unlink as unlinkAccount,
 } from '../../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
+import { onUserChanged } from '../../textsecure/storage/User.std.ts';
 import { addSensitivePath } from '../../util/privacy.node.ts';
 import { LOCAL_BACKUP_VERSION } from './constants.std.ts';
 import { getTimestampForFolder } from '../../util/timestamp.std.ts';
@@ -221,8 +224,8 @@ export class BackupsService {
     drop(this.#runPeriodicRefresh());
     this.credentials.start();
 
-    window.Whisper.events.on('userChanged', async () => {
-      await this.resetCachedData();
+    onUserChanged(() => {
+      drop(this.resetCachedData());
     });
   }
 
@@ -280,18 +283,25 @@ export class BackupsService {
       log.info('exportForLinkAndSync: offline; skipping wait for empty queues');
     }
 
-    return this.#runExclusiveExport(() =>
-      this.#exportEncryptedAndValidate({
-        path,
-        policy: getBackupContentPolicy({ type: 'link-and-sync' }),
-        abortSignal,
-        encoding: {
-          type: 'encrypted',
-          backupKey: ephemeralBackupKey,
-          purpose: Purpose.DeviceTransfer,
-        },
-      })
-    );
+    try {
+      return await this.#runExclusiveExport(() =>
+        this.#exportEncryptedAndValidate({
+          path,
+          policy: getBackupContentPolicy({ type: 'link-and-sync' }),
+          abortSignal,
+          encoding: {
+            type: 'encrypted',
+            backupKey: ephemeralBackupKey,
+            purpose: Purpose.DeviceTransfer,
+          },
+        })
+      );
+    } catch (error) {
+      if (error?.code === 'ENOSPC') {
+        throw new RanOutOfStorageError(0);
+      }
+      throw error;
+    }
   }
 
   public async exportLocalBackup(options: {
@@ -964,9 +974,8 @@ export class BackupsService {
   }
 
   async pickLocalBackupFolder(): Promise<string | undefined> {
-    const { canceled, dirPath: backupsParentDir } = await ipcRenderer.invoke(
-      'show-open-folder-dialog'
-    );
+    const { canceled, dirPath: backupsParentDir } =
+      await window.IPC.showOpenFolderDialog();
     if (canceled || !backupsParentDir) {
       return;
     }
@@ -1046,9 +1055,8 @@ export class BackupsService {
 
   // Test harness
   public async _internalStageLocalBackupForImport(): Promise<ValidateLocalBackupStructureResultType> {
-    const { canceled, dirPath: snapshotDir } = await ipcRenderer.invoke(
-      'show-open-folder-dialog'
-    );
+    const { canceled, dirPath: snapshotDir } =
+      await window.IPC.showOpenFolderDialog();
     if (canceled || !snapshotDir) {
       return {
         success: false,
@@ -1556,8 +1564,7 @@ export class BackupsService {
   ) {
     // Make sure we are up-to-date on storage service
     {
-      const { promise: storageService, resolve } = explodePromise<void>();
-      window.Whisper.events.once('storageService:syncComplete', resolve);
+      const storageService = waitForStorageServiceSyncComplete();
 
       runStorageServiceSyncJob({ reason });
       runStorageServiceSyncJob.flush();

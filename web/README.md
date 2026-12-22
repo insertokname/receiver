@@ -15,7 +15,7 @@ The app is the site's root; `test/` and `libsignal/` are check pages.
 | `transport/src/timers.js`, `timer-worker.js` | Timers on a dedicated worker, kept on time while the tab is in the background (connection keepalives, see App shell) |
 | `transport/build.sh` | Builds `transport/dist/` (WASM and its SRI digest, `signal-ca.js` from `config/default.json`, policy); `--test-relay` builds the end-to-end tests' variant into `transport/dist-e2e/` |
 | `transport/verify-directory.mjs` | Verifies a Tor directory snapshot with the transport's own WebAssembly (build-site.sh runs it) |
-| `libsignal/libsignal/` | libsignal 0.108.0 (the version Desktop pins): git submodule, [insertokname/libsignal](https://github.com/insertokname/libsignal) branch `web-wasm` |
+| `libsignal/libsignal/` | libsignal 0.109.3 (the version Desktop pins): git submodule, [insertokname/libsignal](https://github.com/insertokname/libsignal) branch `web-wasm` |
 | `libsignal/build.sh` | Builds `libsignal/dist/package/`: `@signalapp/libsignal-client` with its native addon replaced by WebAssembly (see below) |
 | `libsignal/loader.js` | Loads the WebAssembly module on emnapi; provides `initLibsignal()` |
 | `libsignal/test/node.mjs` | Runs libsignal's own TypeScript tests against the WebAssembly build in Node |
@@ -196,7 +196,9 @@ deletes (migrations) are deleted by the page on the worker's request.
   `ipcMain` and `protocol`): it decrypts the locally encrypted file on the
   fly, verifies it as Desktop does (the whole file's MAC first, then each
   chunk against an incremental MAC as it is served) and answers Range
-  requests. `ts/util/getLocalAttachmentUrl.web.ts` turns Desktop's URL into
+  requests. Desktop's own `fetch('attachment://...')` calls, which read and
+  write every attachment, go straight to it (`main/protocols.ts`).
+  `ts/util/getLocalAttachmentUrl.web.ts` turns Desktop's URL into
   `<app>/attachment/<token>`: the original URL (it carries the attachment's
   keys) sealed with AES-GCM under a key that exists only in the page's
   memory (`main/local-urls.ts`), so nothing secret is ever in a URL that
@@ -359,7 +361,8 @@ WhatsApp Web:
   data: fetched from the network when possible, from the cache offline,
   and not part of the build id, so the daily redeployment offers no update.
   Builds are deterministic (the build expiration comes from the commit's
-  date: 90 days, as a packaged Desktop build). On a first visit the worker
+  date: 60 days, the most Desktop accepts; after that the app asks for an
+  update). On a first visit the worker
   is registered once the app is up (its first screen shown and Tor ready,
   at most 30 s): its download of the code would otherwise compete with the
   app's own start.
@@ -529,8 +532,10 @@ headers, timeouts and error codes from libsignal-net's Rust code):
   libsignal-net. Every failure reaches the listener's
   `onConnectionInterrupted` with libsignal's error code.
 - Typed calls: libsignal's REST-over-WebSocket requests. Calls libsignal
-  only makes over gRPC (devices, username reservation and links) use the
-  chat server's REST endpoints for the same operations.
+  only makes over gRPC (devices, keys, identity checks, username reservation
+  and links, donation badges) use the chat server's REST endpoints for the
+  same operations. The new profile API and password rotation exist only over
+  gRPC: profiles use the older REST API and the password is not rotated.
 - HTTPS (`net/node-fetch.ts`, replacing `node-fetch`'s `fetch`): hyper's
   HTTP/1.1 client over rustls over Tor, keep-alive connections reused per
   host. Trust is exactly Desktop's: Desktop pins Signal's CA (`ca`) for

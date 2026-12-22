@@ -49,7 +49,7 @@ import {
 import { isNormalNumber } from '../util/isNormalNumber.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { parseIntOrThrow } from '../util/parseIntOrThrow.std.ts';
-import { updateSchema } from './migrations/index.node.ts';
+import { TEST_CDN0_URL, updateSchema } from './migrations/index.node.ts';
 import type { JSONRows, QueryTemplate, QueryFragment } from './util.std.ts';
 import {
   batchMultiVarQuery,
@@ -314,6 +314,7 @@ import {
   getUnremindedUnreadMessageTimeRanges,
   getUnreadReminderSummaryData,
 } from './server/unreadReminders.std.ts';
+import { getProfileEtag, setProfileEtag } from './server/profiles.std.ts';
 import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
 import type { GifType } from '../components/fun/panels/FunPanelGifs.dom.tsx';
 import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
@@ -329,7 +330,7 @@ import {
 } from '../util/messageFilePaths.std.ts';
 import { createMessagesOnInsertTrigger } from './migrations/1500-search-polls.std.ts';
 import { isValidPlaintextHash } from '../types/Crypto.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import { WalCheckpoints } from './WalCheckpoints.std.ts';
 import {
   getExternalDraftFilesForConversation,
@@ -600,6 +601,7 @@ export const DataReader: ServerReadableInterface = {
   getAllHiddenStickerPacksActive,
   getHiddenStickerPack,
   getKeyFromStickerPack,
+  getProfileEtag,
   getRecentStickers,
   getRecentEmojis,
   getRecentGifs,
@@ -731,7 +733,7 @@ export const DataWriter: ServerWritableInterface = {
   getUnreadCallMessageAndMarkRead,
   getUnreadCallMessagesAndMarkRead,
   getUnreadCallMessagesInConversationAndMarkRead,
-  saveCallHistory,
+  saveCallHistory: _saveCallHistory,
   markCallHistoryMissed,
   insertCallLink,
   insertOrUpdateCallLinkFromSync,
@@ -823,6 +825,8 @@ export const DataWriter: ServerWritableInterface = {
   updateHiddenStickerPack,
   markHiddenStickerPackDeleted,
   deleteHiddenStickerPack,
+
+  setProfileEtag,
 
   updateEmojiUsage,
 
@@ -1082,11 +1086,13 @@ setSqliteLogger((code, message) => {
 });
 
 export function initialize({
+  cdn0Url,
   configDir,
   key,
   isPrimary,
 }: {
   appVersion: string;
+  cdn0Url: string;
   configDir: string;
   key: string;
   isPrimary: boolean;
@@ -1117,7 +1123,7 @@ export function initialize({
 
     // Only the first worker gets to upgrade the schema. The rest just folow.
     if (isPrimary) {
-      updateSchema(db, logger, { userDataPath: configDir });
+      updateSchema(db, logger, { userDataPath: configDir, cdn0Url });
       WalCheckpoints.setupDeleteTriggers(db, logger);
     }
 
@@ -1146,7 +1152,7 @@ export function setupTests(
   };
   logger = silentLogger;
 
-  updateSchema(db, logger, data);
+  updateSchema(db, logger, { ...data, cdn0Url: TEST_CDN0_URL });
 }
 
 function closeReadable(db: ReadableDB): void {
@@ -5632,12 +5638,20 @@ function getCallHistoryGroups(
     .reverse();
 }
 
-function saveCallHistory(
+/**
+ * Inserts the call history, or updates the one with the same callId. A callId
+ * stays with the peer it was first saved for.
+ *
+ * Returns false if the callId belongs to another peer and nothing was saved.
+ *
+ * @testexport
+ */
+export function _saveCallHistory(
   db: WritableDB,
   callHistory: CallHistoryDetails
-): void {
+): boolean {
   const [insertQuery, insertParams] = sql`
-    INSERT OR REPLACE INTO callsHistory (
+    INSERT INTO callsHistory (
       callId,
       peerId,
       ringerId,
@@ -5659,10 +5673,21 @@ function saveCallHistory(
       ${callHistory.status},
       ${callHistory.timestamp},
       ${callHistory.endedTimestamp}
-    );
+    )
+    ON CONFLICT (callId) DO UPDATE SET
+      ringerId = excluded.ringerId,
+      startedById = excluded.startedById,
+      mode = excluded.mode,
+      type = excluded.type,
+      direction = excluded.direction,
+      status = excluded.status,
+      timestamp = excluded.timestamp,
+      endedTimestamp = excluded.endedTimestamp
+    WHERE callsHistory.peerId IS excluded.peerId;
   `;
 
-  db.prepare(insertQuery).run(insertParams);
+  const result = db.prepare(insertQuery).run(insertParams);
+  return result.changes > 0;
 }
 
 function hasGroupCallHistoryMessage(
@@ -7595,6 +7620,44 @@ function deleteStickerPackReference(
       return undefined;
     }
 
+    const [hiddenPackSelect, hiddenPackParams] = sql`
+      SELECT EXISTS (
+        SELECT 1 FROM hidden_sticker_packs
+        WHERE
+          packId = ${packId} AND
+          (
+            unhiddenAtTimestampMs IS NULL OR
+            unhiddenAtTimestampMs IS 0
+          )
+      )
+    `;
+    const hiddenPackExists =
+      db
+        .prepare(hiddenPackSelect, { pluck: true })
+        .get<number>(hiddenPackParams) === 1;
+    if (hiddenPackExists) {
+      return undefined;
+    }
+
+    const [favoriteSelect, favoriteSelectParams] = sql`
+      SELECT EXISTS (
+        SELECT 1 FROM favorite_stickers
+        WHERE
+          packId = ${packId} AND
+          (
+            deletedAtTimestampMs IS NULL OR
+            deletedAtTimestampMs IS 0
+          )
+      )
+    `;
+    const favoriteInPackExists =
+      db
+        .prepare(favoriteSelect, { pluck: true })
+        .get<number>(favoriteSelectParams) === 1;
+    if (favoriteInPackExists) {
+      return undefined;
+    }
+
     const stickerPathRows: Array<{ path: string }> = db
       .prepare(
         `
@@ -8878,6 +8941,7 @@ function removeAll(db: WritableDB): void {
       DELETE FROM notificationProfiles;
       DELETE FROM pinnedMessages;
       DELETE FROM preKeys;
+      DELETE FROM profiles;
       DELETE FROM reactions;
       DELETE FROM recentEmojis;
       DELETE FROM recentGifs;

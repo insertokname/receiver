@@ -66,7 +66,7 @@ const readJson = async path => JSON.parse(await readFile(join(REPO, path), 'utf8
 
 for (const generated of [
   'ts/protobuf/compiled.std.js',
-  'build/emoji-data.json',
+  'packages/emoji/src/emoji-data.json',
   'stylesheets/manifest.css',
   'stylesheets/tailwind.css',
   'stylesheets/quill.css',
@@ -96,11 +96,12 @@ async function staticConfig() {
     version: packageJson.version,
     environment: 'production',
     buildCreation,
-    // As a packaged Desktop build: 90 days after the commit it was built
-    // from (ts/util/buildExpiration.std.ts). Derived from the commit, not
+    // As a packaged Desktop build: 60 days after the commit it was built
+    // from (UPDATABLE_BUILD_VALID_DURATION in ts/util/buildExpiration.std.ts,
+    // which takes a longer time for an expired build). Derived from the commit, not
     // the build time, so that the daily redeployment builds the same files
     // and the service worker does not offer an "update" every day.
-    buildExpiration: buildCreation + 90 * 24 * 3600 * 1000,
+    buildExpiration: buildCreation + 60 * 24 * 3600 * 1000,
     serverUrl: merged.serverUrl,
     storageUrl: merged.storageUrl,
     updatesUrl: merged.updatesUrl,

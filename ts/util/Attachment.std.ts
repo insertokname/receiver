@@ -3,6 +3,7 @@
 
 import moment from 'moment';
 import lodash from 'lodash';
+import { isBlurhashValid } from 'blurhash';
 
 import type {
   AttachmentType,
@@ -13,6 +14,7 @@ import type {
 } from '../types/Attachment.std.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { createLogger } from '../logging/log.std.ts';
+import { isValidContentType } from './getContentTypeOrOctetStream.std.ts';
 import * as MIME from '../types/MIME.std.ts';
 import { SignalService } from '../protobuf/index.std.ts';
 import {
@@ -126,9 +128,7 @@ export const replaceUnicodeOrderOverrides = async (
 // \u061C is ALM
 const V2_UNWANTED_UNICODE = /[\u202A-\u202E\u2066-\u2069\u200E\u200F\u061C]/g;
 
-export async function replaceUnicodeV2(
-  attachment: AttachmentType
-): Promise<AttachmentType> {
+export function replaceUnicodeV2(attachment: AttachmentType): AttachmentType {
   if (!isString(attachment.fileName)) {
     return attachment;
   }
@@ -179,16 +179,12 @@ export function getExtensionForDisplay({
     }
   }
 
-  if (!contentType) {
+  if (!isValidContentType(contentType)) {
     return undefined;
   }
 
   const slash = contentType.indexOf('/');
-  if (slash >= 0) {
-    return contentType.slice(slash + 1);
-  }
-
-  return undefined;
+  return contentType.slice(slash + 1);
 }
 
 export function isAudio(attachments?: ReadonlyArray<AttachmentType>): boolean {
@@ -593,7 +589,7 @@ export const getSuggestedFilename = ({
 export const getFileExtension = (
   attachment: Pick<AttachmentType, 'contentType'>
 ): string | undefined => {
-  if (!attachment.contentType) {
+  if (!isValidContentType(attachment.contentType)) {
     return undefined;
   }
 
@@ -615,6 +611,19 @@ export const defaultBlurHash = (theme: ThemeType = ThemeType.light): string => {
   }
   return 'L1Q]+w-;fQ-;~qfQfQfQfQfQfQfQ';
 };
+
+/** Returns the blurHash only if it can be decoded */
+export function getValidBlurHash(
+  blurHash: string | null | undefined
+): string | undefined {
+  if (blurHash == null || blurHash === '') {
+    return undefined;
+  }
+  if (!isBlurhashValid(blurHash).result) {
+    return undefined;
+  }
+  return blurHash;
+}
 
 export const canBeDownloaded = (
   attachment: Pick<AttachmentType, 'digest' | 'key' | 'wasTooBig'>
@@ -857,3 +866,5 @@ export function shouldGenerateThumbnailForAttachmentType(
 ): boolean {
   return MESSAGE_ATTACHMENT_TYPES_NEEDING_THUMBNAILS.has(type);
 }
+
+export const CURRENT_ATTACHMENT_VERSION = 2;

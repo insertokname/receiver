@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Om video-oproepe te maak, moet jy vir Signal Desktop toegang tot jou mikrofoon gee."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Laat Signal Desktop toegang tot jou kamera toe."
+  },
   "icu:allowAccess": {
     "messageformat": "Gee toegang"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} het gestem in die meningsopname \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Jy het 'n nuwe toestel gekoppel"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "'n Nuwe toestel is om {time} aan jou rekening gekoppel. Klik om daarna te kyk."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "'n Nuwe toestel is om {time} aan jou rekening gekoppel"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Bekyk toestel"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Toestel ontkoppel"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "Die toestel wat om {time} op {day} gekoppel is, is nie meer gekoppel nie."
+  },
   "icu:sendFailed": {
     "messageformat": "Kon nie stuur nie"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Hierdie groep is beëindig"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Jy is nie meer 'n lid van hierdie groep nie"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Bekyk veiligheidsnommer"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "As jy 'n plakker van iemand ontvang, sal die plakkerpakket hier verskyn."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Versteekte plakkerpakkette"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Wys versteekte plakkerpakkette"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Versteek versteekte plakkerpakkette"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installeer"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Dít sal die plakkerpakket verwyder. Jy kan dit nie weer byvoeg sonder 'n skakel of 'n plakkerboodskap nie."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Dít sal die plakkerpakket uit jou beskikbare pakkette verwyder."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Versteek"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Versteek"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Maak sigbaar"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Sleep om plakkerpakket te herrangskik"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Voeg ’n plakker toe"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Antwoord"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Stuur"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Kanselleer"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Plakker"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Kanselleer"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Vervaag"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Teksformatering"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Rol na die bokant van die lys"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Alle"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reaksies"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Veiligheidswenke"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Laat sak hand"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Instellings"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Oproepinstellings"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Volskermoproep"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Oproep met {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimaliseer voorskou"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Geen toestelle beskikbaar nie"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Verstek"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Verstek: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} het {memberName} verwyder."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} het {memberName} verwyder en die groepboodskappe op hul toestel geskrap."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} het die groep verlaat."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Jy het {memberName} verwyder."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Jy het {memberName} verwyder en die groepboodskappe op hul toestel geskrap."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "'n Lid het {memberName} verwyder."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} het jou verwyder."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} het jou verwyder en die groepboodskappe op jou toestel geskrap."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Jy het die groep verlaat"
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Jy het die groep beëindig"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Jy het die groep beëindig en die groepboodskappe geskrap."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} het die groep beëindig"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} het die groep beëindig en die groepboodskappe geskrap."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Hierdie groep is beëindig"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Vind meer uit"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Gradeer op"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Wat is Nuwe Groepe?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Gradeer op na Nuwe Groep"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Nuwe groepe het funksies soos @vermeldings en groepadmin, en sal in die toekoms nog funksies ondersteun."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Alle boodskapgeskiedenis en media van voor die opgradering is behou."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Alle boodskapgeskiedenis en media van voor die opgradering sal behou word."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Jy moet weer ’n uitnodiging om by die groep aan te sluit, aanvaar en sal tot dan geen groepboodskappe ontvang nie:"
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} lid sal ’n uitnodiging moet aanvaar om weer by hierdie groep aan te sluit en sal nie groepboodskappe ontvang totdat hulle aanvaar nie.} other {{count,number} lede sal ’n uitnodiging moet aanvaar om weer by hierdie groep aan te sluit en sal geen groepboodskappe ontvang totdat hulle aanvaar het nie.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Hierdie lede kan nie by Nuwe Groepe aansluit nie en sal van die volgende groep verwyder word:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Hierdie lid kan nie by Nuwe Groepe aansluit nie en sal van die volgende groep verwyder word:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} lid kan nie by Nuwe Groepe aansluit nie en sal van die groep verwyder word.} other {{count,number} lede kan nie by Nuwe Groepe aansluit nie en sal van die groep verwyder word.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Hierdie lede kon nie by Nuwe Groepe aansluit nie en is van die volgende groep verwyder:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sinchronisering onderbreek"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Sinchronisering gedurende oproep onderbreek"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} van {totalSize} is herstel"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Klik op “{resumeButtonText}” om voort te gaan met sinchronisering"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Sinchronisering sal ná jou oproep hervat word"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Hervat"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Jy kan nie boodskappe stuur nie, want die groep is beëindig."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Jy kan nie boodskappe stuur nie, want jy is nie meer 'n lid van hierdie groep nie."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Eenkeerkyk"
@@ -5259,10 +5295,28 @@
     "messageformat": "Beëindig \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Lede sal nie meer in staat wees om boodskappe in die groep te stuur of oproepe te begin nie. Hulle sal in kennis gestel word dat jy die groep beëindig het, en sal steeds toegang tot die boodskapgeskiedenis hê."
+    "messageformat": "Lede sal nie meer in staat wees om boodskappe in die groep te stuur of oproepe te begin nie. Hulle sal in kennis gestel word dat jy die groep beëindig het."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Beëindig groep"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Beëindig groep en skrap boodskappe"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Beëindig \"{groupName}\" en skrap die groepboodskappe vir almal?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Dit sal die groep se boodskappe, oproeplogs, stories en ledelyste vir alle lede skrap. Die groepnaam en wie die groep beëindig het, sal bly."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Sommige lede kan nie boodskappe skrap nie"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Skrap van boodskappe is nie beskikbaar vir sommige groeplede nie. Skrap boodskappe vir al die ander?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Skrap boodskappe in elk geval"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Hierdie aksie sal die groep permanent beëindig. Is jy seker jy wil voortgaan?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Het onlangs hul profielaam van {oldName} na {newName} verander."
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Verwyder uit groep"
+    "messageformat": "Verwyder"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Verwyder en skrap boodskappe"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Skrap van boodskappe is nie vir hierdie gebruiker beskikbaar nie."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Verwyder “{name}” uit die groep?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Verwyder \"{name}\" uit die groep? Hulle sal nie weer d.m.v. die groepskakel kan aansluit nie."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Verwyder \"{name}\" uit die groep?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Verwyder \"{name}\" en skrap groepboodskappe van hul toestel?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Hulle sal in kennis gestel word dat jy hulle uit die groep verwyder het."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Hulle sal in kennis gestel word dat jy hulle uit die groep verwyder het. Hulle sal nie weer via die groepskakel kan aansluit nie."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Dit sal alle boodskappe, oproeplogs, stories en die ledelys vanaf \"{groupName}\" op hul toestel skrap. Die groepnaam en wie die groep beëindig het, sal bly."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifieer om voort te klets"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Wysig naam van toestel"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Kon nie naam van toestel verander nie"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Kan nie naam van toestel verander nie. Gaan jou verbinding na en probeer weer."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Ontkoppel \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Ontkoppel"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Kon nie toestel ontkoppel nie"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Kan nie toestel ontkoppel nie. Gaan jou verbinding na en probeer weer."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skandeer QR-kode"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Herlaai"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Tydformaat"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Stelsel"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12 uur"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24 uur"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Toepassing"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Wees jouself in elke boodskap."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Koppel jou rekening"
+    "messageformat": "Koppel jou rekening",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Meer opsies"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Nie meer beskikbaar nie"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontekskieslys"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Gebruikersnaam"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adres"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Onbekende groep"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Oorspronklike boodskap en groep nie gevind nie"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Antwoord privaat"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Hierdie persoon is op 'n weergawe van Signal wat nie direkte antwoorde ondersteun nie"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Antwoord direk"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Wat is nuut"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Klein veranderings, foutregstellings en prestasieverbeterings. Dankie dat jy Signal gebruik!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop ondersteun nou ook die deel van kontakte, dus kan jy oogkontak met jou rekenaarskerm behou sonder dat jy fisiese kontak met jou slimfoon hoef te maak."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Verbeterde hantering en werkverrigting vir gekoppelde oudiotoestelle."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

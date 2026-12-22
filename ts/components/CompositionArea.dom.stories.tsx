@@ -17,7 +17,7 @@ import { ContactNameColors } from '../types/ContactNameColor.std.ts';
 import { getDefaultConversation } from '../test-helpers/getDefaultConversation.std.ts';
 import { PaymentEventKind } from '../types/Payment.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 const { i18n } = window.SignalContext;
 
@@ -29,7 +29,7 @@ const groupAdmins = [
   },
   {
     member: getDefaultConversation(),
-    labelEmoji: Emoji.CHECKMARK,
+    labelEmoji: Emoji.assertVariant('✅'),
     labelString: 'Planner',
   },
   {
@@ -283,6 +283,50 @@ export function Quote(args: Props): JSX.Element {
         referencedMessageNotFound: false,
         authorTitle: 'Someone',
         isFromMe: false,
+      }}
+    />
+  );
+}
+
+export function QuoteFromGroup(args: Props): JSX.Element {
+  const theme = useContext(StorybookThemeContext);
+  return (
+    <CompositionArea
+      {...args}
+      theme={theme}
+      quotedMessageProps={{
+        text: 'something',
+        bubbleColor: { bubbleColorPreset: 'vermilion' },
+        conversationTitle: getDefaultConversation().title,
+        isGiftBadge: false,
+        isViewOnce: false,
+        referencedMessageNotFound: false,
+        authorTitle: 'Someone',
+        isFromMe: false,
+        quotedGroupTitle: 'Soi Dog Rescue',
+        quotedConversationId: 'some-group-id',
+      }}
+    />
+  );
+}
+
+export function QuoteFromGroupWithMention(args: Props): JSX.Element {
+  const theme = useContext(StorybookThemeContext);
+  return (
+    <CompositionArea
+      {...args}
+      theme={theme}
+      quotedMessageProps={{
+        text: '@Jamie can you bring the leashes?',
+        bubbleColor: { bubbleColorPreset: 'vermilion' },
+        conversationTitle: getDefaultConversation().title,
+        isGiftBadge: false,
+        isViewOnce: false,
+        referencedMessageNotFound: false,
+        authorTitle: 'Someone',
+        isFromMe: false,
+        quotedGroupTitle: 'Soi Dog Rescue',
+        quotedConversationId: 'some-group-id',
       }}
     />
   );

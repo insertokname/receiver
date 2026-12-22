@@ -42,7 +42,7 @@ import {
 } from './PreferencesNotificationProfiles.dom.tsx';
 import { DayOfWeek } from '../types/NotificationProfile.std.ts';
 import { BackupLevel } from '../services/backups/types.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { BadgeCategory } from '../badges/BadgeCategory.std.ts';
 import {
   SVC_DEFAULT_MODE,
@@ -61,7 +61,7 @@ import type {
   DonationWorkflow,
   OneTimeDonationHumanAmounts,
 } from '../types/Donations.std.ts';
-import type { AnyToast } from '../types/Toast.dom.tsx';
+import type { AnyToast } from '../types/Toast.std.ts';
 import type { SmartPreferencesBlockedProps } from '../state/smart/PreferencesBlocked.preload.tsx';
 import type { SmartPreferencesChatFoldersPageProps } from '../state/smart/PreferencesChatFoldersPage.preload.tsx';
 import type { SmartPreferencesEditChatFolderPageProps } from '../state/smart/PreferencesEditChatFolderPage.preload.tsx';
@@ -401,15 +401,22 @@ function renderPreferencesLinkedDevicesPage() {
   return (
     <PreferencesLinkedDevicesPage
       cancelLinking={action('cancelLinking')}
+      contactSupport={async (...props) => action('contactSupport')(...props)}
       devices={[]}
+      goToQRCodeScanning={action('goToQRCodeScanning')}
       i18n={i18n}
       moveToChoosingTransferMessages={action('moveToChoosingTransferMessages')}
+      preferredCameraId={undefined}
       refreshDevices={action('refreshDevices')}
       removeDevice={action('removeDevice')}
       renameDevice={action('renameDevice')}
+      resolveTransferMessagesError={async (...args) => {
+        action('resolveTransferMessagesError')(...args);
+      }}
       sendInfoForLink={action('sendInfoForLink')}
       startLinking={action('startLinking')}
       theme={ThemeType.light}
+      viewDebugLog={action('viewDebugLog')}
       workflow={undefined}
     />
   );
@@ -874,7 +881,7 @@ const threeProfiles = [
   {
     id: 'Weekday' as NotificationProfileIdString,
     name: 'Weekday',
-    emoji: Emoji.GRIMACING,
+    emoji: Emoji.assertVariant('😬'),
     color: 0xffe3e3fe,
 
     createdAtMs: Date.now(),
@@ -903,7 +910,7 @@ const threeProfiles = [
   {
     id: 'Weekend' as NotificationProfileIdString,
     name: 'Weekend',
-    emoji: Emoji.HEART_ON_FIRE,
+    emoji: Emoji.assertVariant('❤️‍🔥'),
     color: 0xffd7d7d9,
 
     createdAtMs: Date.now(),
@@ -1341,6 +1348,7 @@ BackupDetailsMediaDownloadActive.args = {
     completedBytes: 123_456_789,
     totalBytes: 987_654_321,
     isPaused: false,
+    isPausedForCall: false,
     isIdle: false,
   },
 };
@@ -1364,6 +1372,19 @@ BackupDetailsMediaDownloadPaused.args = {
     completedBytes: 123_456_789,
     totalBytes: 987_654_321,
     isPaused: true,
+    isPausedForCall: false,
+    isIdle: false,
+  },
+};
+
+export const BackupDetailsMediaDownloadPausedForCall = Template.bind({});
+BackupDetailsMediaDownloadPausedForCall.args = {
+  ...BackupDetailsMediaDownloadPaused.args,
+  backupMediaDownloadStatus: {
+    completedBytes: 123_456_789,
+    totalBytes: 987_654_321,
+    isPaused: false,
+    isPausedForCall: true,
     isIdle: false,
   },
 };

@@ -11,8 +11,8 @@ import {
 } from '../../util/whatTypeOfConversation.dom.ts';
 import type { ConversationQueueJobBundle } from '../conversationJobQueue.preload.ts';
 import { getSendRecipientLists } from './getSendRecipientLists.dom.ts';
-import type { SendTypesType } from '../../util/handleMessageSend.preload.ts';
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import type { SendTypesType } from '../../util/handleMessageSend.dom.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import type { SharedMessageOptionsType } from '../../textsecure/SendMessage.preload.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { wrapWithSyncMessageSend } from '../../util/wrapWithSyncMessageSend.preload.ts';
@@ -20,6 +20,10 @@ import {
   handleMultipleSendErrors,
   maybeExpandErrors,
 } from './handleMultipleSendErrors.std.ts';
+import {
+  shouldSendToConversation,
+  shouldSendToDirectConversation,
+} from './shouldSendToConversation.dom.ts';
 
 export type SendMessageJobOptions<Data> = Readonly<{
   sendName: string; // ex: 'sendExampleMessage'
@@ -139,6 +143,12 @@ export function createSendMessageJob<Data>(
           }
         );
       } else if (isDirectConversation(conversation.attributes)) {
+        const [ok, refusal] = shouldSendToDirectConversation(conversation);
+        if (!ok) {
+          log.info(refusal.logLine);
+          return;
+        }
+
         const recipientServiceId = recipientServiceIdsWithoutMe.at(0);
 
         if (recipientServiceId == null) {
@@ -173,6 +183,10 @@ export function createSendMessageJob<Data>(
           }
         );
       } else if (isGroupV2(conversation.attributes)) {
+        if (!shouldSendToConversation(conversation, { log })) {
+          return;
+        }
+
         await conversation.queueJob(
           `conversationQueue/${sendName}/group`,
           async abortSignal => {

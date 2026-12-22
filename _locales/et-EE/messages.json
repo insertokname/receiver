@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Videokõnede tegemiseks pead andma Signal Desktop-ile kaamerale ligipääsu."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Luba Signal Desktopil oma kaamerat kasutada."
+  },
   "icu:allowAccess": {
     "messageformat": "Luba ligipääs"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} vastas küsitlusele „{pollQuestion}“"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Linkisid uue seadme"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Vaata seadet"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Seadme linkimine tühistatud"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Saatmine ei õnnestunud"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "See grupp on lõpetatud"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Sa pole enam selle grupi liige"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Näita turvanumbrit"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Kui kelleltki kleebise saad, kuvatakse kleebiste komplekt siin."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Peidetud kleebiste komplektid"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Näita peidetud kleebiste komplekte"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Peida peidetud kleebiste komplektid"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Paigalda"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "See eemaldab kleebiste komplekti. Sa ei saa seda uuesti lisada ilma lingi või kleebise sõnumita."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Sellega peidad kleebiste komplekti oma kasutatavate komplektide hulgast."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Peida"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Peida"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Näita"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Lohista kleebiste komplekti järjekorra muutmiseks"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Lisa kleebis"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Vasta"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Saada"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Loobu"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Kleebis"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Loobu"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Teksti vormindamine"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Keri nimekirja algusse"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Kõik"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reaktsioonid"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Ohutusnõuanded"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Langeta käsi"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Sätted"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Kõne sätted"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Täisekraanil kõne"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Kõne kasutajaga {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Suurenda eelvaadet"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Seadmeid pole saadaval"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Vaikimisi"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Vaikimisi: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} eemaldas kasutaja {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "Kasutaja {adminName} eemaldas liikme {memberName} ja kustutas tema seadmest grupis saadetud sõnumid."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} lahkus grupist."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Sa eemaldasid kasutaja {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Sa eemaldasid liikme {memberName} ja kustutasid tema seadmest grupis saadetud sõnumid."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Liige eemaldas kasutaja {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} eemaldas sinu."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} eemaldas su ja kustutas sinu seadmest grupis saadetud sõnumid."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Sa lahkusid grupist."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Sa lõpetasid grupi"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Sa lõpetasid grupi ja kustutasid grupis saadetud sõnumid."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} lõpetas grupi"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} lõpetas grupi ja kustutas grupis saadetud sõnumid."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "See grupp on lõpetatud"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Uuri lähemalt"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Uuenda"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Mis on uued grupid?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Täienda uuele grupile"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Uutel gruppidel on funktsioonid nagu @mainimised ja grupiadminid, ning need toetavad tulevikus veel rohkem funktsioone."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Kogu täienduse-eelne sõnumiajalugu ja -meedia on alles."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Kogu sõnumite ajalugu ja meediafailid jäävad alles."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Selle grupiga uuesti liitumiseks pead nõustuma kutsega ja sa ei saa grupi sõnumeid senikaua kuni oled nõustunud."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} liige peab grupiga liitumise kutse uuesti vastu võtma ning ei saa enne seda sõnumeid näha.} other {{count,number} liiget peavad grupiga liitumise kutse uuesti vastu võtma ning ei saa enne seda sõnumeid näha.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Need liikmed pole võimelised uute gruppidega liituma ja eemaldatakse grupist:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Need liikmed pole võimelised uute gruppidega liituma ja eemaldatakse grupist:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} liige pole võimeline uute gruppidega liituma ja eemaldatakse grupist.} other {{count,number} liiget pole võimelised uute gruppidega liituma ja eemaldatakse grupist.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Need liikmed polnud võimelised uue grupiga liituma ja eemaldati grupist:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Sünkroonimine on pausil"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Sünkroonimine on kõne ajaks peatatud"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Taastatud {currentSize} kogumahust {totalSize}"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Sünkroonimise jätkamiseks klõpsa nuppu „ {resumeButtonText}”"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Sünkroonimine jätkub pärast sinu kõnet"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Taasta"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Sa ei saa sõnumeid saata, sest grupp on lõpetatud."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Sa ei saa sõnumeid saata, sest sa ei ole enam selle grupi liige."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Ühekordne vaatamine"
@@ -5256,13 +5292,31 @@
     "messageformat": "Lahku"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Kas lõpetada „{groupName}“?"
+    "messageformat": "Kas lõpetada grupp „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Liikmetel pole enam võimalik sõnumeid saata ega grupis kõnesid alustada. Neid teavitatakse sellest, et sa lõpetasid grupi ning et sul on endiselt ligipääs sõnumiajaloole."
+    "messageformat": "Liikmetel pole enam võimalik sõnumeid saata ega grupis kõnesid alustada. Neid teavitatakse sellest, et sa grupi lõpetasid."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Lõpeta grupp"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Lõpeta grupp ja kustuta sõnumid"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Kas lõpetada grupp „{groupName}“ ja kustutada kõigi jaoks grupis saadetud sõnumid?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Sellega kustutatakse kõigi liikmete jaoks grupis saadetud sõnumid, kõnelogid, lood ja liikmete nimekiri. Alles jääb grupi nimi ja info, kes grupi lõpetas."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Mõned liikmed ei saa sõnumeid kustutada"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Mõnede grupi liikmete seadmetest ei saa sõnumeid kustutada. Kas kustutada sõnumid kõigi teiste seadmetest?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Kustuta siiski sõnumid"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "See lõpetab grupi lõplikult. Kas oled kindel, et soovid jätkata?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Muutsid hiljuti oma profiilinime {oldName} -> {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Eemalda grupist"
+    "messageformat": "Eemalda"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Eemalda ja kustuta sõnumid"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Selle kasutaja seadmetest ei saa sõnumeid kustutada."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Kas eemaldada \"{name}\" grupist?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Kas eemaldada kasutaja {name} grupist? Pärast seda ei saa ta uuesti grupilingi kaudu liituda."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Kas eemaldada {name} grupist?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Kas eemaldada liige {name} ja kustutada tema seadmest grupis saadetud sõnumid?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Teda teavitatakse, et sa ta grupist eemaldasid."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Teda teavitatakse, et sa ta grupist eemaldasid. Ta ei saa grupilingi kaudu uuesti liituda."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Sellega kustutatakse tema seadmest kõik grupis „{groupName}“ saadetud sõnumid, kõnelogid, lood ja liikmete nimekiri. Alles jääb grupi nimi ja info, kes grupi lõpetas."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Sõnumite saatmise jätkamiseks kinnita"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Muuda seadme nime"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Seadme nime ei saanud muuta"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Seadme nime ei saa muuta. Kontrolli oma ühendust ja proovi uuesti."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Eemalda seade „{name}“"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Eemalda ühendus"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Seadet ei saanud lahti linkida"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Seadet ei saa lahti linkida. Kontrolli oma ühendust ja proovi uuesti."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Skanni QR-kood"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Taaskäivita"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Süsteem"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Rakendus"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Ole igas sõnumis sina ise."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Seo oma konto"
+    "messageformat": "Seo oma konto",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Rohkem valikuid"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Ei ole enam saadaval"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontekstimenüü"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Kasutajanimi"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Aadress"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Tundmatu grupp"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Algset sõnumit ja gruppi ei leitud"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Vasta privaatselt"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Sellel isikul on Signali versioon, mis ei toeta otsevastuseid"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Vasta otse"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Mis on uut"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Väikesed muudatused, vigade parandused ja jõudluse täiustused. Aitäh, et kasutad Signalit!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Kontaktide jagamise tugi."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Ühendatud audioseadmete parem haldamine ja jõudlus."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -5,7 +5,7 @@
 
 import type { ReactNode } from 'react';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 import { PreferencesList } from './PreferencesList.dom.tsx';
 
 export function DebugLogItem({ i18n }: { i18n: LocalizerType }): ReactNode {

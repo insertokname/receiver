@@ -18,6 +18,6 @@ declare global {
 }
 
 window.storageTest = {
-  ready: installSql({ configDir: '/userData', appVersion: '0.0.0-storage-test' }),
+  ready: installSql({ configDir: '/userData', appVersion: '0.0.0-storage-test', cdn0Url: 'https://cdn.signal.org' }),
   invoke: (channel, ...args) => ipcRenderer.invoke(channel, ...args),
 };

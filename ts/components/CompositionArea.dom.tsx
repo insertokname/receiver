@@ -44,6 +44,7 @@ import type {
 import { isVoiceMessage } from '../util/Attachment.std.ts';
 import { isViewOnceEligible } from '../util/viewOnceEligibility.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
+import type { GroupId } from '@signalapp/types';
 import { AudioCapture } from './conversation/AudioCapture.dom.tsx';
 import { CompositionUpload } from './CompositionUpload.dom.tsx';
 import type {
@@ -68,7 +69,7 @@ import { PanelType } from '../types/Panels.std.ts';
 import type { SmartCompositionRecordingDraftProps } from '../state/smart/CompositionRecordingDraft.preload.tsx';
 import { useEscapeHandling } from '../hooks/useEscapeHandling.dom.ts';
 import SelectModeActions from './conversation/SelectModeActions.dom.tsx';
-import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import type { DraftEditMessageType } from '../model-types.std.ts';
 import type { ForwardMessagesPayload } from '../state/ducks/globalModals.preload.ts';
 import { ForwardMessagesModalType } from './ForwardMessagesModal.dom.tsx';
@@ -79,15 +80,15 @@ import type { FunGifSelection } from './fun/panels/FunPanelGifs.dom.tsx';
 import type { SmartDraftGifMessageSendModalProps } from '../state/smart/DraftGifMessageSendModal.preload.tsx';
 import { strictAssert } from '../util/assert.std.ts';
 import { FunPickerButton } from './fun/FunButton.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { tw } from '@signalapp/axo/tw';
 import type { PollCreateType } from '../types/Polls.dom.ts';
 import { PollCreateModal } from './PollCreateModal.dom.tsx';
 import { hasDraft } from '../util/hasDraft.std.ts';
 import type { ContactNameColorType } from '../types/ContactNameColor.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
+import type { Emoji } from '@signalapp/emoji';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import type { StickerReferenceType } from '../types/Stickers.preload.ts';
 
 export type OwnProps = Readonly<{
@@ -133,6 +134,7 @@ export type OwnProps = Readonly<{
   isMissingMandatoryProfileSharing: boolean | null;
   isPollSend1to1Enabled: boolean;
   isShareContactEnabled: boolean;
+  isReservedConversation: boolean;
   isSignalConversation: boolean;
   isActive: boolean;
   lastEditableMessageId: string | null;
@@ -164,6 +166,7 @@ export type OwnProps = Readonly<{
       bodyRanges?: DraftBodyRanges;
       message?: string;
       quoteAuthorAci?: AciString;
+      quoteGroupId?: GroupId;
       quoteSentAt?: number;
       targetMessageId: string;
     }
@@ -185,9 +188,10 @@ export type OwnProps = Readonly<{
     Omit<
       QuoteProps,
       'i18n' | 'onClick' | 'onClose' | 'withContentAbove' | 'isCompose'
-    >
+    > & { quotedConversationId?: string }
   >;
   quotedMessageAuthorAci: AciString | null;
+  quotedMessageGroupId: GroupId | null;
   quotedMessageSentAt: number | null;
   showMediaQualitySelector: boolean;
 
@@ -271,6 +275,7 @@ export const CompositionArea = memo(function CompositionArea({
   imageToBlurHash,
   isDisabled,
   isPollSend1to1Enabled,
+  isReservedConversation,
   isShareContactEnabled,
   isSignalConversation,
   isActive,
@@ -305,6 +310,7 @@ export const CompositionArea = memo(function CompositionArea({
   quotedMessageId,
   quotedMessageProps,
   quotedMessageAuthorAci,
+  quotedMessageGroupId,
   quotedMessageSentAt,
   scrollToMessage,
   // View Once
@@ -431,6 +437,7 @@ export const CompositionArea = memo(function CompositionArea({
           // sent timestamp for the quote
           quoteSentAt: quotedMessageSentAt ?? undefined,
           quoteAuthorAci: quotedMessageAuthorAci ?? undefined,
+          quoteGroupId: quotedMessageGroupId ?? undefined,
           targetMessageId: editedMessageId,
         });
       } else {
@@ -454,6 +461,7 @@ export const CompositionArea = memo(function CompositionArea({
       isViewOnce,
       quotedMessageSentAt,
       quotedMessageAuthorAci,
+      quotedMessageGroupId,
       sendEditedMessage,
       sendMultiMediaMessage,
       setLarge,
@@ -1069,7 +1077,7 @@ export const CompositionArea = memo(function CompositionArea({
     );
   }
 
-  if (isSignalConversation) {
+  if (isReservedConversation) {
     return null;
   }
 
@@ -1077,7 +1085,7 @@ export const CompositionArea = memo(function CompositionArea({
     return (
       <div
         className={tw(
-          'border-t border-primary py-[16px]',
+          'border-t border-primary py-4',
           'text-center type-body-small text-secondary'
         )}
         data-testid="CompositionArea--group-terminated"
@@ -1134,6 +1142,20 @@ export const CompositionArea = memo(function CompositionArea({
             </p>
           </>
         )}
+      </div>
+    );
+  }
+
+  if (left) {
+    return (
+      <div
+        className={tw(
+          'border-t border-primary py-4',
+          'text-center type-body-small text-secondary'
+        )}
+        data-testid="CompositionArea--group-no-longer-member"
+      >
+        {i18n('icu:CompositionArea--group-no-longer-member')}
       </div>
     );
   }
@@ -1235,7 +1257,10 @@ export const CompositionArea = memo(function CompositionArea({
             convertDraftBodyRangesIntoHydrated={
               convertDraftBodyRangesIntoHydrated
             }
-            onClose={() => setAttachmentToEdit(undefined)}
+            onClose={() => {
+              setAttachmentToEdit(undefined);
+              inputApiRef.current?.focus();
+            }}
             onDone={({
               caption,
               captionBodyRanges,
@@ -1327,7 +1352,17 @@ export const CompositionArea = memo(function CompositionArea({
                   i18n={i18n}
                   onClick={
                     quotedMessageId
-                      ? () => scrollToMessage(conversationId, quotedMessageId)
+                      ? () => {
+                          const { quotedConversationId } = quotedMessageProps;
+                          if (quotedConversationId) {
+                            showConversation({
+                              conversationId: quotedConversationId,
+                              messageId: quotedMessageId,
+                            });
+                          } else {
+                            scrollToMessage(conversationId, quotedMessageId);
+                          }
+                        }
                       : undefined
                   }
                   onClose={() => {

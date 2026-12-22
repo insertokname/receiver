@@ -13,14 +13,14 @@ import { WidthBreakpoint } from './_util.std.ts';
 import { UsernameMegaphone } from './UsernameMegaphone.dom.tsx';
 import { assertDev } from '../util/assert.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import { MegaphoneType } from '../types/Megaphone.std.ts';
 import { NavTab, SettingsPage } from '../types/Nav.std.ts';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { tw } from '../axo/tw.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { tw } from '@signalapp/axo/tw';
 
 import type { LocalizerType } from '../types/Util.std.ts';
-import type { AnyToast } from '../types/Toast.dom.tsx';
+import type { AnyToast } from '../types/Toast.std.ts';
 import type { AnyActionableMegaphone } from '../types/Megaphone.std.ts';
 import type { Location } from '../types/Nav.std.ts';
 import { I18n } from './I18n.dom.tsx';
@@ -758,6 +758,14 @@ function renderToast({
     );
   }
 
+  if (toastType === ToastType.OriginalMessageAndGroupNotFound) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:Quote__original-message-and-group-not-found')}
+      </Toast>
+    );
+  }
+
   if (toastType === ToastType.OriginalMessageNotFound) {
     return (
       <Toast onClose={hideToast}>{i18n('icu:originalMessageNotFound')}</Toast>
@@ -774,6 +782,14 @@ function renderToast({
 
   if (toastType === ToastType.PollNotFound) {
     return <Toast onClose={hideToast}>{i18n('icu:Toast--PollNotFound')}</Toast>;
+  }
+
+  if (toastType === ToastType.PrivateReplyNotSupported) {
+    return (
+      <Toast onClose={hideToast}>
+        {i18n('icu:Toast--PrivateReplyNotSupported')}
+      </Toast>
+    );
   }
 
   if (toastType === ToastType._InternalMainProcessLoggingError) {
@@ -963,14 +979,6 @@ function renderToast({
         }}
       >
         {i18n('icu:stickers--Toast--StickerPackHidden')}
-      </Toast>
-    );
-  }
-
-  if (toastType === ToastType.StickerPackUnhidden) {
-    return (
-      <Toast onClose={hideToast}>
-        {i18n('icu:stickers--Toast--StickerPackUnhidden')}
       </Toast>
     );
   }

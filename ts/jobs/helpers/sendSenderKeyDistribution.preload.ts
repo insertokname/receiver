@@ -1,7 +1,7 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { handleMessageSend } from '../../util/handleMessageSend.preload.ts';
+import { handleMessageSend } from '../../util/handleMessageSend.dom.ts';
 import { getSendOptions } from '../../util/getSendOptions.preload.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
 import {
@@ -14,13 +14,13 @@ import type {
   ConversationQueueJobBundle,
   SenderKeyDistributionJobData,
 } from '../conversationJobQueue.preload.ts';
-import { isConversationUnregistered } from '../../util/isConversationUnregistered.dom.ts';
+import { isConversationUnregistered } from '../../util/isConversationUnregistered.std.ts';
 import {
   NoSenderKeyError,
   OutgoingIdentityKeyError,
   UnregisteredUserError,
 } from '../../textsecure/Errors.std.ts';
-import { shouldSendToConversation } from './shouldSendToConversation.preload.ts';
+import { shouldSendToConversation } from './shouldSendToConversation.dom.ts';
 
 // Note: in regular scenarios, sender keys are sent as part of a group send. This job type
 //   is only used in decryption error recovery scenarios.

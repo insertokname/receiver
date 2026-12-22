@@ -6,13 +6,11 @@
 // encryptAndStoreAttachmentOnCDN does): encrypt a file for CDN 3 and make
 // its AttachmentPointer; decrypt what the web app uploaded.
 
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { PassThrough } from 'node:stream';
+import { PassThrough, Readable } from 'node:stream';
+import { buffer } from 'node:stream/consumers';
 
 import {
-  decryptAttachmentV2,
+  decryptAttachmentV2ToSink,
   encryptAttachmentV2,
   generateAttachmentKeys,
 } from '../../ts/AttachmentCrypto.node.ts';
@@ -57,7 +55,7 @@ export async function encryptAttachment(
   const [{ digest, chunkSize, incrementalMac }] = await Promise.all([
     encryptAttachmentV2({
       keys,
-      plaintext: { data },
+      plaintext: { stream: Readable.from([data]), size: data.byteLength },
       needIncrementalMac: supportsIncrementalMac(contentType as MIMEType),
       sink,
     }),
@@ -90,23 +88,24 @@ export async function decryptAttachment(
   ciphertextPath: string,
   pointer: { key: Uint8Array; digest: Uint8Array; size: number }
 ): Promise<Buffer> {
-  const dir = await mkdtemp(join(tmpdir(), 'receiver-e2e-attachment-'));
-  try {
-    const { path } = await decryptAttachmentV2({
-      type: 'standard',
-      ciphertextPath,
-      idForLogging: 'e2e',
-      keysBase64: Buffer.from(pointer.key).toString('base64'),
-      size: pointer.size,
-      theirChunkSize: undefined,
-      theirIncrementalMac: undefined,
-      integrityCheck: { type: 'encrypted', digest: new Uint8Array(pointer.digest) as Uint8Array<ArrayBuffer> },
-      getAbsoluteAttachmentPath: relative => join(dir, relative),
-    });
-    return await readFile(join(dir, path));
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
+  const sink = new PassThrough();
+  const [plaintext] = await Promise.all([
+    buffer(sink),
+    decryptAttachmentV2ToSink(
+      {
+        type: 'standard',
+        ciphertextPath,
+        idForLogging: 'e2e',
+        keysBase64: Buffer.from(pointer.key).toString('base64'),
+        size: pointer.size,
+        theirChunkSize: undefined,
+        theirIncrementalMac: undefined,
+        integrityCheck: { type: 'encrypted', digest: new Uint8Array(pointer.digest) as Uint8Array<ArrayBuffer> },
+      },
+      sink
+    ),
+  ]);
+  return plaintext;
 }
 
 /** A profile avatar as the contact's phone uploads it (encrypted with the profile key). */

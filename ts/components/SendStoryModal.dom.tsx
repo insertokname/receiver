@@ -10,7 +10,7 @@ import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ConversationWithStoriesType } from '../state/selectors/conversations.dom.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { PropsType as StoriesSettingsModalPropsType } from './StoriesSettingsModal.dom.tsx';
 import {
   getI18nForMyStory,
@@ -49,10 +49,10 @@ import {
 import { UserText } from './UserText.dom.tsx';
 import { Theme } from '../util/theme.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoButton } from '../axo/AxoButton.dom.tsx';
-import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
-import { AxoDropdownMenu } from '../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 
 const { noop, sortBy } = lodash;
 
@@ -178,18 +178,22 @@ export function SendStoryModal({
   const [selectedGroupIds, setSelectedGroupIds] = useState<Set<string>>(
     new Set()
   );
-  const selectedStoryNames = useMemo(
-    () =>
-      distributionLists
-        .filter(list => selectedListIds.has(list.id))
-        .map(list => getStoryDistributionListName(i18n, list.id, list.name))
-        .concat(
-          groupStories
-            .filter(group => selectedGroupIds.has(group.id))
-            .map(group => group.title)
-        ),
-    [distributionLists, groupStories, selectedGroupIds, selectedListIds, i18n]
-  );
+  const selectedLists = useMemo(() => {
+    return distributionLists.filter(list => selectedListIds.has(list.id));
+  }, [distributionLists, selectedListIds]);
+  const selectedGroups = useMemo(() => {
+    return groupStories.filter(group => selectedGroupIds.has(group.id));
+  }, [groupStories, selectedGroupIds]);
+  const selectedStoryNames = useMemo(() => {
+    const names: Array<string> = [];
+    for (const list of selectedLists) {
+      names.push(getStoryDistributionListName(i18n, list.id, list.name));
+    }
+    for (const group of selectedGroups) {
+      names.push(group.title);
+    }
+    return names;
+  }, [selectedLists, selectedGroups, i18n]);
 
   const nonTerminatedGroupStories = useMemo(
     () => groupStories.filter(group => !group.terminated),
@@ -614,9 +618,12 @@ export function SendStoryModal({
           <button
             aria-label={i18n('icu:SendStoryModal__send')}
             className="SendStoryModal__send"
-            disabled={!selectedListIds.size && !selectedGroupIds.size}
+            disabled={selectedLists.length === 0 && selectedGroups.length === 0}
             onClick={() => {
-              onSend(Array.from(selectedListIds), Array.from(selectedGroupIds));
+              onSend(
+                selectedLists.map(list => list.id),
+                selectedGroups.map(group => group.id)
+              );
             }}
             type="button"
           />

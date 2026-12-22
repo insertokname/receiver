@@ -9,18 +9,17 @@ import { SharedGroupNames } from '../SharedGroupNames.dom.tsx';
 import { About } from './About.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
 import { canHaveNicknameAndNote } from '../../util/nicknames.dom.ts';
-import { Tooltip, TooltipPlacement } from '../Tooltip.dom.tsx';
 import { FunStaticEmoji } from '../fun/FunEmoji.dom.tsx';
 import { missingEmojiPlaceholder } from '../../types/GroupMemberLabels.std.ts';
 import type { ConversationType } from '../../state/ducks/conversations.preload.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoList } from '../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../axo/items/AxoItem.dom.tsx';
-import { AxoTextItem } from '../../axo/items/AxoTextItem.dom.tsx';
-import { AxoClickableItem } from '../../axo/items/AxoClickableItem.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
 
 function muted(parts: Array<string | JSX.Element>) {
   return <span>{parts}</span>;
@@ -149,23 +148,7 @@ export function AboutContactModal({
           id="icu:AboutContactModal__TitleAndTitleWithoutNickname"
           components={{
             nickname: <UserText text={contact.title} />,
-            titleNoNickname: (
-              <Tooltip
-                direction={TooltipPlacement.Top}
-                content={
-                  <I18n
-                    i18n={i18n}
-                    id="icu:AboutContactModal__TitleWithoutNickname__Tooltip"
-                    components={{
-                      title: <UserText text={contact.titleNoNickname} />,
-                    }}
-                  />
-                }
-                delay={0}
-              >
-                <UserText text={contact.titleNoNickname} />
-              </Tooltip>
-            ),
+            titleNoNickname: <UserText text={contact.titleNoNickname} />,
             muted,
           }}
         />

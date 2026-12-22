@@ -1,8 +1,6 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import os from 'node:os';
-
 import * as moment from 'moment';
 import 'moment/min/locales.min.js';
 
@@ -16,7 +14,6 @@ import {
   DRAFT_PATH,
   TEMP_PATH,
 } from '../../util/basePaths.preload.ts';
-import { SignalContext } from '../context.preload.ts';
 
 initializeLogging();
 
@@ -38,9 +35,9 @@ moment.locale(
   localeOverride != null ? [localeOverride] : preferredSystemLocales
 );
 
-const homedir = os.homedir();
-if (homedir && homedir !== '/' && homedir !== '\\') {
-  addSensitivePath(homedir);
+const { homePath } = config;
+if (homePath !== '/' && homePath !== '\\') {
+  addSensitivePath(homePath);
 }
 addSensitivePath(ATTACHMENTS_PATH);
 addSensitivePath(STICKERS_PATH);
@@ -50,9 +47,9 @@ if (config.crashDumpsPath) {
   addSensitivePath(config.crashDumpsPath);
 }
 
-if (SignalContext.config.disableIPv6) {
+if (window.SignalContext.config.disableIPv6) {
   dns.setIPv6Enabled(false);
 }
-dns.setFallback(SignalContext.config.dnsFallback);
+dns.setFallback(window.SignalContext.config.dnsFallback);
 
 window.Signal = setup();

@@ -6,10 +6,9 @@
 // otherwise only used in messages about unsupported OS versions, which the
 // web build never shows.
 
-import { config } from '../../context/config.preload.ts';
 import { getOSFunctions } from './shared.std.ts';
 import { deviceName } from '../../../web/shell/device-name.ts';
 
-const OS = { ...getOSFunctions(config.osRelease), getName: () => deviceName() };
+const OS = { ...getOSFunctions(window.SignalContext.config.osRelease), getName: () => deviceName() };
 
 export default OS;

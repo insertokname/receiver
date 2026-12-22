@@ -15,8 +15,6 @@ export type DeviceCapability =
   | 'storage'
   | 'transfer'
   | 'attachmentBackfill'
-  | 'spqr'
-  | 'profiles_v2'
   | 'usernameChangeSyncMessage'
   | 'optionalPhoneNumber';
 
@@ -53,16 +51,6 @@ const DEVICE_CAPABILITIES: Readonly<
     accountCapabilityMode: 'primaryDevice',
     accountCapabilityVisibility: 'self',
   },
-  spqr: {
-    grpc: GrpcDeviceCapability.DEVICE_CAPABILITY_SPARSE_POST_QUANTUM_RATCHET,
-    accountCapabilityMode: 'allDevices',
-    accountCapabilityVisibility: 'public',
-  },
-  profiles_v2: {
-    grpc: GrpcDeviceCapability.DEVICE_CAPABILITY_PROFILES_V2,
-    accountCapabilityMode: 'allDevices',
-    accountCapabilityVisibility: 'self',
-  },
   usernameChangeSyncMessage: {
     grpc: GrpcDeviceCapability.DEVICE_CAPABILITY_USERNAME_CHANGE_SYNC_MESSAGE,
     accountCapabilityMode: 'allDevices',
@@ -87,14 +75,17 @@ export const SELF_VISIBLE_CAPABILITIES = ALL_DEVICE_CAPABILITIES.filter(
   },
 );
 
+export const PUBLIC_CAPABILITIES = ALL_DEVICE_CAPABILITIES.filter(
+  (capability) => {
+    return (
+      DEVICE_CAPABILITIES[capability].accountCapabilityVisibility === 'public'
+    );
+  },
+);
+
 /** The capabilities Desktop sends */
 export const DEFAULT_DEVICE_CAPABILITIES: ReadonlySet<DeviceCapability> =
-  new Set([
-    'attachmentBackfill',
-    'spqr',
-    'usernameChangeSyncMessage',
-    'storage',
-  ]);
+  new Set(['attachmentBackfill', 'usernameChangeSyncMessage', 'storage']);
 
 function isDeviceCapability(name: string): name is DeviceCapability {
   return Object.hasOwn(DEVICE_CAPABILITIES, name);

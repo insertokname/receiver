@@ -4,16 +4,16 @@
 import { useCallback, type JSX } from 'react';
 import classNames from 'classnames';
 
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { ContactName } from './conversation/ContactName.dom.tsx';
-import { InContactsIcon } from './InContactsIcon.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import type { LocalizerType } from '../types/Util.std.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import { isInSystemContacts } from '../util/isInSystemContacts.std.ts';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
-import { AxoIconButton } from '../axo/AxoIconButton.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 import type { PropsType as SmartCallingParticipantMenuProps } from '../state/smart/CallingParticipantMenu.preload.tsx';
 
 export type ParticipantType = ConversationType & {
@@ -137,13 +137,10 @@ export function CallingParticipantListItem({
                 title={participant.title}
               />
               {isInSystemContacts(participant) ? (
-                <span>
-                  {' '}
-                  <InContactsIcon
-                    className="module-calling-participants-list__contact-icon"
-                    i18n={i18n}
-                  />
-                </span>
+                <>
+                  &nbsp;
+                  <AxoContactName.SystemContactEmblemStatic />
+                </>
               ) : null}
             </div>
             {participant.presenting && (

@@ -12,7 +12,4 @@ export const ATTACHMENTS_PATH = join(userDataPath, 'attachments.noindex');
 export const DRAFT_PATH = join(userDataPath, 'drafts.noindex');
 export const STICKERS_PATH = join(userDataPath, 'stickers.noindex');
 export const TEMP_PATH = join(userDataPath, 'temp');
-export const BADGES_PATH = join(userDataPath, 'badges.noindex');
-export const AVATARS_PATH = join(userDataPath, 'avatars.noindex');
 export const DOWNLOADS_PATH = join(userDataPath, 'downloads.noindex');
-export const MEGAPHONES_PATH = join(userDataPath, 'megaphones.noindex');

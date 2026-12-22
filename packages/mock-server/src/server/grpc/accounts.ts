@@ -1,14 +1,17 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import assert from 'assert';
 import { Buffer } from 'buffer';
 import { stringify as stringifyUuid } from 'uuid';
 import { RequestHandler } from 'micro';
 import * as Protos from '../../../protos/compiled';
 import {
   capabilityToGrpc,
+  PUBLIC_CAPABILITIES,
   SELF_VISIBLE_CAPABILITIES,
 } from '../../data/capabilities';
+import { isValidAccessKey } from '../../util';
 import { Server } from '../base';
 import { toServiceIdentifier, fromServiceIdentifier } from './utils/serviceId';
 import { grpcRoute, authenticatedGrpcRoute } from './utils/route';
@@ -22,6 +25,37 @@ import GrpcDeviceCapability = Protos.org.signal.chat.common.DeviceCapability;
 export function createAccountsRoutes(
   server: Server,
 ): ReadonlyArray<RequestHandler> {
+  const onGetAccountIdentity = authenticatedGrpcRoute(
+    server,
+    'org.signal.chat.account.Accounts/GetAccountIdentity',
+    async (_request, device) => {
+      const serviceIdentifiers = [toServiceIdentifier(device.aci)];
+      if (device.pni != null) {
+        serviceIdentifiers.push(toServiceIdentifier(device.pni));
+      }
+      const usernameHash = await server.getUsernameHash(device.aci);
+      const usernameLinkHandle = await server.getUsernameLinkHandle(device.aci);
+
+      return {
+        accountIdentifiers: {
+          serviceIdentifiers,
+          e164: device.number ?? null,
+          usernameHash,
+          usernameLinkHandle,
+        },
+      };
+    },
+  );
+
+  const onGetEntitlements = authenticatedGrpcRoute(
+    server,
+    'org.signal.chat.account.Accounts/GetEntitlements',
+    async () => {
+      // TODO: Track badge and backup entitlements
+      return { badges: [], backup: null };
+    },
+  );
+
   const onDeleteAccount = authenticatedGrpcRoute(
     server,
     'org.signal.chat.account.Accounts/DeleteAccount',
@@ -210,7 +244,46 @@ export function createAccountsRoutes(
     },
   );
 
+  const onGetCapabilitiesAnonymous = grpcRoute(
+    server,
+    'org.signal.chat.account.AccountsAnonymous/GetCapabilities',
+    async ({ accountIdentifier, authentication }) => {
+      assert(accountIdentifier != null, 'Missing account identifier');
+      const serviceId = fromServiceIdentifier(accountIdentifier);
+      const target = await server.getDeviceByServiceId(serviceId);
+      const exists = target != null && !server.isUnregistered(serviceId);
+
+      if (authentication?.groupSendToken != null) {
+        // TODO: Verify group send tokens
+        if (!exists) {
+          return { response: { notFound: {} } };
+        }
+      } else if (
+        !exists ||
+        !isValidAccessKey(authentication?.unidentifiedAccessKey ?? null, target)
+      ) {
+        return {
+          response: {
+            failedUnidentifiedAuthorization: {
+              description: 'Invalid access key',
+            },
+          },
+        };
+      }
+
+      const capabilities: Array<GrpcDeviceCapability> = [];
+      for (const capability of PUBLIC_CAPABILITIES) {
+        if (server.hasAccountCapability(target.aci, capability)) {
+          capabilities.push(capabilityToGrpc(capability));
+        }
+      }
+      return { response: { capabilities: { capabilities } } };
+    },
+  );
+
   return [
+    onGetAccountIdentity,
+    onGetEntitlements,
     onDeleteAccount,
     onSetRegistrationLock,
     onClearRegistrationLock,
@@ -223,5 +296,6 @@ export function createAccountsRoutes(
     onCheckAccountExistence,
     onLookupUsernameHash,
     onLookupUsernameLink,
+    onGetCapabilitiesAnonymous,
   ];
 }

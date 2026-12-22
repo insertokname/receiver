@@ -26,9 +26,10 @@ import { getDefaultConversation } from '../../test-helpers/getDefaultConversatio
 import { WidthBreakpoint } from '../_util.std.ts';
 import { ThemeType } from '../../types/Util.std.ts';
 import { PaymentEventKind } from '../../types/Payment.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { AxoColor } from '../../axo/AxoColor.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { AxoColor } from '@signalapp/axo/AxoColor';
 import { Uint32 } from '@signalapp/types';
+import { FakeEmoji } from '../../test-helpers/fakeEmoji.std.ts';
 
 const { i18n } = window.SignalContext;
 
@@ -83,6 +84,7 @@ const defaultMessageProps: TimelineMessagesProps = {
   canPinMessage: true,
   canReact: true,
   canReply: true,
+  canReplyPrivately: false,
   canRetry: true,
   canRetryDeleteForEveryone: true,
   canSendPollVote: true,
@@ -138,6 +140,7 @@ const defaultMessageProps: TimelineMessagesProps = {
   renderAudioAttachment: () => <div>*AudioAttachment*</div>,
   setMessageToEdit: action('setMessageToEdit'),
   setQuoteByMessageId: action('default--setQuoteByMessageId'),
+  replyPrivately: action('default--replyPrivately'),
   retryMessageSend: action('default--retryMessageSend'),
   sendPollVote: action('default--sendPollVote'),
   copyMessageText: action('copyMessageText'),
@@ -188,6 +191,8 @@ const renderInMessage = ({
   isViewOnce,
   isGiftBadge,
   referencedMessageNotFound,
+  quotedGroupTitle,
+  isQuotedGroupMissing,
   text: quoteText,
 }: Props) => {
   const messageProps = {
@@ -204,6 +209,8 @@ const renderInMessage = ({
       isViewOnce,
       isGiftBadge,
       referencedMessageNotFound,
+      quotedGroupTitle,
+      isQuotedGroupMissing,
       sentAt: Date.now() - 30 * 1000,
       text: quoteText,
     },
@@ -242,7 +249,7 @@ IncomingByAnotherWithLabel.args = {
   authorTitle: getDefaultConversation().title,
   isIncoming: true,
   authorLabel: {
-    labelEmoji: Emoji.ONE,
+    labelEmoji: Emoji.assertVariant('1️⃣'),
     labelString: 'First',
   },
 };
@@ -261,7 +268,7 @@ export function IncomingOutgoingColors(args: Props): JSX.Element {
           ...args,
           bubbleColor: { bubbleColorPreset: color },
           authorLabel: {
-            labelEmoji: Emoji.ONE,
+            labelEmoji: Emoji.assertVariant('1️⃣'),
             labelString: 'First',
           },
         })
@@ -574,6 +581,29 @@ MessageNotFound.args = {
   referencedMessageNotFound: true,
 };
 
+export const PrivateReply = TemplateInMessage.bind({});
+PrivateReply.args = {
+  quotedGroupTitle: 'Soi Dog Rescue',
+};
+
+export const PrivateReplyGroupNotFound = TemplateInMessage.bind({});
+PrivateReplyGroupNotFound.args = {
+  referencedMessageNotFound: true,
+  isQuotedGroupMissing: true,
+};
+
+export const PrivateReplyWithMention = TemplateInMessage.bind({});
+PrivateReplyWithMention.args = {
+  quotedGroupTitle: 'Soi Dog Rescue',
+  text: '@Jamie can you bring the leashes?',
+};
+
+export const PrivateReplyWithUnknownMention = TemplateInMessage.bind({});
+PrivateReplyWithUnknownMention.args = {
+  quotedGroupTitle: 'Soi Dog Rescue',
+  text: `@${i18n('icu:unknownContact')} can you bring the leashes?`,
+};
+
 export const MissingTextAttachment = Template.bind({});
 MissingTextAttachment.args = {
   text: undefined,
@@ -671,7 +701,7 @@ IsStoryReplyEmoji.args = {
       url: pngUrl,
     },
   },
-  reactionEmoji: Emoji.getDefaultVariant(Emoji.WEIGHT_LIFTER),
+  reactionEmoji: FakeEmoji.HEART,
 };
 
 export const Payment = Template.bind({});

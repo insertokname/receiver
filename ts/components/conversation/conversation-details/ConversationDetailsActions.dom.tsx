@@ -2,17 +2,24 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { ReactNode, JSX } from 'react';
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { LocalizerType } from '../../../types/Util.std.ts';
 import { DeleteMessagesConfirmationDialog } from '../../DeleteMessagesConfirmationDialog.dom.tsx';
-import { AxoConfirmDialog } from '../../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoList } from '../../../axo/items/AxoList.dom.tsx';
-import { AxoItem } from '../../../axo/items/AxoItem.dom.tsx';
-import { AxoClickableItem } from '../../../axo/items/AxoClickableItem.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import type { GroupV2Membership } from './ConversationDetailsMembershipList.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoContactList } from '@signalapp/axo/AxoContactList';
+import { Avatar, AvatarSize } from '../../Avatar.dom.tsx';
+import { UserText } from '../../UserText.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 
 export type Props = {
   acceptConversation: (id: string) => void;
   blockConversation: (id: string) => void;
+  canSuperRemoveGroup: boolean;
   canTerminateGroup: boolean;
   cannotLeaveBecauseYouAreLastAdmin: boolean;
   conversationId: string;
@@ -21,22 +28,25 @@ export type Props = {
   isArchived: boolean;
   isBlocked: boolean;
   isGroup: boolean;
+  isGroupDataDeleted: boolean;
   isGroupTerminated: boolean;
-  isSignalConversation: boolean;
+  isReservedConversation: boolean;
   left: boolean;
+  memberships: ReadonlyArray<GroupV2Membership>;
   onArchive: () => void;
   onDelete: () => void;
   onUnarchive: () => void;
   onLeave: () => void;
   onReportSpam: () => void;
   onReportSpamAndBlock: () => void;
-  onTerminateGroup: () => void;
+  onTerminateGroup: (options?: { deleteData: boolean }) => void;
 };
 
 export function ConversationDetailsActions({
   acceptConversation,
   blockConversation,
   cannotLeaveBecauseYouAreLastAdmin,
+  canSuperRemoveGroup,
   canTerminateGroup,
   conversationId,
   conversationTitle,
@@ -44,9 +54,11 @@ export function ConversationDetailsActions({
   isArchived,
   isBlocked,
   isGroup,
+  isGroupDataDeleted,
   isGroupTerminated,
-  isSignalConversation,
+  isReservedConversation,
   left,
+  memberships,
   onArchive,
   onDelete,
   onUnarchive,
@@ -65,7 +77,54 @@ export function ConversationDetailsActions({
     useState<boolean>(false);
   const [confirmTerminateGroup, gConfirmTerminateGroup] =
     useState<boolean>(false);
+  const [confirmSuperRemoveGroup, gConfirmSuperRemoveGroup] =
+    useState<boolean>(false);
+  const [
+    confirmSuperRemoveGroupNoCapability,
+    gConfirmSuperRemoveGroupNoCapability,
+  ] = useState<boolean>(false);
   const [confirmGroupDelete, gGroupDelete] = useState<boolean>(false);
+
+  const membershipsWithoutSuperRemove = useMemo<
+    ReadonlyArray<GroupV2Membership>
+  >(
+    () =>
+      memberships
+        .filter(
+          ({ member }) => member.capabilities?.adminRemoveAndDelete !== true
+        )
+        .sort(({ member: memberA }, { member: memberB }) =>
+          // oxlint-disable-next-line no-nested-ternary
+          memberA.isMe !== memberB.isMe
+            ? memberA.isMe
+              ? -1
+              : 1
+            : memberA.title.localeCompare(memberB.title)
+        ),
+    [memberships]
+  );
+
+  const onConfirmSuperRemoveGroup = useCallback(() => {
+    if (membershipsWithoutSuperRemove.length === 0) {
+      return onTerminateGroup({ deleteData: true });
+    }
+
+    gConfirmSuperRemoveGroupNoCapability(true);
+  }, [
+    membershipsWithoutSuperRemove,
+    onTerminateGroup,
+    gConfirmSuperRemoveGroupNoCapability,
+  ]);
+
+  const onConfirmSuperRemoveNoCapability = useCallback(() => {
+    gConfirmSuperRemoveGroupNoCapability(false);
+    onTerminateGroup({ deleteData: true });
+  }, [gConfirmSuperRemoveGroupNoCapability, onTerminateGroup]);
+
+  const onCancelSuperRemoveNoCapability = useCallback(() => {
+    gConfirmSuperRemoveGroupNoCapability(false);
+    gPromptTerminateGroup(true);
+  }, [gConfirmSuperRemoveGroupNoCapability, gPromptTerminateGroup]);
 
   let leaveGroupNode: ReactNode;
   if (isGroup && !left && !isGroupTerminated) {
@@ -130,7 +189,7 @@ export function ConversationDetailsActions({
   }
 
   let reportSpamNode: ReactNode;
-  if (!isSignalConversation) {
+  if (!isReservedConversation) {
     reportSpamNode = (
       <AxoClickableItem.Root
         variant="destructive"
@@ -154,7 +213,7 @@ export function ConversationDetailsActions({
   }
 
   let archiveNode: ReactNode;
-  if (isGroupTerminated) {
+  if (isGroupTerminated || isGroupDataDeleted) {
     if (isArchived) {
       archiveNode = (
         <AxoClickableItem.Root
@@ -174,7 +233,7 @@ export function ConversationDetailsActions({
     }
   }
 
-  const deleteNode = isGroupTerminated && (
+  const deleteNode = (isGroupTerminated || isGroupDataDeleted) && (
     <AxoClickableItem.Root
       variant="destructive"
       symbol="trash"
@@ -185,11 +244,15 @@ export function ConversationDetailsActions({
 
   return (
     <>
+      {(archiveNode || deleteNode) && (
+        <List>
+          {archiveNode}
+          {deleteNode}
+        </List>
+      )}
       <List>
         {leaveGroupNode}
         {blockNode}
-        {archiveNode}
-        {deleteNode}
         {reportSpamNode}
       </List>
       {terminateGroupNode && <List>{terminateGroupNode}</List>}
@@ -331,8 +394,18 @@ export function ConversationDetailsActions({
         )}
       >
         <AxoConfirmDialog.Cancel />
+        {canSuperRemoveGroup && (
+          <AxoConfirmDialog.Action
+            variant="subtle-destructive"
+            onClick={() => gConfirmSuperRemoveGroup(true)}
+          >
+            {i18n(
+              'icu:ConversationDetailsActions--terminate-group-modal-end-and-delete'
+            )}
+          </AxoConfirmDialog.Action>
+        )}
         <AxoConfirmDialog.Action
-          variant="strong-destructive"
+          variant="subtle-destructive"
           onClick={() => gConfirmTerminateGroup(true)}
         >
           {i18n(
@@ -344,22 +417,111 @@ export function ConversationDetailsActions({
       <AxoConfirmDialog.Root
         open={confirmTerminateGroup}
         onOpenChange={gConfirmTerminateGroup}
-        // @ts-expect-error ConfirmationDialog migration: Needs title
-        title={null}
+        title={i18n(
+          'icu:ConversationDetailsActions--prompt-terminate-group-modal-title',
+          {
+            groupName: conversationTitle,
+          }
+        )}
         description={i18n(
           'icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content'
         )}
       >
         <AxoConfirmDialog.Cancel />
         <AxoConfirmDialog.Action
-          variant="strong-destructive"
-          onClick={onTerminateGroup}
+          variant="subtle-destructive"
+          onClick={() => onTerminateGroup()}
         >
           {i18n(
             'icu:ConversationDetailsActions--terminate-group-modal-confirm'
           )}
         </AxoConfirmDialog.Action>
       </AxoConfirmDialog.Root>
+
+      <AxoConfirmDialog.Root
+        open={confirmSuperRemoveGroup}
+        onOpenChange={gConfirmSuperRemoveGroup}
+        title={i18n(
+          'icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title',
+          {
+            groupName: conversationTitle,
+          }
+        )}
+        description={i18n(
+          'icu:ConversationDetailsActions--super-remove-group-confirm-modal-content'
+        )}
+      >
+        <AxoConfirmDialog.Cancel />
+        <AxoConfirmDialog.Action
+          variant="subtle-destructive"
+          onClick={onConfirmSuperRemoveGroup}
+        >
+          {i18n(
+            'icu:ConversationDetailsActions--terminate-group-modal-end-and-delete'
+          )}
+        </AxoConfirmDialog.Action>
+      </AxoConfirmDialog.Root>
+
+      <AxoDialog.Root
+        open={confirmSuperRemoveGroupNoCapability}
+        onOpenChange={gConfirmSuperRemoveGroupNoCapability}
+      >
+        <AxoDialog.Content escape="cancel-is-destructive" size="md">
+          <AxoDialog.Body>
+            <AxoDialog.Title>
+              {i18n(
+                'icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title'
+              )}
+            </AxoDialog.Title>
+            <AxoDialog.Description>
+              {i18n(
+                'icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content'
+              )}
+            </AxoDialog.Description>
+            <div className={tw('p-2')} />
+            <AxoContactList.Root>
+              {membershipsWithoutSuperRemove.map(({ member }) => (
+                <AxoContactList.Item
+                  key={member.id}
+                  avatar={
+                    <Avatar
+                      conversationType="direct"
+                      badge={undefined}
+                      i18n={i18n}
+                      size={AvatarSize.THIRTY_SIX}
+                      {...member}
+                    />
+                  }
+                  title={
+                    <UserText
+                      text={member.isMe ? i18n('icu:you') : member.title}
+                    />
+                  }
+                />
+              ))}
+            </AxoContactList.Root>
+            <div className={tw('p-1')} />
+          </AxoDialog.Body>
+          <AxoDialog.Footer>
+            <AxoDialog.Actions>
+              <AxoDialog.Action
+                variant="subtle-secondary"
+                onClick={onCancelSuperRemoveNoCapability}
+              >
+                {i18n('icu:AxoAlertDialog.Cancel')}
+              </AxoDialog.Action>
+              <AxoDialog.Action
+                variant="subtle-destructive"
+                onClick={onConfirmSuperRemoveNoCapability}
+              >
+                {i18n(
+                  'icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete'
+                )}
+              </AxoDialog.Action>
+            </AxoDialog.Actions>
+          </AxoDialog.Footer>
+        </AxoDialog.Content>
+      </AxoDialog.Root>
 
       {confirmGroupDelete && (
         <DeleteMessagesConfirmationDialog

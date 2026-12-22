@@ -6,10 +6,10 @@ import PQueue from 'p-queue';
 import { v4 as generateUuid } from 'uuid';
 import { MuteExpiration } from '@signalapp/types';
 
-import { DataReader, DataWriter } from './sql/Client.preload.ts';
+import { DataReader, DataWriter } from './sql/Client.dom.ts';
 import { createLogger } from './logging/log.std.ts';
 import * as Errors from './types/errors.std.ts';
-import { getAuthorId } from './messages/sources.preload.ts';
+import { getAuthorId } from './messages/sources.dom.ts';
 import { maybeDeriveGroupV2Id } from './groups.preload.ts';
 import { assertDev, strictAssert } from './util/assert.std.ts';
 import { drop } from './util/drop.std.ts';
@@ -34,10 +34,11 @@ import { isNotNil } from './util/isNotNil.std.ts';
 import { MINUTE, SECOND } from './util/durations/index.std.ts';
 import { getServiceIdsForE164s } from './util/getServiceIdsForE164s.dom.ts';
 import {
+  DELETED_ACI,
   SIGNAL_ACI,
   SIGNAL_AVATAR_PATH,
-} from './types/SignalConversation.std.ts';
-import { getTitleNoDefault } from './util/getTitle.preload.ts';
+} from './types/ReservedConversations.std.ts';
+import { getTitleNoDefault } from './util/getTitle.dom.ts';
 import * as StorageService from './services/storage.preload.ts';
 import { cdsLookup } from './textsecure/WebAPI.preload.ts';
 import type { ConversationPropsForUnreadStats } from './util/countUnreadStats.std.ts';
@@ -46,8 +47,8 @@ import {
   getUnreadCountForBadge,
 } from './util/countUnreadStats.std.ts';
 import { isTestOrMockEnvironment } from './environment.std.ts';
-import { isConversationAccepted } from './util/isConversationAccepted.preload.ts';
-import { areWePending } from './util/groupMembershipUtils.preload.ts';
+import { isConversationAccepted } from './util/isConversationAccepted.dom.ts';
+import { areWePending } from './util/groupMembershipUtils.dom.ts';
 import { conversationJobQueue } from './jobs/conversationJobQueue.preload.ts';
 import { createBatcher } from './util/batcher.std.ts';
 import { validateConversation } from './util/validateConversation.dom.ts';
@@ -68,7 +69,7 @@ import type {
   AciString,
   PniString,
 } from './types/ServiceId.std.ts';
-import { itemStorage } from './textsecure/Storage.preload.ts';
+import { itemStorage } from './textsecure/Storage.dom.ts';
 import { getSelectedConversationId } from './state/selectors/nav.std.ts';
 import { unencodeNumber } from './util/unencodeNumber.std.ts';
 import {
@@ -183,7 +184,8 @@ export class ConversationController {
   readonly #_conversationOpenStart = new Map<string, number>();
   #_hasQueueEmptied = false;
   readonly #_combineConversationsQueue = new PQueue({ concurrency: 1 });
-  #_signalConversationId: undefined | string;
+  #signalConversationId: undefined | string;
+  #deletedConversationId: undefined | string;
 
   #delayBeforeUpdatingRedux: (() => number) | undefined;
   #isAppStillLoading: (() => boolean) | undefined;
@@ -249,14 +251,6 @@ export class ConversationController {
     },
     maxSize: Infinity,
   });
-
-  constructor() {
-    // A few things can cause us to update the app-level unread count
-    window.Whisper.events.on(
-      'updateUnreadCount',
-      this.#debouncedUpdateUnreadCount
-    );
-  }
 
   registerDelayBeforeUpdatingRedux(
     delayBeforeUpdatingRedux: () => number
@@ -387,6 +381,10 @@ export class ConversationController {
     this.#convoUpdateBatcher.add({ type: 'remove', id });
   }
 
+  queueUnreadCountUpdate(): void {
+    this.#debouncedUpdateUnreadCount();
+  }
+
   updateUnreadCount(): void {
     if (!this.#_hasQueueEmptied) {
       return;
@@ -407,6 +405,8 @@ export class ConversationController {
             type: conversation.get('type') === 'private' ? 'direct' : 'group',
             activeAt: conversation.get('active_at') ?? undefined,
             isArchived: conversation.get('isArchived'),
+            isBlocked: conversation.isBlocked(),
+            left: conversation.get('left'),
             markedUnread: conversation.get('markedUnread'),
             muteExpiresAt: conversation.get('muteExpiresAt'),
             unreadCount: conversation.get('unreadCount'),
@@ -594,8 +594,7 @@ export class ConversationController {
       } catch (error) {
         log.error(
           'Conversation save failed! ',
-          identifier,
-          type,
+          conversation.idForLogging(),
           'Error:',
           Errors.toLogFormat(error)
         );
@@ -706,13 +705,33 @@ export class ConversationController {
       await updateConversation(conversation.attributes);
     }
 
-    this.#_signalConversationId = conversation.id;
+    this.#signalConversationId = conversation.id;
 
     return conversation;
   }
 
+  async ensureReservedConversations(): Promise<void> {
+    await this.getOrCreateSignalConversation();
+
+    const deleted = await this.getOrCreateAndWait(DELETED_ACI, 'private', {
+      muteExpiresAt: MuteExpiration.ALWAYS,
+    });
+    this.#deletedConversationId = deleted.id;
+  }
+
+  isReservedConversationId(conversationId: string): boolean {
+    return (
+      this.isSignalConversationId(conversationId) ||
+      this.isDeletedConversationId(conversationId)
+    );
+  }
+
   isSignalConversationId(conversationId: string): boolean {
-    return this.#_signalConversationId === conversationId;
+    return this.#signalConversationId === conversationId;
+  }
+
+  isDeletedConversationId(conversationId: string): boolean {
+    return this.#deletedConversationId === conversationId;
   }
 
   areWePrimaryDevice(): boolean {
@@ -1279,7 +1298,7 @@ export class ConversationController {
             ? ' (derived from a GV1 group ID)'
             : '';
           log.warn(
-            `checkForConflicts: Found conflict with group V2 ID ${groupV2Id}${logParenthetical}`
+            `checkForConflicts: Found conflict with groupv2(${groupV2Id})${logParenthetical}`
           );
 
           // Prefer the GV2 group.
@@ -1990,10 +2009,19 @@ export class ConversationController {
       return;
     }
 
+    // Usernames are case-insensitive
+    const normalizedUsername = username.toLowerCase();
     const otherConversationsWithThisUsername = this.getAll().filter(
-      conversation =>
-        conversation !== conversationModel &&
-        conversation.get('username') === username
+      conversation => {
+        if (conversation === conversationModel) {
+          return false;
+        }
+        const otherUsername = conversation.get('username');
+        if (otherUsername == null) {
+          return false;
+        }
+        return otherUsername.toLowerCase() === normalizedUsername;
+      }
     );
 
     if (otherConversationsWithThisUsername.length === 0) {

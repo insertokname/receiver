@@ -8,18 +8,18 @@ import type {
 } from '../types/Stories.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { LocalizerType, ThemeType } from '../types/Util.std.ts';
-import type { PreferredBadgeSelectorType } from '../state/selectors/badges.preload.ts';
+import type { PreferredBadgeSelectorType } from '../state/selectors/badges.std.ts';
 import type { ViewUserStoriesActionCreatorType } from '../state/ducks/stories.preload.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
-import { SIGNAL_ACI } from '../types/SignalConversation.std.ts';
+import { SIGNAL_ACI } from '../types/ReservedConversations.std.ts';
 import { StoryViewTargetType, HasStories } from '../types/Stories.std.ts';
 
 import { MessageTimestamp } from './conversation/MessageTimestamp.dom.tsx';
 import { StoryImage } from './StoryImage.dom.tsx';
 import { getAvatarColor } from '../types/Avatar.std.ts';
 import { OfficialChatInlineBadge } from './conversation/OfficialChatInlineBadge.dom.tsx';
-import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
 
 export type PropsType = Pick<ConversationStoryType, 'group' | 'isHidden'> & {
   conversationId: string;

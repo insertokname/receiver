@@ -15,7 +15,7 @@ import * as countryCodes from 'country-codes-list';
 import * as Bytes from '../Bytes.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { getRandomBytes, sha256 } from '../Crypto.node.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { getProfile } from '../util/getProfile.preload.ts';
 import {
@@ -29,7 +29,7 @@ import { exponentialBackoffSleepTime } from '../util/exponentialBackoff.std.ts';
 import { sleeper } from '../util/sleeper.std.ts';
 import { isInPast, isOlderThan } from '../util/timestamp.std.ts';
 import { DAY, DurationInSeconds } from '../util/durations/index.std.ts';
-import { waitForOnline } from '../util/waitForOnline.dom.ts';
+import { waitForOnline } from '../util/waitForOnline.std.ts';
 import {
   donationErrorTypeSchema,
   donationStateSchema,
@@ -45,7 +45,7 @@ import type {
   ReceiptContext,
   StripeDonationAmount,
 } from '../types/Donations.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import { NavTab, SettingsPage } from '../types/Nav.std.ts';
 import { getRegionCodeForNumber } from '../util/libphonenumberUtil.std.ts';
 import {
@@ -55,10 +55,11 @@ import {
   createBoostReceiptCredentials,
   redeemReceipt,
   isOnline,
+  onOnline,
   createPaypalBoostPayment,
   confirmPaypalBoostPayment,
 } from '../textsecure/WebAPI.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { fetchDonationPermit } from './donationPermits.preload.ts';
 
 const { createDonationReceipt } = DataWriter;
@@ -72,7 +73,7 @@ function redactId(id: string) {
 function hashIdToIdempotencyKey(id: string, apiCallName: string) {
   const idBytes = Bytes.fromString(id + apiCallName);
   const hashed = sha256(idBytes);
-  return Buffer.from(hashed).toString('hex');
+  return Bytes.toHex(hashed);
 }
 
 const RECEIPT_SERIAL_LENGTH = 16;
@@ -88,6 +89,10 @@ let isInitialized = false;
 // Public API
 
 // Starting everything up
+
+window.IPC.donations.onValidationComplete(finish3dsValidation);
+window.IPC.donations.onPaypalApproved(approvePaypalPayment);
+window.IPC.donations.onPaypalCanceled(cancelPaypalPayment);
 
 export async function initialize(): Promise<void> {
   if (isInitialized) {
@@ -495,7 +500,7 @@ export async function _runDonationWorkflow(): Promise<void> {
       if (!isOnline()) {
         log.info(`${logId}: We are not online; waiting until we are online`);
         // oxlint-disable-next-line no-await-in-loop
-        await waitForOnline({ server: { isOnline } });
+        await waitForOnline({ server: { isOnline, onOnline } });
         log.info(`${logId}: We are back online; starting up again`);
       }
 
@@ -1347,7 +1352,7 @@ function redirectToPage(
 
 function getServerPublicParams(): ServerPublicParams {
   return new ServerPublicParams(
-    Buffer.from(window.getServerPublicParams(), 'base64')
+    Bytes.fromBase64(window.getServerPublicParams())
   );
 }
 
@@ -1359,7 +1364,7 @@ function getZkReceiptOperations(): ClientZkReceiptOperations {
 function getReceiptContext(): ReceiptContext {
   const zkReceipt = getZkReceiptOperations();
   const receiptSerialData = getRandomBytes(RECEIPT_SERIAL_LENGTH);
-  const receiptSerial = new ReceiptSerial(Buffer.from(receiptSerialData));
+  const receiptSerial = new ReceiptSerial(receiptSerialData);
   const receiptCredentialRequestContext =
     zkReceipt.createReceiptCredentialRequestContext(receiptSerial);
   const receiptCredentialRequest = receiptCredentialRequestContext.getRequest();
@@ -1380,10 +1385,10 @@ function generateCredential(
 ) {
   const zkReceipt = getZkReceiptOperations();
   const receiptCredentialResponse = new ReceiptCredentialResponse(
-    Buffer.from(receiptCredentialResponseBase64, 'base64')
+    Bytes.fromBase64(receiptCredentialResponseBase64)
   );
   const receiptCredentialRequestContext = new ReceiptCredentialRequestContext(
-    Buffer.from(receiptCredentialRequestContextBase64, 'base64')
+    Bytes.fromBase64(receiptCredentialRequestContextBase64)
   );
 
   return zkReceipt.receiveReceiptCredential(
@@ -1397,7 +1402,7 @@ function generateReceiptCredentialPresentation(
 ) {
   const zkReceipt = getZkReceiptOperations();
   const receiptCredential = new ReceiptCredential(
-    Buffer.from(receiptCredentialBase64, 'base64')
+    Bytes.fromBase64(receiptCredentialBase64)
   );
   const receiptCredentialPresentation =
     zkReceipt.createReceiptCredentialPresentation(receiptCredential);

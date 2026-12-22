@@ -13,7 +13,7 @@ import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
 import { useLightboxActions } from '../ducks/lightbox.preload.ts';
 import { useStoriesActions } from '../ducks/stories.preload.ts';
 import { useCallingActions } from '../ducks/calling.preload.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { getIntl, getTheme, getPlatform } from '../selectors/user.std.ts';
 import {
   getSelectedMessageIds,
@@ -37,10 +37,10 @@ import type { MessageRequestState } from '../../components/conversation/MessageR
 import { TargetedMessageSource } from '../ducks/conversationsEnums.std.ts';
 import { MessageInteractivity } from '../../components/conversation/Message.dom.tsx';
 import { useNavActions } from '../ducks/nav.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
-import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.dom.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
+import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
@@ -189,6 +189,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
     reactToMessage,
     scrollToPinnedMessage,
     scrollToPollMessage,
+    replyPrivately,
     scrollToQuotedMessage,
     setQuoteByMessageId,
   } = useComposerActions();
@@ -323,6 +324,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
       targetMessage={targetMessage}
       targetedMessage={targetedMessage}
       setQuoteByMessageId={setQuoteByMessageId}
+      replyPrivately={replyPrivately}
       setMessageToEdit={setMessageToEdit}
       showContactModal={showContactModal}
       showConversation={showConversation}

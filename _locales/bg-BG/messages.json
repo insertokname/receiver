@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "За провеждане на видео разговори, разрешете достъпа на Signal Desktop до камерата."
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Разрешете достъпа на Signal Desktop до вашата камера."
+  },
   "icu:allowAccess": {
     "messageformat": "Разреши достъп"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} гласува в анкетата „{pollQuestion}“"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Свързахте ново устройство"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "В {time} с акаунта ви беше свързано ново устройство. Кликнете за преглед."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "В {time} с акаунта ви беше свързано ново устройство"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Преглед на устройството"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Връзката с устройството е прекъсната"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "Устройството, свързано на {day} в {time}, вече не е свързано."
+  },
   "icu:sendFailed": {
     "messageformat": "Изпращането неуспешно"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Тази група е прекратена"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Вече не сте член на тази група"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Вижте номера за сигурност"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Когато получите стикер от някого, пакетът със стикери ще се показва тук."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Скрити пакети със стикери"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Показване на скритите пакети със стикери"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Скриване на скритите пакети със стикери"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Инсталирай"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Това ще премахне пакета със стикери. Не можете да го добавите отново без линк или съобщение със стикер."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Това ще скрие пакета със стикери от вашите налични пакети."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Скриване"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Скриване"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Разкриване"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Плъзнете, за да промените реда на пакета със стикери"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Добавяне на стикер"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Отговор"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Изпращане"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Отказ"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Стикер"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Отказ"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Спойлър"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Форматиране на текст"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Скролва до началото на списъка"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Всичко"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Реакции"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Съвети за безопасност"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Свалете ръка"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Настройки"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Настройки на разговора"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Разговор на цял екран"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Разговор с {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Увеличаване на прегледа"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Няма налични устройства"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "По подразбиране"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "По подразбиране: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} премахна {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} премахна {memberName} и изтри съобщенията в групата на тяхното устройство."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} напусна групата."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Вие премахнахте {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Премахнахте {memberName} и изтрихте съобщенията в групата на тяхното устройство."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Член на групата премахна {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} ви премахна от групата."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} ви отстрани и изтри съобщенията в групата на вашето устройство."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Напуснахте групата."
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Прекратихте групата"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Закрихте групата и изтрихте съобщенията в групата."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} прекрати групата"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} закри групата и изтри съобщенията в групата."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Тази група е прекратена"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Научете повече"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Обновяване"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Какво представляват нови групи?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Обнови групата"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Новите групи имат функции като споменавания и администратори и ще поддържат още функции в бъдеще."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Хронологията на разговорите и медиите бяха запазени."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Хронологията на разговорите и медиите ще бъдат запазени."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Трябва да приемете покана за влизане в групата и няма да получите съобщения от групата преди съгласието."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} член ще трябва отново да приеме покана за присъединяване към тази група и няма да получава съобщения от групата, докато не я приеме.} other {{count,number} членове ще трябва отново да приемат покана за присъединяване към тази група и няма да получават съобщения от групата, докато не приемат.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Тези членове не могат да се присъединяват към нови групи и ще бъдат премахнати от групата:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Този член не може да се присъединява към нови групи и ще бъде премахнат от групата:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} член няма възможност за присъединяване към нови групи и ще бъде премахнат от групата.} other {{count,number} членове нямат възможност за присъединяване към нови групи и ще бъдат премахнати от групата.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Тези членове не можеха да се присъединят към нови групи и бяха премахнати от групата:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Синхронизирането е на пауза"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Синхронизирането е на пауза по време на разговор"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} от {totalSize} възстановени"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Кликнете върху „{resumeButtonText}“ за продължаване на синхронизирането"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Синхронизирането ще продължи след разговора ви"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Възобновяване"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Не можете да изпращате съобщения, защото групата е прекратена."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Не можете да изпращате съобщения, защото вече не сте член на тази група."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Еднократно гледане"
@@ -5259,10 +5295,28 @@
     "messageformat": "Прекратяване на „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Членовете вече няма да могат да изпращат съобщения или да започват разговори в тази група. Ще получат известие, че сте прекратили групата и все пак ще имат достъп до историята на съобщенията."
+    "messageformat": "Членовете вече няма да могат да изпращат съобщения или да започват разговори в тази група. Ще получат известие, че сте закрили групата."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Прекратяване на групата"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Закриване на групата и изтриване на съобщенията"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Закриване на „{groupName}“ и изтриване на съобщенията в групата за всички?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Това ще изтрие съобщенията, регистрите за повикванията, историите и списъка с членовете на групата за всички членове. Името на групата и човекът, който е закрил групата, ще останат."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Някои членове не могат да изтриват съобщения"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Изтриването на съобщенията не е достъпно за някои членове на групата. Изтриване на съобщенията за всички останали?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Изтриване на съобщенията въпреки това"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Това перманентно ще прекрати групата. Наистина ли искате да продължите?"
@@ -5791,13 +5845,34 @@
     "messageformat": "Наскоро промени името на профила си от {oldName} на {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Премахване от групата"
+    "messageformat": "Премахване"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Премахване и изтриване на съобщенията"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Изтриването на съобщенията не е достъпно за този потребител."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Премахване на „{name}“ от групата?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Премахване на „{name}“ от групата? Потребителят няма да може да се присъедини отново чрез линка на групата."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Премахване на „{name}“ от тази група?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Премахване на „{name}“ и изтриване на съобщенията в групата от устройството им?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Ще получи известие, че сте го/я премахнали от групата."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Ще получи известие, че сте го/я премахнали от групата. Няма да може да се присъедини отново чрез линка за групата."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Това ще изтрие всички съобщения, регистри за повиквания, истории и списъка с членовете от „{groupName}“ на устройството им. Името на групата и човекът, който е ги е премахнал, ще останат."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Потвърдете, за да продължите да пишете"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Редактиране на името на устройството"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Неуспешна промяна на името на устройството"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Неуспешна промяна на името на устройството. Проверете връзката си и опитайте отново."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Прекъсване на връзката с „{name}“"
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Прекъсване на връзка"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Неуспешно премахване на устройството"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Неуспешно премахване на устройството. Проверете връзката си и опитайте отново."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Сканиране на QR Код"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Рестартиране"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Формат на часа"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Системен"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-часов"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-часов"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Приложение"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Бъдете себе си във всяко съобщение."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Свържете акаунта си"
+    "messageformat": "Свържете акаунта си",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Още опции"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Вече не е налично"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Контекстно меню"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Потребителско име"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Адрес"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Непозната група"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Оригиналното съобщение и групата не са открити"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Личен отговор"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Този човек използва версия на Signal, която не поддържа директните отговори"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Директен отговор"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Какво ново има"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Дребни корекции, поправки на бъгове и подобрения на работата. Благодарим ви, че използвате Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Поддръжка за споделяне на контакти."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Подобрени са работата и представянето на свързаните аудио устройства."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

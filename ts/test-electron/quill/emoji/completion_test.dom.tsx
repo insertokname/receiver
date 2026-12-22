@@ -12,10 +12,11 @@ import type {
   EmojiCompletionOptions,
   InsertEmojiOptionsType,
 } from '../../../quill/emoji/completion.dom.tsx';
-import { Emoji } from '../../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
+import { EmojiSearch } from '@signalapp/emoji/search';
 
-const SMILE = Emoji.SMILE;
-const SMILE_CAT = Emoji.SMILE_CAT;
+const SMILE = Emoji.assertParent('😄');
+const SMILE_CAT = Emoji.assertParent('😸');
 
 describe('emojiCompletion', () => {
   let emojiCompletion: EmojiCompletion;
@@ -428,7 +429,7 @@ describe('emojiCompletion', () => {
       const firstArgs = insertEmojiStub.args[0];
       assert.exists(firstArgs);
       const [{ emoji }] = firstArgs;
-      assert.equal(emoji, Emoji.search('soc', 1)[0]);
+      assert.equal(emoji, EmojiSearch.search('soc', 1)[0]);
     });
 
     it('a colon without suggestions shown is just a colon', () => {
@@ -465,7 +466,7 @@ describe('emojiCompletion', () => {
       const firstArgs = insertEmojiStub.args[0];
       assert.exists(firstArgs);
       const [{ emoji, range }] = firstArgs;
-      assert.equal(emoji, Emoji.search('smil', 1)[0]);
+      assert.equal(emoji, EmojiSearch.search('smil', 1)[0]);
       assert.equal(range, 6);
     });
 
@@ -550,7 +551,6 @@ describe('emojiCompletion', () => {
 
     afterEach(() => {
       flushSync(() => root.unmount());
-      emojiCompletion.destroy();
       container.remove();
       style.remove();
     });
@@ -571,7 +571,7 @@ describe('emojiCompletion', () => {
     }
 
     it('shows the rows as before, in a list that scrolls', () => {
-      emojiCompletion.results = Emoji.search('face', 50);
+      emojiCompletion.results = EmojiSearch.search('face', 50);
       emojiCompletion.index = 0;
       emojiCompletion.render();
 
@@ -600,7 +600,7 @@ describe('emojiCompletion', () => {
     });
 
     it('arrow keys keep the selected row in view', () => {
-      emojiCompletion.results = Emoji.search('face', 50);
+      emojiCompletion.results = EmojiSearch.search('face', 50);
       emojiCompletion.index = 0;
       emojiCompletion.render();
       const list = getList();

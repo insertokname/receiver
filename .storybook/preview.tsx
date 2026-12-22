@@ -20,7 +20,7 @@ import { SystemThemeType, ThemeType } from '../ts/types/Util.std.ts';
 import { setupI18n } from '../ts/util/setupI18n.dom.tsx';
 import { HourCyclePreference } from '../ts/types/I18N.std.ts';
 import { AppProvider } from '../ts/windows/AppProvider.dom.tsx';
-import type { AxoEnv } from '../ts/axo/_internal/AxoEnv.dom.tsx';
+import type { AxoEnv } from '@signalapp/axo/AxoProvider';
 import type { StateType } from '../ts/state/reducer.preload.ts';
 import {
   ScrollerLockContext,
@@ -37,7 +37,7 @@ import { NavTab } from '../ts/types/Nav.std.ts';
 import type { FunEmojiSelection } from '../ts/components/fun/panels/FunPanelEmojis.dom.tsx';
 import type { FunGifSelection } from '../ts/components/fun/panels/FunPanelGifs.dom.tsx';
 import type { FunStickerSelection } from '../ts/components/fun/panels/FunPanelStickers.dom.tsx';
-import { Emoji } from '../ts/axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 
 setEnvironment(Environment.Development, true);
 
@@ -106,12 +106,6 @@ const mockStore: Store<StateType> = createStore(
 // oxlint-disable-next-line
 const noop = () => {};
 
-window.Whisper ??= {};
-window.Whisper.events = {
-  on: noop,
-  off: noop,
-};
-
 window.SignalContext = {
   i18n,
 
@@ -172,6 +166,7 @@ window.SignalContext = {
 
 window.ConversationController ??= {};
 window.ConversationController.isSignalConversationId = () => false;
+window.ConversationController.isReservedConversationId = () => false;
 window.ConversationController.onConvoMessageMount = noop;
 window.reduxStore = mockStore;
 window.Signal = {

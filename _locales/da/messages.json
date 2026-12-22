@@ -1040,6 +1040,9 @@
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Ved videoopkald skal du give Signal Desktop adgang til kameraet"
   },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Giv Signal Desktop adgang til dit kamera."
+  },
   "icu:allowAccess": {
     "messageformat": "Tillad adgang"
   },
@@ -2336,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} stemte i afstemningen: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Du har tilknyttet en ny enhed"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Se enhed"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Forbindelsen til enheden er fjernet"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Send mislykkedes"
   },
@@ -2494,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Denne gruppe er afsluttet"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Du er ikke længere medlem af gruppen"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Vis sikkerhedsnummer"
@@ -2888,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Når du modtager et klistermærke fra nogen, vises klistermærkepakken her."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Skjulte klistermærkepakker"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Vis skjulte klistermærkepakker"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Skjul skjulte klistermærkepakker"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installér"
   },
@@ -2921,6 +2954,9 @@
   "icu:stickers--StickerManagerHidePackDialog--Body": {
     "messageformat": "Dette fjerner klistermærkepakken. Du kan ikke tilføje den igen uden et link eller en klistermærkebesked."
   },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Dette skjuler klistermærkepakken blandt dine tilgængelige pakker."
+  },
   "icu:stickers--StickerManagerHidePackDialog--Hide": {
     "messageformat": "Skjul"
   },
@@ -2932,6 +2968,9 @@
   },
   "icu:stickers--StickerManagerPackContextMenu--Hide": {
     "messageformat": "Skjul"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Vis"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Træk for at omarrangere klistermærkepakken"
@@ -3230,18 +3269,6 @@
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Tilføj et klistermærke"
   },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Besvar"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Send"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Annullér"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Klistermærke"
-  },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Annullér"
   },
@@ -3476,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Formatering af tekst"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Rul op til toppen af liste"
   },
@@ -3556,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Alle"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reaktioner"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Sikkerhedstips"
@@ -3992,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Tag hånden ned"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Indstillinger"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Indstillinger for opkald"
   },
@@ -4024,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Fuldskærmsopkald"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Opkald med {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maksimer forhåndsvisning"
@@ -4099,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Ingen tilgængelige enheder"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Standard"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Standard: {deviceName}"
@@ -4469,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} fjernede {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} har fjernet {memberName} fra gruppen og slettet gruppebeskederne på personens enhed."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} forlod gruppen."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Du fjernede {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Du har fjernet {memberName} fra gruppen og slettet gruppebeskederne på personens enhed."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "En medlem fjernede {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} fjernede dig."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} har fjernet dig fra gruppen og slettet gruppebeskederne på din enhed."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Du forlod gruppen"
@@ -4718,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Du har afsluttet gruppen"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Du har afsluttet gruppen og slettet gruppebeskederne."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} har afsluttet gruppen"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} har afsluttet gruppen og slettet gruppebeskederne."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Denne gruppe er afsluttet"
@@ -4733,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Lær mere"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Opgradér"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Hvad er Nye grupper?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Opgradér til Ny gruppe"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Nye grupper har funktioner som @omtaler og gruppeadministratorer og vil understøtte flere funktioner i fremtiden"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Al beskedhistorik og mediefiler er blevet bevaret fra før opgraderingen."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Al beskedhistorik og mediefiler vil blive bevaret fra før opgraderingen."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Du skal acceptere en invitation til at deltage i denne gruppe igen, og vil ikke modtage gruppebeskeder indtil da."
@@ -4762,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} medlem skal acceptere en invitation for at deltage i gruppen igen, og modtager ikke gruppebeskeder indtil da.} other {{count,number} medlemmer skal acceptere en invitation for at deltage i gruppen igen, og modtager ikke gruppebeskeder indtil da.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Disse medlemmer er ikke i stand til at deltage i Nye grupper, og vil blive fjernet fra gruppen:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Dette medlem er ikke i stand til at deltage i Nye grupper, og vil blive fjernet fra gruppen:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} medlem kan ikke deltage i Nye grupper, og vil blive fjernet fra gruppen.} other {{count,number} medlemmer kan ikke deltage i Nye grupper, og vil blive fjernet fra gruppen.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Disse medlemmer var ikke i stand til at deltage i Nye grupper og blev fjernet fra gruppen:"
@@ -4880,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Synkronisering sat på pause"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Synkroniseringen er sat på pause under opkald"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} af {totalSize} gendannet"
   },
@@ -4924,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Klik på \"{resumeButtonText}\" for at fortsætte synkroniseringen"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Synkroniseringen genoptages, når opkaldet er afsluttet"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Genoptag"
@@ -5053,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Du kan ikke sende beskeder, fordi denne gruppe er afsluttet."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Du kan ikke sende beskeder, da du ikke længere er medlem af gruppen."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Engangsvisning"
@@ -5259,10 +5295,28 @@
     "messageformat": "Vil du afslutte \"{groupName}\"?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Medlemmer vil ikke længere kunne sende beskeder eller starte opkald i gruppen. De vil blive underrettet om, at du har afsluttet gruppen, og de vil stadig have adgang til beskedhistorikken."
+    "messageformat": "Medlemmer vil ikke længere kunne sende beskeder eller starte opkald i gruppen. De vil blive underrettet om, at du har afsluttet gruppen."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Afslut gruppe"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Afslut gruppe og slet beskeder"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Vil du afslutte \"{groupName}\" og slette alles gruppebeskeder?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Dette sletter gruppens beskeder, opkaldshistorik, historier, og medlemsliste for alle medlemmer. Gruppenavnet og oplysninger om, hvem der afsluttede gruppen, bevares."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Beskederne kan ikke slettes for alle medlemmer"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Beskederne kan ikke slettes for visse gruppemedlemmer. Vil du slette beskederne for alle andre?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Slet alligevel"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Dette vil afslutte gruppen permanent. Er du sikker på, at du vil fortsætte?"
@@ -5791,13 +5845,34 @@
     "messageformat": "For nylig er deres profilnavn ændret fra {oldName} til {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Fjern fra gruppe"
+    "messageformat": "Fjern"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Fjern og slet beskeder"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Denne bruger understøtter ikke sletning af beskeder."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Fjern {name} fra gruppen?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Fjern \"{name}\" fra gruppen? Personen vil ikke kunne tilslutte sig igen via gruppelinket."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Vil du fjerne \"{name}\" fra gruppen?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Vil du fjerne \"{name}\" og slette gruppebeskeder fra personens enhed?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "De vil blive underrettet om, at du har fjernet dem fra gruppen."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "De vil blive underrettet om, at du har fjernet dem fra gruppen. De vil ikke kunne tilslutte igen via gruppelinket."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Dette sletter alle beskeder, opkaldshistorik, historier, og medlemslisten for \"{groupName}\" fra personens enhed. Gruppenavnet og oplysninger om, hvem der fjernede personen, bevares."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Bekræft for at fortsætte beskedskrivning"
@@ -6418,6 +6493,12 @@
   "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
     "messageformat": "Rediger enhedsnavn"
   },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Kunne ikke ændre enhedens navn"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Kunne ikke ændre enhedens navn. Tjek din forbindelse, og prøv igen."
+  },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
     "messageformat": "Frakobl \"{name}\""
   },
@@ -6426,6 +6507,12 @@
   },
   "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
     "messageformat": "Frakobl"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Kunne ikke fjerne enheden"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Enheden kunne ikke fjernes. Tjek din forbindelse, og prøv igen."
   },
   "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
     "messageformat": "Scan QR-kode"
@@ -7384,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Genstart"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Applikation"
   },
@@ -7478,7 +7577,8 @@
     "messageformat": "Skriv, hvad du ønsker i enhver besked."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Tilknyt din konto"
+    "messageformat": "Tilknyt din konto",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Flere muligheder"
@@ -8602,9 +8702,6 @@
   "icu:Quote__story-unavailable": {
     "messageformat": "Ikke længere tilgængelig"
   },
-  "icu:ContextMenu--button": {
-    "messageformat": "Genvejsmenu"
-  },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Brugernavn"
   },
@@ -9079,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adresse"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Ukendt gruppe"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Den oprindelige besked og gruppen blev ikke fundet"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Svar privat"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Personen bruger en version af Signal, der ikke understøtter direkte svar"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Svar direkte"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Nyheder"
@@ -9557,12 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Små tweaks, rettelser og forbedringer af appens præstation. Tak fordi du bruger Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop understøtter nu også deling af kontakter, så du kan holde blikket på skærmen uden at skulle røre din smartphone."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Forbedret håndtering og ydeevne for tilsluttede lydenheder."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

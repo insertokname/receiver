@@ -1,21 +1,21 @@
 // Copyright 2021 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { inspect, parseArgs } from 'node:util';
-import { ipcRenderer as ipc } from 'electron';
-import { sync } from 'fast-glob';
+import { format } from '@vitest/pretty-format';
+import { globSync } from 'tinyglobby';
 
 import { assert, use as chaiUse, config as chaiConfig } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import { reporters, type MochaOptions } from 'mocha';
 
-import { initializeMessageCounter } from '../../util/incrementMessageCounter.preload.ts';
+import { initializeMessageCounter } from '../../util/incrementMessageCounter.dom.ts';
 import { initializeRedux } from '../../state/initializeRedux.preload.ts';
 import * as Stickers from '../../types/Stickers.preload.ts';
 import { ThemeType } from '../../types/Util.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
-import { updateRemoteConfig } from '../../test-helpers/RemoteConfigStub.dom.ts';
+import { updateRemoteConfig } from '../../test-helpers/RemoteConfigStub.std.ts';
 
 chaiUse(chaiAsPromised);
 
@@ -31,8 +31,8 @@ function patchDeepEqual(method: 'deepEqual' | 'deepStrictEqual'): void {
       reporters.base.useColors = false;
       (reporters.base as unknown as { maxDiffSize: number }).maxDiffSize = 0;
       error.message = reporters.base.generateDiff(
-        inspect(error.actual, { depth: Infinity, sorted: true }),
-        inspect(error.expected, { depth: Infinity, sorted: true })
+        format(error.actual),
+        format(error.expected)
       );
       throw error;
     }
@@ -48,35 +48,11 @@ window.assert = assert;
 //   code in `test/test.js`.
 
 const setup: MochaOptions = {};
-let worker = 0;
-let workerCount = 1;
-
-{
-  const { values } = parseArgs({
-    args: ipc.sendSync('ci:test-electron:getArgv'),
-    options: {
-      grep: {
-        type: 'string',
-      },
-      worker: {
-        type: 'string',
-      },
-      'worker-count': {
-        type: 'string',
-      },
-    },
-    strict: false,
-  });
-
-  if (typeof values.grep === 'string') {
-    setup.grep = values.grep;
-  }
-  if (typeof values.worker === 'string') {
-    worker = parseInt(values.worker, 10);
-  }
-  if (typeof values['worker-count'] === 'string') {
-    workerCount = parseInt(values['worker-count'], 10);
-  }
+const testArgs = window.IPC.CI?.getArgs();
+const worker = testArgs?.worker ?? 0;
+const workerCount = testArgs?.workerCount ?? 1;
+if (testArgs?.grep != null) {
+  setup.grep = testArgs.grep;
 }
 
 window.testUtilities = {
@@ -86,11 +62,11 @@ window.testUtilities = {
     : undefined,
 
   onTestEvent(event: unknown) {
-    return ipc.invoke('ci:test-electron:event', event);
+    return window.IPC.CI?.testEvent(event);
   },
 
   debug(info) {
-    return ipc.invoke('ci:test-electron:debug', info);
+    return window.IPC.CI?.debug(info);
   },
 
   async initialize() {
@@ -159,13 +135,16 @@ window.testUtilities = {
       theme: ThemeType.dark,
     });
 
-    await itemStorage.fetch();
+    await itemStorage.fetch({
+      DataReader,
+      DataWriter,
+    });
   },
 
   prepareTests() {
     // oxlint-disable-next-line no-console
     console.log('Preparing tests...');
-    const files = sync('../../test-electron/**/*_test.*.{ts,tsx}', {
+    const files = globSync('../../test-electron/**/*_test.*.{ts,tsx}', {
       absolute: true,
       cwd: __dirname,
     });

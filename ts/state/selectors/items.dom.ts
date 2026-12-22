@@ -3,11 +3,9 @@
 
 import { createSelector } from 'reselect';
 
-import { isCountryPpmCsvBucketEnabled } from '../../RemoteConfig.dom.ts';
-import type { ConfigKeyType, ConfigMapType } from '../../RemoteConfig.dom.ts';
+import type { ConfigKeyType, ConfigMapType } from '../../RemoteConfig.std.ts';
 import type { StateType } from '../reducer.preload.ts';
 import type { ItemsStateType } from '../ducks/items.preload.ts';
-import type { AciString } from '../../types/ServiceId.std.ts';
 import type {
   BlockedGroup,
   BlockedNumber,
@@ -19,12 +17,11 @@ import { getPreferredReactionEmoji as getPreferredReactionEmojiFromStoredValue }
 import type { NotifyWhileMuted } from '../../util/notifyWhileMuted.std.ts';
 import { DEFAULT_NOTIFY_IF_MUTED } from '../../util/notifyWhileMuted.std.ts';
 import { DurationInSeconds } from '../../util/durations/index.std.ts';
-import * as Bytes from '../../Bytes.std.ts';
-import { contactByEncryptedUsernameRoute } from '../../util/signalRoutes.std.ts';
 import { isNotUpdatable } from '../../util/version.std.ts';
 import { BackupLevel } from '../../services/backups/types.std.ts';
 import type { StateSelector } from '../types.std.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
+import { isInCall } from './calling.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { DEFAULT_SHOW_UNREAD_REMINDERS } from '../../util/unreadReminders.std.ts';
 
 const DEFAULT_PREFERRED_LEFT_PANE_WIDTH = 320;
@@ -53,18 +50,6 @@ const isRemoteConfigFlagEnabled = (
   config: Readonly<ConfigMapType>,
   key: ConfigKeyType
 ): boolean => Boolean(config[key]?.enabled);
-
-// See isBucketValueEnabled in RemoteConfig.ts
-/** @knipignore Keep around for future features that might need it */
-export const isRemoteConfigBucketEnabled = (
-  config: Readonly<ConfigMapType>,
-  name: ConfigKeyType,
-  e164: string | undefined,
-  aci: AciString | undefined
-): boolean => {
-  const flagValue = config[name]?.value;
-  return isCountryPpmCsvBucketEnabled(name, flagValue, e164, aci);
-};
 
 export const getRemoteConfig = createSelector(
   getItems,
@@ -100,21 +85,15 @@ export const getUsernameLinkColor = createSelector(
 
 export const getUsernameLink = createSelector(
   getItems,
-  ({ usernameLink }: ItemsStateType): string | undefined => {
-    if (!usernameLink) {
-      return undefined;
-    }
-    const { entropy, serverId } = usernameLink;
-
-    if (!entropy.length || !serverId.length) {
-      return undefined;
-    }
-
-    const content = Bytes.concatenate([entropy, serverId]);
-
-    return contactByEncryptedUsernameRoute
-      .toWebUrl({ encryptedUsername: Bytes.toBase64url(content) })
-      .toString();
+  ({
+    usernameLink,
+  }: ItemsStateType):
+    | {
+        entropy: Uint8Array<ArrayBuffer>;
+        serverId: Uint8Array<ArrayBuffer>;
+      }
+    | undefined => {
+    return usernameLink;
   }
 );
 
@@ -238,6 +217,12 @@ export const getNavTabsCollapsed = createSelector(
   (state: ItemsStateType): boolean => state.navTabsCollapsed ?? false
 );
 
+export const getPreferredCameraId = createSelector(
+  getItems,
+  (state: ItemsStateType): string | undefined =>
+    state['preferred-video-input-device']
+);
+
 export const getShowStickerPickerHint = createSelector(
   getItems,
   (state: ItemsStateType): boolean => {
@@ -275,13 +260,16 @@ export const getHasUnidentifiedDeliveryIndicators = createSelector(
 
 export const getBackupMediaDownloadProgress = createSelector(
   getItems,
+  isInCall,
   (
-    state: ItemsStateType
+    state: ItemsStateType,
+    inCall: boolean
   ): {
     isBackupMediaEnabled: boolean;
     totalBytes: number;
     downloadedBytes: number;
     isPaused: boolean;
+    isPausedForCall: boolean;
     downloadBannerDismissed: boolean;
     isIdle: boolean;
   } => ({
@@ -289,6 +277,7 @@ export const getBackupMediaDownloadProgress = createSelector(
     totalBytes: state.backupMediaDownloadTotalBytes ?? 0,
     downloadedBytes: state.backupMediaDownloadCompletedBytes ?? 0,
     isPaused: state.backupMediaDownloadPaused ?? false,
+    isPausedForCall: inCall,
     isIdle: state.attachmentDownloadManagerIdled ?? false,
     downloadBannerDismissed: state.backupMediaDownloadBannerDismissed ?? false,
   })

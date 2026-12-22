@@ -12,12 +12,12 @@ import { About } from '../conversation/About.dom.tsx';
 import { ListTile } from '../ListTile.dom.tsx';
 import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
-import { InContactsIcon } from '../InContactsIcon.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/dialogs/AxoConfirmDialog.dom.tsx';
-import { AxoDropdownMenu } from '../../axo/menus/AxoDropdownMenu.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
 
 export type ContactListItemConversationType = Pick<
   ConversationType,
@@ -272,13 +272,10 @@ export const ContactListItem: FunctionComponent<PropsType> = memo(
                 systemGivenName,
                 systemFamilyName,
               }) && (
-                <span>
-                  {' '}
-                  <InContactsIcon
-                    className="ContactListItem__contact-icon"
-                    i18n={i18n}
-                  />
-                </span>
+                <>
+                  &nbsp;
+                  <AxoContactName.SystemContactEmblemStatic />
+                </>
               )}
             </>
           }

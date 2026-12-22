@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import type { ReadonlyDeep } from 'type-fest';
 import type { ReadonlyMessageAttributesType } from '../../model-types.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import type {
   MediaItemDBType,
   NonAttachmentMediaItemDBType,
@@ -153,7 +153,7 @@ function _updateMedia<ItemType extends GenericMediaItemType>({
   const mediaWithout = media.filter(item => item.message.id !== message.id);
   const difference = media.length - mediaWithout.length;
 
-  if (message.deletedForEveryone || message.isErased) {
+  if (message.deletedForEveryone || message.isErased || message.isViewOnce) {
     // If message is erased and there was media from this message - update state
     if (difference > 0) {
       return [mediaWithout, haveOldest];

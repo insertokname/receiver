@@ -4,19 +4,19 @@
 import lodash from 'lodash';
 
 import type { ConversationAttributesType } from '../model-types.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { hasErrors } from '../state/selectors/message.preload.ts';
 import { readSyncJobQueue } from '../jobs/readSyncJobQueue.preload.ts';
-import { notificationService } from '../services/notifications.preload.ts';
+import { notificationService } from '../services/notifications.dom.ts';
 import { update as updateExpiringMessagesService } from '../services/expiringMessagesDeletion.preload.ts';
 import { tapToViewMessagesDeletionService } from '../services/tapToViewMessagesDeletionService.preload.ts';
 import { isGroup, isDirectConversation } from './whatTypeOfConversation.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { getConversationIdForLogging } from './idForLogging.preload.ts';
+import { getConversationIdForLogging } from './idForLogging.dom.ts';
 import { drop } from './drop.std.ts';
 import { isNotNil } from './isNotNil.std.ts';
 import { assertDev } from './assert.std.ts';
-import { isConversationAccepted } from './isConversationAccepted.preload.ts';
+import { isConversationAccepted } from './isConversationAccepted.dom.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
 import {
   conversationJobQueue,
@@ -25,10 +25,10 @@ import {
 import { ReceiptType } from '../types/Receipt.std.ts';
 import type { AciString } from '../types/ServiceId.std.ts';
 import { isAciString } from './isAciString.std.ts';
-import { isSignalConversation } from './isSignalConversation.dom.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import { isReservedConversation } from './isReservedConversation.dom.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { postSaveUpdates } from './cleanup.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const { isNumber, pick } = lodash;
 
@@ -254,8 +254,8 @@ export async function markConversationRead(
     //   to a contact, we need accessKeys for both.
     if (!window.ConversationController.doWeHaveOtherDevices()) {
       log.info(logId, 'We have no other devices; not sending read syncs');
-    } else if (isSignalConversation(conversationAttrs)) {
-      log.info(logId, 'Signal conversation; not sending read syncs');
+    } else if (isReservedConversation(conversationAttrs)) {
+      log.info(logId, 'Reserved conversation; not sending read syncs');
     } else {
       drop(readSyncJobQueue.add({ readSyncs }));
     }
@@ -265,7 +265,7 @@ export async function markConversationRead(
         type: conversationQueueJobEnum.enum.Receipts,
         conversationId,
         receiptsType: ReceiptType.Read,
-        receipts: allReadMessagesSync,
+        receipts: unreadMessagesSyncData,
       });
     }
   }

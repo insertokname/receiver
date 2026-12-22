@@ -31,14 +31,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  &__name__contact-icon {
-    height: 22px;
-    width: 22px;
-    @include mixins.any-theme {
-      background-color: currentColor;
-    }
+    padding-block: 0.3em;
+    margin-block: -0.3em;
   }
 
   &__name__chevron {

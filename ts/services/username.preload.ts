@@ -11,7 +11,7 @@ import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { SECOND } from '../util/durations/index.std.ts';
 import { sleep } from '../util/sleep.std.ts';
-import { getMinNickname, getMaxNickname } from '../util/Username.dom.ts';
+import { getMinNickname, getMaxNickname } from '../util/Username.std.ts';
 import { bytesToUuid, uuidToBytes } from '../util/uuidToBytes.std.ts';
 import type { UsernameReservationType } from '../types/Username.std.ts';
 import {
@@ -35,7 +35,7 @@ import type { ResolveUsernameByLinkOptionsType } from '../textsecure/WebAPI.prel
 import { HTTPError } from '../types/HTTPError.std.ts';
 import * as Bytes from '../Bytes.std.ts';
 import { runStorageServiceUploadJob } from './storage.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 
 const log = createLogger('username');
 

@@ -5,7 +5,7 @@ coverage/*
 build/curve25519_compiled.js
 build/compact-locales
 build/*.policy
-build/emoji-data.json
+packages/emoji/src/emoji-data.json
 stylesheets/*.css.map
 /dist
 .DS_Store
@@ -57,3 +57,6 @@ __traces__/
 /.zed
 *.sublime*
 *.map
+
+# Transpiled by `danger` from danger/dangerfile.mts
+/danger/._dangerfile.mjs

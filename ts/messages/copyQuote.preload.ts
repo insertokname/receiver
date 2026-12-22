@@ -1,10 +1,11 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import lodash from 'lodash';
-
 import { createLogger } from '../logging/log.std.ts';
-import type { QuotedMessageType } from '../model-types.std.ts';
+import type {
+  MessageAttributesType,
+  QuotedMessageType,
+} from '../model-types.std.ts';
 import { SignalService } from '../protobuf/index.std.ts';
 import {
   isGiftBadge,
@@ -12,17 +13,15 @@ import {
 } from '../state/selectors/message.preload.ts';
 import type { ProcessedQuote } from '../textsecure/Types.d.ts';
 import { IMAGE_JPEG } from '../types/MIME.std.ts';
-import { VERSION_NEEDED_FOR_DISPLAY } from '../types/Message2.preload.ts';
+import { VERSION_NEEDED_FOR_DISPLAY } from '../types/Message2.dom.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { getQuoteBodyText } from '../util/getQuoteBodyText.std.ts';
-import { isQuoteAMatch } from './quotes.preload.ts';
+import { isQuoteAMatch } from './quotes.dom.ts';
 import { messageHasPaymentEvent } from './payments.std.ts';
 import * as Errors from '../types/errors.std.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { backupsService } from '../services/backups/index.preload.ts';
 import { isDownloadable } from '../util/Attachment.std.ts';
-
-const { omit } = lodash;
 
 const log = createLogger('copyQuote');
 const { i18n } = window.SignalContext;
@@ -46,6 +45,7 @@ export type CopyQuoteOptionsType = Readonly<{
 export const copyFromQuotedMessage = async (
   quote: ProcessedQuote,
   conversationId: string,
+  quotingMessageType: MessageAttributesType['type'],
   options: CopyQuoteOptionsType = {}
 ): Promise<QuotedMessageType> => {
   const { messageCache = window.MessageCache } = options;
@@ -53,10 +53,10 @@ export const copyFromQuotedMessage = async (
   strictAssert(id, 'Quote must have an id');
 
   const result: QuotedMessageType = {
-    ...omit(quote, 'type'),
-
     id,
-
+    authorAci: quote.authorAci,
+    groupId: quote.groupId ?? undefined,
+    text: quote.text,
     attachments: quote.attachments.slice(),
     bodyRanges: quote.bodyRanges?.slice(),
 
@@ -69,7 +69,12 @@ export const copyFromQuotedMessage = async (
   const queryMessage = await messageCache.findBySentAt(
     id,
     (message: MessageModel) => {
-      return isQuoteAMatch(message.attributes, conversationId, result);
+      return isQuoteAMatch({
+        candidateQuotedMessage: message.attributes,
+        quotingConversationId: conversationId,
+        quotingMessageType,
+        quote: result,
+      });
     }
   );
 
@@ -114,6 +119,8 @@ export const copyQuoteContentFromOriginal = async (
   // We should copy things that contribute to the type of message,
   // but not copy any of the contents of the message.
   if (message.attributes.deletedForEveryone) {
+    // oxlint-disable-next-line no-param-reassign
+    quote.referencedMessageNotFound = true;
     return;
   }
 
@@ -145,7 +152,6 @@ export const copyQuoteContentFromOriginal = async (
     id: quote.id,
     i18n,
   });
-
   // oxlint-disable-next-line no-param-reassign
   quote.bodyRanges = message.attributes.bodyRanges;
 

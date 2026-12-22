@@ -4,7 +4,7 @@
 import * as sinon from 'sinon';
 import { assert } from 'chai';
 import { join } from 'node:path';
-import { createWriteStream } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync } from 'node:fs';
 import fsExtra from 'fs-extra';
 
 import * as Bytes from '../../Bytes.std.ts';
@@ -18,7 +18,7 @@ import type {
   StandardAttachmentBackupJobType,
   ThumbnailAttachmentBackupJobType,
 } from '../../types/AttachmentBackup.std.ts';
-import { DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { getRandomBytes } from '../../Crypto.node.ts';
 import { APPLICATION_OCTET_STREAM, IMAGE_JPEG } from '../../types/MIME.std.ts';
 import { createName, getRelativePath } from '../../util/attachmentPath.node.ts';
@@ -28,7 +28,7 @@ import {
   generateKeys,
 } from '../../AttachmentCrypto.node.ts';
 import { HTTPError } from '../../types/HTTPError.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 
 const { ensureFile } = fsExtra;
 
@@ -63,7 +63,7 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
       data: {
         path: RELATIVE_ATTACHMENT_PATH,
         contentType: IMAGE_JPEG,
-        keys: 'keys=',
+        keys: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
         version: 2,
         localKey: LOCAL_ENCRYPTION_KEYS,
         transitCdnInfo: {
@@ -105,7 +105,9 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
     await DataWriter.ensureFilePermissions();
     await encryptAttachmentV2({
       plaintext: {
-        absolutePath: join(__dirname, '../../../fixtures/kitten-1-64-64.jpg'),
+        stream: createReadStream(
+          join(__dirname, '../../../fixtures/kitten-1-64-64.jpg')
+        ),
       },
       keys: Bytes.fromBase64(LOCAL_ENCRYPTION_KEYS),
       needIncrementalMac: false,
@@ -142,7 +144,7 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
       cdnKey: 'newKeyOnTransitTier',
       cdnNumber: TRANSIT_CDN_FOR_NEW_UPLOAD,
     });
-    const decryptAttachmentV2ToSink = sinon.stub();
+    const readAttachment = sinon.stub();
 
     const abortController = new AbortController();
     runJob = sandbox.stub().callsFake((job: AttachmentBackupJobType) => {
@@ -153,9 +155,10 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
           // @ts-expect-error incomplete stubbing
           backupsService,
           copyBackupMedia,
-          getAbsoluteAttachmentPath,
+          doesAttachmentExist: async relativePath =>
+            existsSync(getAbsoluteAttachmentPath(relativePath)),
           encryptAndUploadAttachment,
-          decryptAttachmentV2ToSink,
+          readAttachment,
         }
       );
     });
@@ -172,7 +175,7 @@ describe('AttachmentBackupManager/JobManager', function attachmentBackupManager(
     clock.runAll();
     await backupManager?.stop();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   function assertAt<T>(array: Array<T>, index: number): T {

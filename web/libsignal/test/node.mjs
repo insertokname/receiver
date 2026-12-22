@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // Runs libsignal's own TypeScript test suite (libsignal/node/ts/test,
-// compiled by build.sh) in Node against the WebAssembly build.
+// compiled by build.sh) in Node against the WebAssembly build with
+// libsignal's test functions (testing/, not part of the site).
 //
 // Usage: node test/node.mjs [mocha --grep pattern]
 
@@ -54,7 +55,7 @@ async function listTests(dir) {
 }
 
 const { initLibsignal } = await import(join(PACKAGE, 'wasm/index.js'));
-await initLibsignal({ wasm: await readFile(join(PACKAGE, 'wasm/libsignal_node.wasm')) });
+await initLibsignal({ wasm: await readFile(join(PACKAGE, 'testing/signal_node_testing.wasm')) });
 
 const mocha = new Mocha({ timeout: 20000, grep: process.argv[2] });
 for (const file of await listTests(TESTS)) {

@@ -5,13 +5,13 @@ import lodash from 'lodash';
 import type { AttachmentBackfillRequestSyncEventData } from '../../textsecure/messageReceiverEvents.std.ts';
 import { MessageSender } from '../../textsecure/SendMessage.preload.ts';
 import type { SingleProtoJobData } from '../../textsecure/SendMessage.preload.ts';
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import type { MessageAttributesType } from '../../model-types.std.ts';
 import type { AttachmentType } from '../../types/Attachment.std.ts';
 import type { LoggerType } from '../../types/Logging.std.ts';
 
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { doAttachmentsOnSameMessageMatch } from '../../util/Attachment.std.ts';
 import { copyCdnFields } from '../../util/attachments.preload.ts';
 import { isBodyTooLong } from '../../util/longAttachment.std.ts';
@@ -33,6 +33,7 @@ import { migrateDataToFileSystem } from '../../util/attachments/migrateDataToFil
 import { getExistingAttachmentDataForReuse } from '../../util/attachments/deduplicateAttachment.preload.ts';
 import { getPlaintextHashForInMemoryAttachment } from '../../AttachmentCrypto.node.ts';
 import { drop } from '../../util/drop.std.ts';
+import * as Bytes from '../../Bytes.std.ts';
 import type { AttachmentBackfillResponseJobData } from '../attachmentBackfillResponseJobQueue.preload.ts';
 import { ensureBodyAttachmentsAreSeparated } from '../../util/queueAttachmentDownloads.preload.ts';
 
@@ -326,14 +327,14 @@ export async function writeNewBodyAttachmentIfNeeded(
 
   const newBodyAttachment = {
     contentType: LONG_MESSAGE,
-    size: Buffer.byteLength(body),
+    size: Bytes.byteLength(body),
   };
   message.set({
     bodyAttachment: {
       ...newBodyAttachment,
       ...(await migrateDataToFileSystem(
         newBodyAttachment,
-        Buffer.from(body, 'utf8'),
+        Bytes.fromString(body),
         {
           writeNewAttachmentData,
           getExistingAttachmentDataForReuse,
