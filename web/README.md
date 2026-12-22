@@ -185,7 +185,9 @@ once and OPFS before any later access). Paths outside userData fail with
 `EACCES`. Desktop encrypts attachments itself before they are written. A
 write the browser refuses (quota) fails with Node's `ENOSPC` and the app
 shell shows its "Not enough storage space" screen. Files Desktop's SQL code
-deletes (migrations) are deleted by the page on the worker's request.
+deletes (migrations) are deleted by the page on the worker's request. A
+database write refused for lack of space fails as `SQLITE_FULL`
+(`sql/quota.ts`) and shows the same screen.
 
 ## Attachments
 
@@ -249,7 +251,7 @@ node transport-test/run.mjs 'suites=ws&only=bulk,hold&hold=30'                  
 node libsignal/check/run.mjs                          # libsignal in the browser under the site's CSP
 node libsignal/check/run.mjs https://insertokname.github.io/receiver/
 node libsignal/test/node.mjs                          # libsignal's TypeScript tests (Node, no browser)
-node sql/test/run.mjs                                 # storage: create/migrate, reopen, encrypted at rest, second tab, erase
+node sql/test/run.mjs                                 # storage: create/migrate, reopen, encrypted at rest, second tab, erase, storage full
 node renderer/run.mjs                                 # web app boots to Desktop's link QR code (decoded) under the app's CSP
 node renderer/run.mjs https://insertokname.github.io/receiver/
 node renderer/test/crypto-shim.mjs                    # node:crypto shim against Node's node:crypto

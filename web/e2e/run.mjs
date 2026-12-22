@@ -86,7 +86,8 @@ import { loadAttachmentHelpers, loadBackupGenerator, loadDeviceNameDecryptor, lo
 
 const WEB = fileURLToPath(new URL('..', import.meta.url));
 const REPO = join(WEB, '..');
-const APP_DIR = join(WEB, 'dist/app-e2e/');
+// Another build (renderer/build.mjs --e2e --out DIR) with its own E2E_RELAY_PORT runs next to this one.
+const APP_DIR = process.env.E2E_APP_DIR ? join(process.env.E2E_APP_DIR, '/') : join(WEB, 'dist/app-e2e/');
 const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : undefined;
 const SKIP = new Set(process.env.SKIP ? process.env.SKIP.split(',') : []);
 
@@ -1702,9 +1703,12 @@ try {
     ? pageErrors.filter(e => e === `The connection to ${RELAY_URL}?host=localhost&port=443 was interrupted while the page was loading.`)
     : [];
   if (relayDrops.length) console.log(`Firefox: ${relayDrops.length} dropped relay connections reported as page errors`);
-  for (const e of pageErrors) if (!firefoxMediaErrors.includes(e) && !relayDrops.includes(e)) problems.push(`uncaught exception: ${e}`);
+  // (z) fills the storage: whatever the app wants to save at that moment
+  // fails too, besides the attachment.
+  const storageFull = /sqlite error\(SQLITE_FULL\)/;
+  for (const e of pageErrors) if (!firefoxMediaErrors.includes(e) && !relayDrops.includes(e) && !storageFull.test(e)) problems.push(`uncaught exception: ${e}`);
   if (localUrlsOnServer.length) problems.push(`${localUrlsOnServer.length} local (attachment) URLs reached the site's server`);
-  for (const line of unhandled) problems.push(`unhandled error: ${line.slice(0, 200)}`);
+  for (const line of unhandled) if (!storageFull.test(line)) problems.push(`unhandled error: ${line.slice(0, 200)}`);
   for (const line of secrets) problems.push(`secret-looking log line: ${line.slice(0, 80)}...`);
   console.log(`relay: ${JSON.stringify(relay.stats)}`);
   if (faultLog.length) console.log(`faults injected: ${faultLog.length}`);

@@ -40,6 +40,8 @@ export type Sqlite3Wasm = {
 
 export type Sqlite3Capi = {
   SQLITE_WASM_DEALLOC: number;
+  SQLITE_IOERR: number;
+  SQLITE_FULL: number;
   sqlite3_open_v2(filename: string, ppDb: Pointer, flags: number, vfs: string | null): number;
   sqlite3_close_v2(pDb: Pointer): number;
   sqlite3_extended_result_codes(pDb: Pointer, onoff: number): number;

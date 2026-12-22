@@ -6,18 +6,24 @@
 // renderer uses.
 
 import { ipcRenderer } from '../../main/ipc.ts';
-import { installSql } from '../../main/sql.ts';
+import { installSql, onDatabaseFailure } from '../../main/sql.ts';
 
 declare global {
   interface Window {
     storageTest: {
       ready: Promise<unknown>;
+      failures: Array<{ name: string; message: string }>;
       invoke(channel: string, ...args: Array<unknown>): Promise<unknown>;
     };
   }
 }
 
+const failures: Window['storageTest']['failures'] = [];
+const ready = installSql({ configDir: '/userData', appVersion: '0.0.0-storage-test', cdn0Url: 'https://cdn.signal.org' });
+onDatabaseFailure(error => failures.push(error));
+
 window.storageTest = {
-  ready: installSql({ configDir: '/userData', appVersion: '0.0.0-storage-test', cdn0Url: 'https://cdn.signal.org' }),
+  ready,
+  failures,
   invoke: (channel, ...args) => ipcRenderer.invoke(channel, ...args),
 };

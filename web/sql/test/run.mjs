@@ -15,6 +15,9 @@
 //       the next start creates a new database
 //   (f) a database without its key fails to open with a clear error, and
 //       remove-db still deletes it
+//   (g) a write while the browser's storage is full fails as SQLite's
+//       "database or disk is full", the page is told so, and once there
+//       is room again writes work
 //
 // The test page (sql/test/page.ts, bundled here) is served by this runner
 // only: it is not part of the site, since (e) deletes the database.
@@ -28,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'rolldown';
 
 import { webResolvePlugin } from '../../renderer/resolve.mjs';
-import { BASE_PATH, LOCAL_ORIGIN, SITE_DIR, launchBrowser, serveSite, watchPage } from '../../scripts/harness.mjs';
+import { BASE_PATH, FIREFOX, LOCAL_ORIGIN, SITE_DIR, launchBrowser, serveSite, watchPage } from '../../scripts/harness.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const WEB = join(HERE, '../..');
@@ -119,7 +122,9 @@ const server = await serveSite({
     [`${app}storage-raw.js`]: ['text/javascript', rawJs],
   },
 });
-const browser = await launchBrowser();
+// A known storage limit for (g) in Firefox: 512 MiB in all, so about 100 MiB
+// per site.
+const browser = await launchBrowser({ firefoxPrefs: { 'dom.quotaManager.temporaryStorage.fixedLimit': 512 * 1024 } });
 const problems = [];
 const logLines = [];
 const results = {};
@@ -318,6 +323,34 @@ try {
   ({ page, watcher } = await openTestPage('tab 6'));
   storage = await ready(page);
   check(storage.info?.created === true, 'next start creates a new database');
+
+  console.log('(g) storage full');
+  // Chromium's quota is set over CDP; Firefox's (above) is used up by a file
+  // outside the app's directories.
+  const cdp = FIREFOX ? undefined : await page.createCDPSession();
+  if (cdp) {
+    const { usage } = await page.evaluate(() => navigator.storage.estimate());
+    await cdp.send('Storage.overrideQuotaForOrigin', { origin: LOCAL_ORIGIN, quotaSize: usage + 2 ** 20 });
+  } else {
+    await page.evaluate(async () => {
+      const { quota, usage } = await navigator.storage.estimate();
+      const root = await navigator.storage.getDirectory();
+      const writable = await (await root.getFileHandle('filler', { create: true })).createWritable();
+      await writable.write(new Uint8Array(quota - usage - 2 ** 20));
+      await writable.close();
+    });
+  }
+  const fill = id => invoke(page, 'sql-channel:write', 'createOrUpdateItem', [{ id, value: 'x'.repeat(4 * 2 ** 20) }]);
+  r = await fill('webStorageFull');
+  results.storageFull = r.error?.message;
+  console.log(`  ${r.error?.message}`);
+  check(!r.ok && /SQLITE_FULL\): database or disk is full/.test(r.error?.message ?? ''), 'the write fails with "disk is full"');
+  const failures = await page.evaluate(() => window.storageTest.failures);
+  check(failures.some(f => f.name === 'QuotaExceededError'), 'the page is told that the storage is full');
+  if (cdp) await cdp.send('Storage.overrideQuotaForOrigin', { origin: LOCAL_ORIGIN });
+  else await page.evaluate(async () => (await navigator.storage.getDirectory()).removeEntry('filler'));
+  r = await fill('webStorageRoom');
+  check(r.ok, `with room again, the same write works${r.ok ? '' : `: ${r.error?.message}`}`);
   problems.push(...(await watcher.report()));
   await page.close();
 

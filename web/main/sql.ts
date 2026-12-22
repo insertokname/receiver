@@ -294,7 +294,12 @@ class WebSQL {
     }
     if (message.error) {
       const error = new Error(`${entry.errorId}: ${message.error.message}`);
-      error.stack = `${entry.errorId}: ${message.error.stack}`;
+      // Only V8 starts the stack with the message; Desktop logs just the stack.
+      const stack = message.error.stack ?? '';
+      const described = stack.includes(message.error.message)
+        ? stack
+        : `${message.error.name}: ${message.error.message}\n${stack}`;
+      error.stack = `${entry.errorId}: ${described}`;
       error.name = message.error.name;
       if (this.#started) {
         if (message.errorKind === SqliteErrorKind.Corrupted || message.errorKind === SqliteErrorKind.Readonly) {

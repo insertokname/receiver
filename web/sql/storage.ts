@@ -15,6 +15,7 @@ import sqlite3mc from 'sqlite3mc';
 import type { SahPoolUtil, Sqlite3, Sqlite3InitModule } from './sqlite3.d.ts';
 import { setEngine } from './sqlcipher.ts';
 import { loadTokenizer } from './tokenizer.ts';
+import { watchWrites } from './quota.ts';
 import { fetchModule, StorageUnavailableError } from './assets.ts';
 import type { WasmAsset } from './protocol.ts';
 
@@ -169,6 +170,7 @@ export async function openStorage(
   lap('lock');
   try {
     await waitForPoolFiles();
+    watchWrites();
     const pool = await sqlite3.installOpfsSAHPoolVfs({
       name: POOL_VFS,
       directory: POOL_DIRECTORY,

@@ -26,6 +26,7 @@
 
 import { Buffer } from 'node:buffer';
 
+import { wasWriteRefused } from './quota.ts';
 import type { Pointer, Sqlite3 } from './sqlite3.d.ts';
 import { registerSignalTokenizer, signalTokenize } from './tokenizer.ts';
 
@@ -159,9 +160,13 @@ function exportsOf(sqlite3: Sqlite3): Exports {
 
 function formatSqliteError(sqlite3: Sqlite3, pDb: Pointer): Error {
   const { capi } = sqlite3;
-  const message = capi.sqlite3_errmsg(pDb);
   const offset = capi.sqlite3_error_offset(pDb);
-  const extended = capi.sqlite3_extended_errcode(pDb);
+  let message = capi.sqlite3_errmsg(pDb);
+  let extended = capi.sqlite3_extended_errcode(pDb);
+  if ((extended & 0xff) === capi.SQLITE_IOERR && wasWriteRefused()) {
+    extended = capi.SQLITE_FULL;
+    message = capi.sqlite3_errstr(extended);
+  }
   const name = capi.sqlite3_js_rc_str(extended) ?? 'unknown';
   const error = new Error(
     offset === -1
