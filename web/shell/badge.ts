@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The unread count outside the page, like WhatsApp Web: in the tab title
+// The number of unread chats outside the page, like WhatsApp Web: in the tab title
 // ("(3) receiver"), on the tab's icon (Signal Desktop's tray icon badge: a
 // red circle with the count, "9+" above nine) and, for the installed app, on
 // its dock or taskbar icon (the Badging API, where the browser has it).
-// Desktop reports the count it would show on its own icon (set-badge-count,
-// web/main/channels.ts), after its settings (muted chats, chats or messages).
+// The count comes from ConversationController.updateUnreadCount
+// (set-badge-count, web/main/channels.ts), after the muted chats setting.
 
+// Needs a width and height: without them Firefox draws it squished on a canvas.
 const ICON_URL = './favicon.svg';
 const SIZE = 64;
 // images/tray-icons/alert/*.png

@@ -79,7 +79,7 @@ export function installChannels({ config }: { config: RendererConfigType }): voi
     document.documentElement.dataset.appLoaded = 'true';
   });
 
-  // Unread count in the tab title and on its icon, like WhatsApp Web.
+  // Unread chats in the tab title and on its icon, like WhatsApp Web.
   onSend('set-badge-count', (_event, count: unknown) => {
     setUnreadBadge(typeof count === 'number' ? count : 0);
   });

@@ -123,7 +123,10 @@ export function serveSite({ extra = {}, siteDir = SITE_DIR, onRequest, gzip = fa
       res.end();
     }
   });
-  return new Promise(resolve => server.listen(PORT, '127.0.0.1', () => resolve(server)));
+  return new Promise((resolve, reject) => {
+    server.once('error', reject); // e.g. the port is taken: another one with PORT=...
+    server.listen(PORT, '127.0.0.1', () => resolve(server));
+  });
 }
 
 /** `BROWSER=firefox` (with $FIREFOX): the runners that support it use Firefox over WebDriver BiDi. */

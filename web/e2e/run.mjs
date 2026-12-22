@@ -43,7 +43,7 @@
 //                idle; the app notices, reconnects and receives
 //   (ac)         keyboard: browser shortcuts stay the browser's, the app's
 //                take Ctrl+Alt (Cmd+Ctrl on macOS)
-//   (ad)         unread badge: the count in the tab title and on its icon
+//   (ad)         unread badge: the unread chats in the tab title and on its icon
 //   (ag)         keyboard: Escape closes the conversation (the welcome
 //                screen) once nothing else in it has a use for it
 //   (ah)         settings: the Settings tab is not covered and takes one
@@ -997,7 +997,7 @@ try {
     return `"${result.name}": credential fetched, our profile key updated in the group`;
   });
 
-  await scenario('ad', 'unread badge: the count in the tab title and on its icon, cleared once read', async () => {
+  await scenario('ad', 'unread badge: the unread chats in the tab title and on its icon, cleared once read', async () => {
     const state = () =>
       page.evaluate(() => ({ title: document.title, icon: document.querySelector('link[rel="icon"]')?.getAttribute('href') ?? '' }));
     // A message in a conversation that is not open.
@@ -1009,7 +1009,21 @@ try {
     await page.keyboard.up('Alt');
     await page.keyboard.up('Control');
     await page.waitForFunction(() => !document.querySelector('.module-ConversationHeader'), { timeout: 10_000 });
+    // Two messages, one chat: the badge counts chats.
     await alice.sendText(desktop, `Unread ${Date.now()}`);
+    await alice.sendText(desktop, `Unread too ${Date.now()}`);
+    await page
+      .waitForFunction(
+        aci =>
+          document
+            .querySelector(`#LeftPane [data-testid="${aci}"] .module-conversation-list__item--contact-or-conversation__unread-indicator--unread-messages`)
+            ?.textContent?.trim() === '2',
+        { timeout: STEP_TIMEOUT_MS, polling: 200 },
+        alice.device.aci
+      )
+      .catch(() => {
+        throw new Error('the chat list does not show two unread messages');
+      });
     await page
       .waitForFunction(
         () => /^\(1\) /.test(document.title) && document.querySelector('link[rel="icon"]')?.getAttribute('href')?.startsWith('data:image/png'),
@@ -1019,6 +1033,25 @@ try {
         throw new Error(`no unread badge: ${JSON.stringify(await state())}`);
       });
     const unread = await state();
+    // The icon fills its square (Firefox once drew it at half its width). The
+    // badge covers the top right corner, so look at the lower half's edges.
+    const edges = await page.evaluate(async () => {
+      const image = new Image();
+      image.src = document.querySelector('link[rel="icon"]').href;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      const { width, height } = canvas;
+      const alpha = (x, y) => context.getImageData(x, y, 1, 1).data[3];
+      const y = Math.round(height * 0.7);
+      return { width, height, left: alpha(1, y), right: alpha(width - 2, y), bottom: alpha(width / 2, height - 2) };
+    });
+    if (edges.width !== edges.height || Math.min(edges.left, edges.right, edges.bottom) < 200) {
+      throw new Error(`the icon with the badge is squished: ${JSON.stringify(edges)}`);
+    }
     // Read: the badge goes away.
     await openConversation(alice);
     await page

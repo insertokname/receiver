@@ -45,7 +45,6 @@ import {
   countAllConversationsUnreadStats,
   getUnreadCountForBadge,
 } from './util/countUnreadStats.std.ts';
-import { STORAGE_KEY_DEFAULTS } from './types/StorageKeys.std.ts';
 import { isTestOrMockEnvironment } from './environment.std.ts';
 import { isConversationAccepted } from './util/isConversationAccepted.preload.ts';
 import { areWePending } from './util/groupMembershipUtils.preload.ts';
@@ -395,9 +394,6 @@ export class ConversationController {
 
     const badgeCountMutedConversationsSetting =
       itemStorage.get('badge-count-muted-conversations') || false;
-    const unreadCountBadgeType =
-      itemStorage.get('unreadCountBadgeType') ??
-      STORAGE_KEY_DEFAULTS.unreadCountBadgeType;
     const { activeProfile } = window.reduxStore.getState().notificationProfiles;
 
     const unreadStats = countAllConversationsUnreadStats(
@@ -428,7 +424,9 @@ export class ConversationController {
 
     drop(itemStorage.put('unreadCount', unreadStats.unreadCount));
 
-    const total = getUnreadCountForBadge(unreadStats, unreadCountBadgeType);
+    // WEB-FORK: the tab icon and title count chats, not messages, whatever the
+    // badge setting (which still decides the badges inside the app).
+    const total = getUnreadCountForBadge(unreadStats, 'unread-chats');
 
     window.IPC.setBadgeCount(total);
     window.IPC.updateTrayIcon(total);
